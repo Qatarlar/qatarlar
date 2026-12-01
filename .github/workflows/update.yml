@@ -1,0 +1,40 @@
+# Qatarlar.az: hər 30 dəqiqədən bir ADY cədvəlini yoxlayır və saytı yeniləyir
+name: Qatarlar
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+  push: {}
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketi aç
+        run: |
+          if [ -f qatarlar.zip ]; then
+            unzip -o qatarlar.zip -x '.github/*'
+            git rm -q qatarlar.zip
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: ADY saytından cədvəli götür
+        id: fetch
+        continue-on-error: true
+        run: python scripts/fetch_ady.py
+      - name: Saytı yığ
+        run: python scripts/build.py
+      - name: Dəyişiklik varsa, yadda saxla
+        run: |
+          git config user.name "qatarlar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data site scripts site_src README.md .gitignore
+          git diff --cached --quiet || (git commit -m "Cədvəl yeniləndi" && git push)
+      - name: ADY yoxlaması alınmadısa, xəbər ver
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1
