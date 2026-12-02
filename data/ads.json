@@ -1,7 +1,7 @@
 {
  "_qeyd": "Reklam ayarları. active: true/false. seconds: pəncərə neçə saniyə açıq qalsın. link: reklamçının saytı (boş ola bilər).",
  "active": true,
- "seconds": 8,
+ "seconds": 5,
  "link": "",
  "az": {
   "strip": "Bu yerdə sizin reklamınız ola bilər",

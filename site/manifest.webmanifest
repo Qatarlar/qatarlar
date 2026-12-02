@@ -1,11 +1,11 @@
 {
- "name": "Qatarlar.az — elektrik qatarlarının cədvəli",
+ "name": "Qatarlar — elektrik qatarlarının cədvəli",
  "short_name": "Qatarlar",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#123a7a",
- "theme_color": "#123a7a",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",

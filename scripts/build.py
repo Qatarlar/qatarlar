@@ -23,26 +23,26 @@ SLUG = {"Bakı": "baki", "Keşlə": "kesle", "Koroğlu": "koroglu", "Bakıxanov"
 FAR = {"BPS": "Sumqayıt", "BXS": "Xırdalan"}
 
 TX = {
- "az": dict(site="Qatarlar.az", tag="Elektrik qatarlarının hərəkət cədvəli",
-   home_title="Elektrik qatarlarının cədvəli: Bakı, Sumqayıt, Xırdalan | Qatarlar.az",
+ "az": dict(site="Qatarlar", tag="Elektrik qatarlarının hərəkət cədvəli",
+   home_title="Elektrik qatarlarının cədvəli: Bakı, Sumqayıt, Xırdalan | Qatarlar",
    home_desc="Abşeron elektrik qatarlarının cədvəli: Bakı – Pirşağı – Sumqayıt və Bakı – Xırdalan. Növbəti qatar və neçə dəqiqə qaldığı, iş və qeyri-iş günləri.",
-   st_title="{s}: elektrik qatarı cədvəli ({d}) | Qatarlar.az",
+   st_title="{s}: elektrik qatarı cədvəli ({d}) | Qatarlar",
    st_desc="{s} stansiyasından elektrik qatarlarının cədvəli: {d} istiqamətləri, iş və qeyri-iş günləri. Növbəti qatar və neçə dəqiqə qaldığı.",
    h_st="{s} stansiyası: qatar cədvəli", dir_h="{a} → {b} istiqaməti", work="İş günləri (bazar ertəsi – cümə)",
    non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər", r_abs="<b>ABŞERON</b> üzrə qatarlar", r_dom="<b>ÖLKƏDAXİLİ</b> qatarlar",
    intro="Bakı ətrafı elektrik qatarlarının tam cədvəli. Stansiyanızı seçin: növbəti qatarı və neçə dəqiqə qaldığını görəcəksiniz.",
-   bps="Bakı – Pirşağı – Sumqayıt", bxs="Bakı – Xırdalan", other="Lang", langname="Русский",
+   bps="Bakı–Pirşağı–Sumqayıt", bxs="Bakı–Xırdalan", bps_s="Pirşağı xətti", bxs_s="Xırdalan xətti", other="Lang", langname="Русский",
    foot="Bu, Azərbaycan Dəmir Yollarının (ADY) rəsmi saytı deyil. Məlumat mənbəyi: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Cədvəl sonuncu dəfə {d} tarixində yenilənib. Bayram və istirahət günlərində qeyri-iş günü cədvəli tətbiq olunur. Dəqiq məlumat üçün ADY: 1822.",
    short="{s}-dək", and_="və"),
- "ru": dict(site="Qatarlar.az", tag="Расписание электричек Абшерона",
-   home_title="Расписание электричек Баку: Сумгайыт (Сумгаит), Хырдалан | Qatarlar.az",
+ "ru": dict(site="Qatarlar", tag="Расписание электричек Абшерона",
+   home_title="Расписание электричек Баку: Сумгайыт (Сумгаит), Хырдалан | Qatarlar",
    home_desc="Расписание пригородных электричек Абшерона: Баку – Пиршаги – Сумгайыт и Баку – Хырдалан. Ближайший поезд и сколько минут осталось, будни и выходные.",
-   st_title="{s}: расписание электричек ({d}) | Qatarlar.az",
+   st_title="{s}: расписание электричек ({d}) | Qatarlar",
    st_desc="Расписание электричек со станции {s}: направления {d}, будни и выходные. Ближайший поезд и сколько минут до него.",
    h_st="Станция {s}: расписание электричек", dir_h="Направление {a} → {b}", work="Будни (понедельник – пятница)",
    non="Выходные и праздники", stations="Станции", lines_h="Линии", r_abs="Поезда по <b>АБШЕРОНУ</b>", r_dom="Поезда <b>ПО СТРАНЕ</b>",
    intro="Полное расписание пригородных электричек Баку. Выберите станцию — увидите ближайший поезд и сколько минут до него осталось.",
-   bps="Баку – Пиршаги – Сумгайыт", bxs="Баку – Хырдалан", other="Язык", langname="Azərbaycanca",
+   bps="Баку–Пиршаги–Сумгайыт", bxs="Баку–Хырдалан", bps_s="линия Пиршаги", bxs_s="линия Хырдалан", other="Язык", langname="Azərbaycanca",
    foot="Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Расписание обновлено {d}. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.",
    short="до {s}", and_="и"),
 }
@@ -142,7 +142,7 @@ def page(sched, L, station, root, ver, updated):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#123a7a">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="{root}manifest.webmanifest">
 <link rel="icon" href="{root}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}icon-192.png">
@@ -154,24 +154,23 @@ def page(sched, L, station, root, ver, updated):
 <body>
 <div class="wrap" id="app">
 <header>
-  <div class="top"><a class="brand" href="{href(root, L)}"><h1>{X['site']}</h1></a><div class="topr"><div class="clock" id="clock">--:--</div><a class="lang" href="{href(root, other, station)}" hreflang="{other}" lang="{other}">{'RU' if L == 'az' else 'AZ'}</a></div></div>
-  <div class="sub" id="today">{e(X['tag'])}</div>
+  <div class="top"><a class="brand" href="{href(root, L)}"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>{X['site']}</h1></a><a class="lang" href="{href(root, other, station)}" hreflang="{other}" lang="{other}">{'RU' if L == 'az' else 'AZ'}</a></div>
+  <div class="nowline"><span class="clock" id="clock">--:--</span><span class="sub" id="today">{e(X['tag'])}</span></div>
   <div class="seg sw region" role="group">
     <button data-region="abs">{X['r_abs']}</button><button class="arr" data-swap="region" aria-label="⇄">⇄</button><button data-region="dom">{X['r_dom']}</button>
   </div>
   <div class="seg sw lines" role="group" aria-label="{X['lines_h']}">
-    <button data-line="BPS"><b>BPS</b><small>{e(X['bps'])}</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>{e(X['bxs'])}</small></button>
+    <button data-line="BPS"><b>BPS</b><small>{e(X['bps_s'])}</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>{e(X['bxs_s'])}</small></button>
   </div>
 </header>
 <p class="dom" id="dom" hidden></p>
 <div class="ctl">
-  <div class="row" role="group" id="dirs"></div>
-  <div id="stwrap"><div class="lbl">{'Hansı stansiyadasınız?' if L == 'az' else 'Ваша станция?'}</div><div class="chips" id="stations" role="group"></div></div>
-  <div class="row" role="group" id="days"></div>
+  <div class="row dirs" role="group" id="dirs"></div>
+  <div class="row days" role="group" id="days"></div>
 </div>
-<section class="board" id="board" aria-live="polite"></section>
-<p class="note" id="note"></p>
-<div class="list" id="list"></div>
+<p class="notice" id="notice" hidden></p>
+<div class="gridwrap" id="gridwrap"><div class="gscroll" id="gscroll"></div></div>
+<section class="info" id="info"></section>
 <section class="tt">
 {body}
 </section>
@@ -189,20 +188,20 @@ def icons():
     from PIL import Image, ImageDraw
     for size in (192, 512):
         k = size / 512
-        im = Image.new("RGB", (size, size), "#123a7a")
+        im = Image.new("RGB", (size, size), "#3a9ad9")
         d = ImageDraw.Draw(im)
         d.rounded_rectangle([136 * k, 96 * k, 376 * k, 400 * k], radius=48 * k, fill="#ffffff")
-        d.rounded_rectangle([168 * k, 136 * k, 344 * k, 236 * k], radius=16 * k, fill="#123a7a")
+        d.rounded_rectangle([168 * k, 136 * k, 344 * k, 236 * k], radius=16 * k, fill="#3a9ad9")
         d.rectangle([136 * k, 268 * k, 376 * k, 296 * k], fill="#e2332c")
         for cx in (196, 316):
-            d.ellipse([(cx - 20) * k, (330 - 20) * k, (cx + 20) * k, (330 + 20) * k], fill="#123a7a")
+            d.ellipse([(cx - 20) * k, (330 - 20) * k, (cx + 20) * k, (330 + 20) * k], fill="#3a9ad9")
         d.line([(196 * k, 400 * k), (150 * k, 456 * k)], fill="#ffffff", width=int(20 * k))
         d.line([(316 * k, 400 * k), (362 * k, 456 * k)], fill="#ffffff", width=int(20 * k))
         im.save(OUT / f"icon-{size}.png")
     (OUT / "icon.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#123a7a"/>'
-        '<rect x="136" y="96" width="240" height="304" rx="48" fill="#fff"/><rect x="168" y="136" width="176" height="100" rx="16" fill="#123a7a"/>'
-        '<rect x="136" y="268" width="240" height="28" fill="#e2332c"/><circle cx="196" cy="330" r="20" fill="#123a7a"/><circle cx="316" cy="330" r="20" fill="#123a7a"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#3a9ad9"/>'
+        '<rect x="136" y="96" width="240" height="304" rx="48" fill="#fff"/><rect x="168" y="136" width="176" height="100" rx="16" fill="#3a9ad9"/>'
+        '<rect x="136" y="268" width="240" height="28" fill="#e2332c"/><circle cx="196" cy="330" r="20" fill="#3a9ad9"/><circle cx="316" cy="330" r="20" fill="#3a9ad9"/>'
         '<path d="M196 400 150 456M316 400 362 456" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>', "utf-8")
 
 
@@ -218,7 +217,8 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     ads = json.loads((DATA / "ads.json").read_text("utf-8")) if (DATA / "ads.json").exists() else {"active": False}
-    data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
+    notice = json.loads((DATA / "notice.json").read_text("utf-8")) if (DATA / "notice.json").exists() else {"active": False}
+    data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst NOTICE=" + json.dumps(notice, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
                + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES_RU, ensure_ascii=False) + ";\n")
     (OUT / "data.js").write_text(data_js, "utf-8")
     for f in ("app.js", "style.css"):
@@ -237,8 +237,8 @@ def main():
             urls.append(BASE + "/" + rel)
 
     (OUT / "manifest.webmanifest").write_text(json.dumps({
-        "name": "Qatarlar.az — elektrik qatarlarının cədvəli", "short_name": "Qatarlar",
-        "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#123a7a", "theme_color": "#123a7a",
+        "name": "Qatarlar — elektrik qatarlarının cədvəli", "short_name": "Qatarlar",
+        "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff",
         "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
         ensure_ascii=False, indent=1), "utf-8")
@@ -253,8 +253,8 @@ def main():
         + "".join(f"<url><loc>{u}</loc><lastmod>{upd[:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n", "utf-8")
     (OUT / "404.html").write_text(
         f'<!DOCTYPE html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>Səhifə tapılmadı | Qatarlar.az</title><body style="font:17px system-ui;padding:40px;text-align:center">'
-        f'<h1>Səhifə tapılmadı</h1><p><a href="/">Qatarlar.az ana səhifəsi</a> · <a href="/ru/">Главная страница</a></p></body></html>', "utf-8")
+        f'<title>Səhifə tapılmadı | Qatarlar</title><body style="font:17px system-ui;padding:40px;text-align:center">'
+        f'<h1>Səhifə tapılmadı</h1><p><a href="/">Qatarlar ana səhifəsi</a> · <a href="/ru/">Главная страница</a></p></body></html>', "utf-8")
     icons()
     print(f"Hazırdır: {len(urls)} səhifə, versiya {ver}")
 
