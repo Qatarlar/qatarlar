@@ -29,6 +29,17 @@ let st={region:"abs",line:"BPS",dir:store.get("dir","fromBaku"),day:"auto",stati
 if(CFG.station){st.station=CFG.station;if(!has(st.line,CFG.station))st.line=has("BPS",CFG.station)?"BPS":"BXS"}
 if(!DATA[st.line+"_work_"+st.dir]){st.line="BPS";st.dir="fromBaku"}
 {const v=document.createElement("div");v.className="row views";v.id="views";v.setAttribute("role","group");$("dirs").before(v);
+ const A=(typeof ADS!=="undefined"&&ADS.active)?(ADS[L]||ADS.az):null;
+ if(A){const s=document.createElement("button");s.className="adstrip";s.id="adstrip";s.type="button";
+  s.innerHTML=`<span class="adlbl">${L==="ru"?"Реклама":"Reklam"}</span><span class="adtxt">${esc(A.strip)}</span><span class="adgo">›</span>`;$("days").after(s);
+  const pn=document.createElement("div");pn.className="adpanel";pn.id="adpanel";pn.hidden=true;pn.setAttribute("role","dialog");
+  pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="✕">✕</button><span class="adlbl">${L==="ru"?"Реклама":"Reklam"}</span><h3>${esc(A.title)}</h3><p>${esc(A.text)}</p>${ADS.link?`<a class="adlink" href="${esc(ADS.link)}" rel="sponsored noopener">${esc(A.button||ADS.link)}</a>`:""}<div class="adbar"><i id="adbar"></i></div></div>`;
+  document.body.append(pn);
+  let tm=null;const close=()=>{pn.hidden=true;clearTimeout(tm)};
+  s.addEventListener("click",()=>{pn.hidden=false;const bar=$("adbar");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,(ADS.seconds||8)*1000)});
+  pn.addEventListener("click",e=>{if(e.target===pn||e.target.id==="adx")close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  document.documentElement.style.setProperty("--adsec",(ADS.seconds||8)+"s")}
  const g=document.createElement("div");g.id="grid";g.className="gridwrap";$("list").after(g);}
 const dayType=()=>st.day==="auto"?autoType(bakuNow()):st.day;
 
@@ -41,7 +52,7 @@ function trainsAt(tb,si){const S=tb.s;
 function render(){
   document.querySelectorAll("[data-region]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.region===st.region));
   const dom=st.region==="dom";$("dom").hidden=!dom;$("dom").textContent=T.dom;
-  document.querySelector(".seg.lines").hidden=dom;document.querySelector(".ctl").hidden=dom;
+  document.querySelector(".seg.lines").hidden=dom;document.querySelector(".ctl").hidden=dom;if($("adstrip"))$("adstrip").hidden=dom;
   if(dom){for(const id of ["board","note","list","grid"])$(id).hidden=true;return}
   let tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s;
   if(st.station&&S.indexOf(st.station)===S.length-1){
@@ -60,7 +71,7 @@ function render(){
   const cur=dayType();$("days").className="row days";
   $("days").innerHTML=`<button class="today" data-day="auto" aria-pressed="${st.day==="auto"}">${T.todayIs}<b>${at==="work"?T.workl:T.nonl}</b></button>`+[["work",T.work],["nonwork",T.non]].map(([v,t])=>`<button class="pill${v===at?" istoday":""}" data-day="${v}" aria-pressed="${cur===v}">${esc(t)}</button>`).join("");
 
-  $("views").innerHTML=[["st",T.vSt],["grid",T.vGrid]].map(([v,t])=>`<button class="pill" data-view="${v}" aria-pressed="${st.view===v}">${t}</button>`).join("");
+  $("views").innerHTML=[["grid",T.vGrid],["st",T.vSt]].map(([v,t])=>`<button class="pill" data-view="${v}" aria-pressed="${st.view===v}">${t}</button>`).join("");
   const isGrid=st.view==="grid";
   for(const id of ["board","note","list","stwrap"])$(id).hidden=isGrid;
   $("grid").hidden=!isGrid;
@@ -95,7 +106,7 @@ function renderGrid(tb,si,at){
   const cls=i=>{const c=[];if(live&&(nextI<0||i<nextI))c.push("past");if(i===nextI)c.push("nx");return c.join(" ")};
   const head=`<tr><th class="c0">${T.station}</th>${cols.map((c,i)=>`<th class="${cls(i)}">${esc(c.no)}${c.end!==tail?`<small>${esc(f(T.till,{s:N(c.end)}))}</small>`:""}</th>`).join("")}</tr>`;
   const body=S.map((s,j)=>`<tr class="${j===si?"sel":""}"><th class="c0">${esc(N(s))}</th>${cols.map((c,i)=>{const x=c.ts[j];return`<td class="${cls(i)}${x&&live&&toMin(x)>=nm&&toMin(x)-nm<=15?" soon":""}">${x||"·"}</td>`}).join("")}</tr>`).join("");
-  const g=$("grid");g.innerHTML=`<p class="gnote">${T.gridNote}</p><div class="gscroll" id="gscroll"><table class="tt2"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  const g=$("grid");g.innerHTML=`<div class="gscroll" id="gscroll"><table class="tt2"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   const sc=$("gscroll"),th=sc.querySelectorAll("thead th")[Math.max(0,nextI)+1],c0=sc.querySelector("thead .c0");
   const align=()=>{if(th&&nextI>0)sc.scrollLeft+=th.getBoundingClientRect().left-c0.getBoundingClientRect().right};
   requestAnimationFrame(align);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(align);

@@ -217,7 +217,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    data_js = ("const DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
+    ads = json.loads((DATA / "ads.json").read_text("utf-8")) if (DATA / "ads.json").exists() else {"active": False}
+    data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
                + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES_RU, ensure_ascii=False) + ";\n")
     (OUT / "data.js").write_text(data_js, "utf-8")
     for f in ("app.js", "style.css"):

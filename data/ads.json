@@ -1,0 +1,18 @@
+{
+ "_qeyd": "Reklam ayarları. active: true/false. seconds: pəncərə neçə saniyə açıq qalsın. link: reklamçının saytı (boş ola bilər).",
+ "active": true,
+ "seconds": 8,
+ "link": "",
+ "az": {
+  "strip": "Bu yerdə sizin reklamınız ola bilər",
+  "title": "Reklamınız burada",
+  "text": "Hər gün minlərlə sərnişin bu cədvələ baxır. Mağazanızı, xidmətinizi və ya elanınızı onlara göstərin.",
+  "button": "Ətraflı"
+ },
+ "ru": {
+  "strip": "Здесь может быть ваша реклама",
+  "title": "Ваша реклама здесь",
+  "text": "Каждый день тысячи пассажиров смотрят это расписание. Покажите им ваш магазин, услугу или объявление.",
+  "button": "Подробнее"
+ }
+}
