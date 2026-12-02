@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sabunçu: elektrik qatarı cədvəli (Bakı və Sumqayıt) | Qatarlar.az</title>
 <meta name="description" content="Sabunçu stansiyasından elektrik qatarlarının cədvəli: Bakı və Sumqayıt istiqamətləri, iş və qeyri-iş günləri. Növbəti qatar və neçə dəqiqə qaldığı.">
-<link rel="canonical" href="https://qatarlar.az/stansiya/sabuncu/">
-<link rel="alternate" hreflang="az" href="https://qatarlar.az/stansiya/sabuncu/">
-<link rel="alternate" hreflang="ru" href="https://qatarlar.az/ru/stansiya/sabuncu/">
-<link rel="alternate" hreflang="x-default" href="https://qatarlar.az/stansiya/sabuncu/">
+<link rel="canonical" href="https://qatarlar.com/stansiya/sabuncu/">
+<link rel="alternate" hreflang="az" href="https://qatarlar.com/stansiya/sabuncu/">
+<link rel="alternate" hreflang="ru" href="https://qatarlar.com/ru/stansiya/sabuncu/">
+<link rel="alternate" hreflang="x-default" href="https://qatarlar.com/stansiya/sabuncu/">
 <meta property="og:title" content="Sabunçu: elektrik qatarı cədvəli (Bakı və Sumqayıt) | Qatarlar.az">
 <meta property="og:description" content="Sabunçu stansiyasından elektrik qatarlarının cədvəli: Bakı və Sumqayıt istiqamətləri, iş və qeyri-iş günləri. Növbəti qatar və neçə dəqiqə qaldığı.">
-<meta property="og:url" content="https://qatarlar.az/stansiya/sabuncu/">
+<meta property="og:url" content="https://qatarlar.com/stansiya/sabuncu/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#123a7a">
 <link rel="manifest" href="../../manifest.webmanifest">
@@ -20,21 +20,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=7b73f2f5">
+<link rel="stylesheet" href="../../style.css?v=547a7c9c">
 </head>
 <body>
 <div class="wrap" id="app">
 <header>
   <div class="top"><a class="brand" href="../../"><h1>Qatarlar.az</h1></a><div class="topr"><div class="clock" id="clock">--:--</div><a class="lang" href="../../ru/stansiya/sabuncu/" hreflang="ru" lang="ru">RU</a></div></div>
   <div class="sub" id="today">Elektrik qatarlarının hərəkət cədvəli</div>
-  <div class="seg" role="group" aria-label="Xətlər">
-    <button data-line="BPS"><b>BPS</b><small>Bakı – Pirşağı – Sumqayıt</small></button>
-    <button data-line="BXS"><b>BXS</b><small>Bakı – Xırdalan</small></button>
+  <div class="seg sw region" role="group">
+    <button data-region="abs"><b>ABŞERON</b> üzrə qatarlar</button><button class="arr" data-swap="region" aria-label="⇄">⇄</button><button data-region="dom"><b>ÖLKƏDAXİLİ</b> qatarlar</button>
+  </div>
+  <div class="seg sw lines" role="group" aria-label="Xətlər">
+    <button data-line="BPS"><b>BPS</b><small>Bakı – Pirşağı – Sumqayıt</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>Bakı – Xırdalan</small></button>
   </div>
 </header>
+<p class="dom" id="dom" hidden></p>
 <div class="ctl">
   <div class="row" role="group" id="dirs"></div>
-  <div><div class="lbl">Hansı stansiyadasınız?</div><div class="chips" id="stations" role="group"></div></div>
+  <div id="stwrap"><div class="lbl">Hansı stansiyadasınız?</div><div class="chips" id="stations" role="group"></div></div>
   <div class="row" role="group" id="days"></div>
 </div>
 <section class="board" id="board" aria-live="polite"></section>
@@ -55,7 +58,7 @@
 <footer>Bu, Azərbaycan Dəmir Yollarının (ADY) rəsmi saytı deyil. Məlumat mənbəyi: <a href="https://ticket.ady.az/">ticket.ady.az</a>. Cədvəl sonuncu dəfə 01.12.2026 tarixində yenilənib. Bayram və istirahət günlərində qeyri-iş günü cədvəli tətbiq olunur. Dəqiq məlumat üçün ADY: 1822.</footer>
 </div>
 <script>const CFG={"lang": "az", "station": "Sabunçu", "root": "../../"};</script>
-<script src="../../data.js?v=7b73f2f5"></script>
-<script src="../../app.js?v=7b73f2f5"></script>
+<script src="../../data.js?v=547a7c9c"></script>
+<script src="../../app.js?v=547a7c9c"></script>
 </body>
 </html>

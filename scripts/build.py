@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, DATA, OUT = ROOT / "site_src", ROOT / "data", ROOT / "site"
-BASE = "https://qatarlar.az"   # əsas domen; dəyişsə, yalnız burada dəyişin
+BASE = "https://qatarlar.com"   # əsas domen; dəyişsə, yalnız burada dəyişin
 PREVIEW = "--preview" in sys.argv
 
 NAMES_RU = {"Bakı": "Баку", "Keşlə": "Кешля", "Koroğlu": "Кёроглу", "Bakıxanov": "Бакиханов", "Sabunçu": "Сабунчу",
@@ -29,7 +29,7 @@ TX = {
    st_title="{s}: elektrik qatarı cədvəli ({d}) | Qatarlar.az",
    st_desc="{s} stansiyasından elektrik qatarlarının cədvəli: {d} istiqamətləri, iş və qeyri-iş günləri. Növbəti qatar və neçə dəqiqə qaldığı.",
    h_st="{s} stansiyası: qatar cədvəli", dir_h="{a} → {b} istiqaməti", work="İş günləri (bazar ertəsi – cümə)",
-   non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər",
+   non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər", r_abs="<b>ABŞERON</b> üzrə qatarlar", r_dom="<b>ÖLKƏDAXİLİ</b> qatarlar",
    intro="Bakı ətrafı elektrik qatarlarının tam cədvəli. Stansiyanızı seçin: növbəti qatarı və neçə dəqiqə qaldığını görəcəksiniz.",
    bps="Bakı – Pirşağı – Sumqayıt", bxs="Bakı – Xırdalan", other="Lang", langname="Русский",
    foot="Bu, Azərbaycan Dəmir Yollarının (ADY) rəsmi saytı deyil. Məlumat mənbəyi: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Cədvəl sonuncu dəfə {d} tarixində yenilənib. Bayram və istirahət günlərində qeyri-iş günü cədvəli tətbiq olunur. Dəqiq məlumat üçün ADY: 1822.",
@@ -40,7 +40,7 @@ TX = {
    st_title="{s}: расписание электричек ({d}) | Qatarlar.az",
    st_desc="Расписание электричек со станции {s}: направления {d}, будни и выходные. Ближайший поезд и сколько минут до него.",
    h_st="Станция {s}: расписание электричек", dir_h="Направление {a} → {b}", work="Будни (понедельник – пятница)",
-   non="Выходные и праздники", stations="Станции", lines_h="Линии",
+   non="Выходные и праздники", stations="Станции", lines_h="Линии", r_abs="Поезда по <b>АБШЕРОНУ</b>", r_dom="Поезда <b>ПО СТРАНЕ</b>",
    intro="Полное расписание пригородных электричек Баку. Выберите станцию — увидите ближайший поезд и сколько минут до него осталось.",
    bps="Баку – Пиршаги – Сумгайыт", bxs="Баку – Хырдалан", other="Язык", langname="Azərbaycanca",
    foot="Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Расписание обновлено {d}. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.",
@@ -156,14 +156,17 @@ def page(sched, L, station, root, ver, updated):
 <header>
   <div class="top"><a class="brand" href="{href(root, L)}"><h1>{X['site']}</h1></a><div class="topr"><div class="clock" id="clock">--:--</div><a class="lang" href="{href(root, other, station)}" hreflang="{other}" lang="{other}">{'RU' if L == 'az' else 'AZ'}</a></div></div>
   <div class="sub" id="today">{e(X['tag'])}</div>
-  <div class="seg" role="group" aria-label="{X['lines_h']}">
-    <button data-line="BPS"><b>BPS</b><small>{e(X['bps'])}</small></button>
-    <button data-line="BXS"><b>BXS</b><small>{e(X['bxs'])}</small></button>
+  <div class="seg sw region" role="group">
+    <button data-region="abs">{X['r_abs']}</button><button class="arr" data-swap="region" aria-label="⇄">⇄</button><button data-region="dom">{X['r_dom']}</button>
+  </div>
+  <div class="seg sw lines" role="group" aria-label="{X['lines_h']}">
+    <button data-line="BPS"><b>BPS</b><small>{e(X['bps'])}</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>{e(X['bxs'])}</small></button>
   </div>
 </header>
+<p class="dom" id="dom" hidden></p>
 <div class="ctl">
   <div class="row" role="group" id="dirs"></div>
-  <div><div class="lbl">{'Hansı stansiyadasınız?' if L == 'az' else 'Ваша станция?'}</div><div class="chips" id="stations" role="group"></div></div>
+  <div id="stwrap"><div class="lbl">{'Hansı stansiyadasınız?' if L == 'az' else 'Ваша станция?'}</div><div class="chips" id="stations" role="group"></div></div>
   <div class="row" role="group" id="days"></div>
 </div>
 <section class="board" id="board" aria-live="polite"></section>

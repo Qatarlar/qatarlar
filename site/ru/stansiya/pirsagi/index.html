@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пиршаги: расписание электричек (Баку и Сумгайыт) | Qatarlar.az</title>
 <meta name="description" content="Расписание электричек со станции Пиршаги: направления Баку и Сумгайыт, будни и выходные. Ближайший поезд и сколько минут до него.">
-<link rel="canonical" href="https://qatarlar.az/ru/stansiya/pirsagi/">
-<link rel="alternate" hreflang="az" href="https://qatarlar.az/stansiya/pirsagi/">
-<link rel="alternate" hreflang="ru" href="https://qatarlar.az/ru/stansiya/pirsagi/">
-<link rel="alternate" hreflang="x-default" href="https://qatarlar.az/stansiya/pirsagi/">
+<link rel="canonical" href="https://qatarlar.com/ru/stansiya/pirsagi/">
+<link rel="alternate" hreflang="az" href="https://qatarlar.com/stansiya/pirsagi/">
+<link rel="alternate" hreflang="ru" href="https://qatarlar.com/ru/stansiya/pirsagi/">
+<link rel="alternate" hreflang="x-default" href="https://qatarlar.com/stansiya/pirsagi/">
 <meta property="og:title" content="Пиршаги: расписание электричек (Баку и Сумгайыт) | Qatarlar.az">
 <meta property="og:description" content="Расписание электричек со станции Пиршаги: направления Баку и Сумгайыт, будни и выходные. Ближайший поезд и сколько минут до него.">
-<meta property="og:url" content="https://qatarlar.az/ru/stansiya/pirsagi/">
+<meta property="og:url" content="https://qatarlar.com/ru/stansiya/pirsagi/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#123a7a">
 <link rel="manifest" href="../../../manifest.webmanifest">
@@ -20,21 +20,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../style.css?v=7b73f2f5">
+<link rel="stylesheet" href="../../../style.css?v=547a7c9c">
 </head>
 <body>
 <div class="wrap" id="app">
 <header>
   <div class="top"><a class="brand" href="../../../ru/"><h1>Qatarlar.az</h1></a><div class="topr"><div class="clock" id="clock">--:--</div><a class="lang" href="../../../stansiya/pirsagi/" hreflang="az" lang="az">AZ</a></div></div>
   <div class="sub" id="today">Расписание электричек Абшерона</div>
-  <div class="seg" role="group" aria-label="Линии">
-    <button data-line="BPS"><b>BPS</b><small>Баку – Пиршаги – Сумгайыт</small></button>
-    <button data-line="BXS"><b>BXS</b><small>Баку – Хырдалан</small></button>
+  <div class="seg sw region" role="group">
+    <button data-region="abs">Поезда по <b>АБШЕРОНУ</b></button><button class="arr" data-swap="region" aria-label="⇄">⇄</button><button data-region="dom">Поезда <b>ПО СТРАНЕ</b></button>
+  </div>
+  <div class="seg sw lines" role="group" aria-label="Линии">
+    <button data-line="BPS"><b>BPS</b><small>Баку – Пиршаги – Сумгайыт</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>Баку – Хырдалан</small></button>
   </div>
 </header>
+<p class="dom" id="dom" hidden></p>
 <div class="ctl">
   <div class="row" role="group" id="dirs"></div>
-  <div><div class="lbl">Ваша станция?</div><div class="chips" id="stations" role="group"></div></div>
+  <div id="stwrap"><div class="lbl">Ваша станция?</div><div class="chips" id="stations" role="group"></div></div>
   <div class="row" role="group" id="days"></div>
 </div>
 <section class="board" id="board" aria-live="polite"></section>
@@ -55,7 +58,7 @@
 <footer>Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href="https://ticket.ady.az/">ticket.ady.az</a>. Расписание обновлено 01.12.2026. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.</footer>
 </div>
 <script>const CFG={"lang": "ru", "station": "Pirşağı", "root": "../../../"};</script>
-<script src="../../../data.js?v=7b73f2f5"></script>
-<script src="../../../app.js?v=7b73f2f5"></script>
+<script src="../../../data.js?v=547a7c9c"></script>
+<script src="../../../app.js?v=547a7c9c"></script>
 </body>
 </html>
