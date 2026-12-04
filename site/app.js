@@ -2,7 +2,7 @@
 {
 const L=CFG.lang;
 const T={
- az:{next:"Növbəti qatar",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
+ az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Diqqət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
   work:"İş günü",non:"Qeyri-iş günü",workl:"iş günü",nonl:"qeyri-iş günü",
   none:"Bu stansiyadan bu istiqamətdə qatar yoxdur",terminal:"{s} bu istiqamətdə son dayanacaqdır. Yuxarıda əks istiqaməti seçin.",
   over:"Bu gün {s} stansiyasından qatar qalmayıb",tmr:"sabah ilk qatar",tmrNote:"Sabah {t} cədvəli ilə",first:"ilk qatar",last:"Son qatar",total:"cəmi {n} qatar",
@@ -11,8 +11,9 @@ const T={
   station:"Stansiya",pick:"Stansiyanızın adına cədvəldə toxunun: o, \"mənim stansiyam\" olacaq və məlumatı burada açılacaq.",
   my:"Mənim stansiyam",back:"↑ Cədvələ qayıt",print:"A4 çap et",full:"Tam ekran",close:"Bağla",
   dom:"Ölkədaxili qatarların (Bakı – Gəncə, Bakı – Balakən, Bakı – Astara və s.) cədvəli tezliklə əlavə olunacaq.",
-  ad:"Reklam",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil"},
- ru:{next:"Ближайший поезд",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
+  ad:"Reklam",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
+  sat:"şənbə",sun:"bazar",hol:"bayram",wn:"{w} – {r} gün",sw:"Digər cədvələ keç"},
+ ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
   work:"Будни",non:"Выходные",workl:"будний день",nonl:"выходной",
   none:"С этой станции в этом направлении поездов нет",terminal:"{s} — конечная в этом направлении. Выберите обратное направление вверху.",
   over:"Сегодня со станции {s} поездов больше нет",tmr:"первый поезд завтра",tmrNote:"Завтра: {t}",first:"первый поезд",last:"Последний",total:"всего {n}",
@@ -21,10 +22,22 @@ const T={
   station:"Станция",pick:"Нажмите на название вашей станции в таблице: она станет «моей станцией», и информация откроется здесь.",
   my:"Моя станция",back:"↑ К таблице",print:"Печать A4",full:"Во весь экран",close:"Закрыть",
   dom:"Расписание поездов по стране (Баку – Гянджа, Баку – Балакен, Баку – Астара и др.) скоро появится.",
-  ad:"Реклама",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY"}
+  ad:"Реклама",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
+  sat:"суббота",sun:"воскресенье",hol:"праздник",wn:"{w} – {r} день",sw:"Другое расписание"},
+ en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",here:"Starts here",exp:"Express",then:"Then:",
+  work:"Weekday",non:"Weekend",workl:"working day",nonl:"day off",
+  none:"No trains from this station in this direction",terminal:"{s} is the last stop in this direction. Choose the opposite direction above.",
+  over:"No more trains from {s} today",tmr:"first train tomorrow",tmrNote:"Tomorrow: {t} timetable",first:"first train",last:"Last train",total:"{n} trains in total",
+  showPast:"Show {n} trains that have left today",hidePast:"Hide past trains",note:"{n} trains from {s} towards {d}. Tap a train to see all its stops.",
+  wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mn:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  station:"Station",pick:"Tap your station's name in the table: it becomes \"my station\" and its details open here.",
+  my:"My station",back:"↑ Back to table",print:"Print A4",full:"Full screen",close:"Close",
+  dom:"Timetables of domestic trains (Baku – Ganja, Baku – Balakan, Baku – Astara and others) are coming soon.",
+  ad:"Ad",printTitle:"{s} station → {d}",printFoot:"Source: ticket.ady.az · qatarlar.com · Not the official ADY timetable",
+  sat:"Saturday",sun:"Sunday",hol:"public holiday",wn:"{w} – day {r}",sw:"Switch timetable"}
 }[L];
 const f=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
-const N=s=>L==="ru"?(NAMES[s]||s):s;
+const N=s=>(NAMES[L]&&NAMES[L][s])||s;
 const FAR={BPS:"Sumqayıt",BXS:"Xırdalan"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -51,11 +64,11 @@ const dayType=()=>st.day||todayType();
 // Reklam zolağı və pəncərəsi
 {const A=(typeof ADS!=="undefined"&&ADS.active)?(ADS[L]||ADS.az):null;
  if(A){const s=document.createElement("button");s.className="adstrip";s.id="adstrip";s.type="button";
-  s.innerHTML=`<span class="adlbl">${T.ad}</span><span class="adtxt">${esc(A.strip)}</span><span class="adgo">›</span>`;$("days").after(s);
+  s.innerHTML=`<span class="adlbl">${T.ad}</span><span class="adtxt">${esc(A.strip)}</span><span class="adgo">›</span>`;$("dirs").after(s);
   const pn=document.createElement("div");pn.className="adpanel";pn.id="adpanel";pn.hidden=true;pn.setAttribute("role","dialog");
   pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="${T.close}">✕</button><span class="adlbl">${T.ad}</span><h3>${esc(A.title)}</h3><p>${esc(A.text)}</p>${ADS.link?`<a class="adlink" href="${esc(ADS.link)}" rel="sponsored noopener">${esc(A.button||ADS.link)}</a>`:""}<div class="adbar"><i id="adbar"></i></div></div>`;
   document.body.append(pn);
-  const sec=ADS.seconds||5;document.documentElement.style.setProperty("--adsec",sec+"s");
+  const sec=ADS.seconds||10;document.documentElement.style.setProperty("--adsec",sec+"s");
   let tm=null;const close=()=>{pn.hidden=true;clearTimeout(tm)};
   s.addEventListener("click",()=>{pn.hidden=false;const bar=$("adbar");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,sec*1000)});
   pn.addEventListener("click",e=>{if(e.target===pn||e.target.id==="adx")close()});
@@ -70,15 +83,15 @@ function trainsAt(tb,si){const S=tb.s;
   }).filter(x=>x&&x.lastI>si).sort((a,b)=>a.m-b.m)}
 
 function render(){
-  document.querySelectorAll("[data-region]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.region===st.region));
+  document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
   const dom=st.region==="dom";$("dom").hidden=!dom;$("dom").textContent=T.dom;
-  for(const el of [document.querySelector(".seg.lines"),document.querySelector(".ctl"),$("adstrip"),$("gridwrap"),$("info")])if(el)el.hidden=dom;
+  for(const el of [document.querySelector(".lines"),document.querySelector(".ctl"),$("adstrip"),$("gridwrap"),$("info"),document.querySelector("section.tt")])if(el)el.hidden=dom;
   if(dom)return;
   document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
-  $("dirs").innerHTML=[["fromBaku",N("Bakı")+" → "+N(far)],["toBaku",N(far)+" → "+N("Bakı")]].map(([v,t])=>`<button class="pill dir" data-dir="${v}" aria-pressed="${st.dir===v}">${esc(t)}</button>`).join("");
-  const tt=todayType(),cur=dayType();
-  $("days").innerHTML=[["work",T.work],["nonwork",T.non]].map(([v,t])=>`<button class="pill day${v===tt?" istoday":""}" data-day="${v}" aria-pressed="${cur===v}">${esc(t)}</button>`).join("");
+  // İstiqamətlər iki sütunda: solda BPS-in, sağda BXS-in istiqamətləri (hər biri öz xəttinin altında)
+  $("dirs").innerHTML=["fromBaku","toBaku"].map(v=>["BPS","BXS"].map(l=>{const fr=FAR[l],t=v==="fromBaku"?N("Bakı")+" → "+N(fr):N(fr)+" → "+N("Bakı");
+    return`<button class="pill dir" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}">${esc(t)}</button>`}).join("")).join("");
   renderGrid(tb);renderInfo(tb);
 }
 
@@ -89,7 +102,11 @@ function renderGrid(tb){
   const nextI=live?cols.findIndex(c=>c.last>=nm):-1;
   const cls=i=>(live&&(nextI<0||i<nextI)?"past":"")+(i===nextI?" nx":"");
   const head=`<tr><th class="c0">${T.station}<button class="fullbtn" data-full="1" type="button" title="${st.full?T.close:T.full}" aria-label="${st.full?T.close:T.full}">${st.full?"✕":"⛶"}</button></th>${cols.map((c,i)=>`<th class="${cls(i)}">${esc(c.no)}${c.end!==tail?`<small>${esc(f(T.till,{s:N(c.end)}))}</small>`:""}</th>`).join("")}</tr>`;
-  const body=S.map((s,j)=>`<tr class="${j===si?"sel":""}"><th class="c0"><button class="stb" data-st="${esc(s)}" type="button">${j===si?"★ ":""}${esc(N(s))}</button></th>${cols.map((c,i)=>{const x=c.ts[j];return`<td class="${cls(i)}${x&&live&&toMin(x)>=nm&&toMin(x)-nm<=15?" soon":""}">${x||"·"}</td>`}).join("")}</tr>`).join("");
+  // Qırmızı xana: seçilmiş stansiyaya gələn növbəti qatar indi haradadır
+  let hi=-1,hj=-1;
+  if(live){hi=si>=0?cols.findIndex(c=>c.ts[si]&&toMin(c.ts[si])>=nm):nextI;
+    if(hi>=0){const ts=cols[hi].ts;ts.forEach((x,j)=>{if(x&&toMin(x)<=nm)hj=j});if(hj<0)hj=ts.findIndex(x=>x)}}
+  const body=S.map((s,j)=>`<tr class="${j===si?"sel":""}"><th class="c0"><button class="stb" data-st="${esc(s)}" type="button">${j===si?"★ ":""}${esc(N(s))}</button></th>${cols.map((c,i)=>{const x=c.ts[j];return`<td class="${cls(i)}${i===hi&&j===hj?" here":""}">${x||"·"}</td>`}).join("")}</tr>`).join("");
   const sc=$("gscroll"),keep=st.keepScroll?{l:sc.scrollLeft,t:sc.scrollTop}:null;
   sc.innerHTML=`<table class="tt2"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   $("gridwrap").classList.toggle("full",st.full);document.body.classList.toggle("noscroll",st.full);
@@ -114,6 +131,8 @@ function renderInfo(tb){
   else if(live&&nextI>=0){const x=list[nextI],left=x.m-nm;
     b=`<div class="k">${T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span></div>
     <div class="meta">№ ${esc(x.no)} → <strong>${esc(N(x.to))}</strong>, ${T.arr} ${x.end} ${tag(x)}</div>`;
+    if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
+      b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx?nx.t:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
     const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then">${T.then} ${more.map(m=>`<span><b>${m.t}</b> → ${esc(N(m.to))}</span>`).join("")}</div>`}
   else if(live){const tm=new Date(now);tm.setDate(tm.getDate()+1);const ty=autoType(tm),tl=trainsAt(DATA[st.line+"_"+ty+"_"+st.dir],si);
     b=`<div class="k">${esc(f(T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>`}
@@ -130,16 +149,22 @@ function renderInfo(tb){
   $("info").innerHTML=top+`<section class="board" aria-live="polite">${b}</section><p class="note">${esc(f(T.note,{s:N(st.station),d:dest,n:list.length}))}</p><div class="list">${rows}</div><div class="acts"><button class="pill small" data-print="1" type="button">🖨 ${T.print}</button><button class="pill small" data-back="1" type="button">${T.back}</button></div>`+pr;
 }
 
-function tick(){const n=bakuNow();$("clock").textContent=pad(n.getHours())+":"+pad(n.getMinutes());
-  $("today").textContent=T.wd[n.getDay()]+", "+n.getDate()+" "+T.mn[n.getMonth()]+" · "+(autoType(n)==="work"?T.workl:T.nonl)}
+// 2-ci sətir: [iş günü düyməsi] · tarix · həftənin neçənci günü (I–VII, bazar ertəsi = I): "Cümə – V gün" · günün statusu
+const ROMAN=["VII","I","II","III","IV","V","VI"];
+function tick(){const n=bakuNow(),y=n.getFullYear(),w=n.getDay();$("clock").textContent=pad(n.getHours())+":"+pad(n.getMinutes());
+  // Statusu düymədir: bugünkü cədvəl — yaşıl; basanda digər cədvəl — boz; bir də basanda geri
+  const tt=autoType(n),cur=dayType(),isT=cur===tt,why=w===6?T.sat:w===0?T.sun:T.hol;
+  let lab=(cur==="work"?T.workl:T.nonl)+(isT&&cur==="nonwork"?" ("+why+")":"");lab=lab.charAt(0).toLocaleUpperCase(L==="az"?"az":L)+lab.slice(1);
+  $("today").innerHTML=`<button type="button" class="daybtn${isT?"":" alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}">${esc(lab)} ⇄</button><span>${pad(n.getDate())}.${pad(n.getMonth()+1)}.${y}</span><span class="wdn">${esc(f(T.wn,{w:T.wd[w],r:ROMAN[w]}))}</span>`}
 
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#app"))return;
   const d=t.dataset;let scrollTo=null;
   if(d.region)st.region=d.region;
   else if(d.swap==="region")st.region=st.region==="abs"?"dom":"abs";
   else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false}
-  else if(d.dir){st.dir=d.dir;store.set("dir",st.dir);st.open=null}
-  else if(d.day)st.day=d.day===todayType()?null:d.day;
+  else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null}
+  else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn)}
+  else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
   else if(d.st){st.station=d.st;store.set(myKey(st.line),d.st);st.open=null;st.past=false;st.keepScroll=true;if(st.full)st.full=false;scrollTo="info"}
   else if(d.full){st.full=!st.full;st.keepScroll=true}
   else if(d.back)scrollTo="gridwrap";
@@ -150,6 +175,25 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   render();
   if(scrollTo)setTimeout(()=>{try{$(scrollTo).scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60);
 });
+// Səsli xəbər: düymə basılanda qalan dəqiqəni deyir; qatar stansiyaya daxil olanda (gedişdən ~45 san. əvvəl) xəbərdarlıq edir
+const CAN_SPEAK="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+let VO=null,WL=null;
+function pickVoice(){const vs=speechSynthesis.getVoices(),by=p=>vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(p));
+  return L==="az"?(by("az")||by("tr")):by(L)}
+function say(text){if(!CAN_SPEAK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=pickVoice();
+  u.lang=v?v.lang:({az:"az-AZ",ru:"ru-RU",en:"en-US"})[L];if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function minWords(n,acc){if(L==="ru"){const a=n%10,b=n%100;return n+" "+(a===1&&b!==11?(acc?"минуту":"минута"):a>=2&&a<=4&&(b<12||b>14)?"минуты":"минут")}
+  if(L==="en")return n+(n===1?" minute":" minutes");return n+" dəqiqə"}
+function secLeft(t){const n=bakuNow();return toMin(t)*60-(n.getHours()*3600+n.getMinutes()*60+n.getSeconds())}
+function lockScreen(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{WL=l}).catch(()=>{})}catch(e){}}
+function voiceOn(no,t,nx){VO={no,t,nx,station:st.station,done:false};lockScreen();
+  const left=Math.ceil(secLeft(t)/60);say(left<=0?T.sNow:f(T.sIn,{m:minWords(left)}));render()}
+function voiceOff(){VO=null;try{speechSynthesis.cancel()}catch(e){}try{if(WL)WL.release()}catch(e){}WL=null;render()}
+document.addEventListener("visibilitychange",()=>{if(VO&&document.visibilityState==="visible")lockScreen()});
+setInterval(()=>{if(!VO)return;const s=secLeft(VO.t);
+  if(!VO.done&&s<=45&&s>-30){VO.done=true;say(f(T.sArr,{s:N(VO.station)})+(VO.nx?f(T.sNext,{m:minWords(Math.max(1,Math.round(secLeft(VO.nx)/60)),1)}):""));try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+  else if(s<=-60)voiceOff()},1000);
+
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.full){st.full=false;st.keepScroll=true;render()}});
 tick();render();
 let lm=-1;setInterval(()=>{const n=bakuNow();if(n.getMinutes()!==lm){lm=n.getMinutes();tick();if(!st.open&&!st.full){st.keepScroll=true;render()}}},5000);

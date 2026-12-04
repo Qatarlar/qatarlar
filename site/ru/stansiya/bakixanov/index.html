@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://qatarlar.com/ru/stansiya/bakixanov/">
 <link rel="alternate" hreflang="az" href="https://qatarlar.com/stansiya/bakixanov/">
 <link rel="alternate" hreflang="ru" href="https://qatarlar.com/ru/stansiya/bakixanov/">
+<link rel="alternate" hreflang="en" href="https://qatarlar.com/en/stansiya/bakixanov/">
 <link rel="alternate" hreflang="x-default" href="https://qatarlar.com/stansiya/bakixanov/">
 <meta property="og:title" content="Бакиханов: расписание электричек (Баку и Сумгайыт) | Qatarlar">
 <meta property="og:description" content="Расписание электричек со станции Бакиханов: направления Баку и Сумгайыт, будни и выходные. Ближайший поезд и сколько минут до него.">
@@ -19,25 +20,22 @@
 <link rel="apple-touch-icon" href="../../../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../style.css?v=c5fea981">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css?v=69c48bc2">
 </head>
 <body>
 <div class="wrap" id="app">
 <header>
-  <div class="top"><a class="brand" href="../../../ru/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Qatarlar</h1></a><a class="lang" href="../../../stansiya/bakixanov/" hreflang="az" lang="az">AZ</a></div>
-  <div class="nowline"><span class="clock" id="clock">--:--</span><span class="sub" id="today">Расписание электричек Абшерона</span></div>
-  <div class="seg sw region" role="group">
-    <button data-region="abs">Поезда по <b>АБШЕРОНУ</b></button><button class="arr" data-swap="region" aria-label="⇄">⇄</button><button data-region="dom">Поезда <b>ПО СТРАНЕ</b></button>
-  </div>
-  <div class="seg sw lines" role="group" aria-label="Линии">
-    <button data-line="BPS"><b>BPS</b><small>линия Пиршаги</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>линия Хырдалан</small></button>
+  <div class="top"><a class="brand" href="../../../ru/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Qatarlar</h1></a><span class="clock" id="clock">--:--</span><nav class="langs" aria-label="Язык"><a href="../../../stansiya/bakixanov/" hreflang="az" lang="az">Az</a><a href="../../../ru/stansiya/bakixanov/" hreflang="ru" lang="ru" aria-current="true">Ru</a><a href="../../../en/stansiya/bakixanov/" hreflang="en" lang="en">En</a></nav></div>
+  <div class="nowline"><span class="sub" id="today">Расписание электричек Абшерона</span></div>
+  <div class="regionrow"><button class="regbtn" id="regbtn" data-swap="region" type="button" aria-label="Регион"><span data-r="abs">Поезда по <b>АБШЕРОНУ</b></span><span class="rarr" aria-hidden="true">⇄</span><span data-r="dom">Поезда <b>ПО СТРАНЕ</b></span></button></div>
+  <div class="row lines" role="group" aria-label="Линии">
+    <button class="pill line" type="button" data-line="BPS"><b>BPS</b><small>линия Пиршаги</small></button><button class="pill line" type="button" data-line="BXS"><b>BXS</b><small>линия Хырдалан</small></button>
   </div>
 </header>
 <p class="dom" id="dom" hidden></p>
 <div class="ctl">
   <div class="row dirs" role="group" id="dirs"></div>
-  <div class="row days" role="group" id="days"></div>
 </div>
 <p class="notice" id="notice" hidden></p>
 <div class="gridwrap" id="gridwrap"><div class="gscroll" id="gscroll"></div></div>
@@ -57,7 +55,7 @@
 <footer>Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href="https://ticket.ady.az/">ticket.ady.az</a>. Расписание обновлено 01.12.2026. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.</footer>
 </div>
 <script>const CFG={"lang": "ru", "station": "Bakıxanov", "root": "../../../"};</script>
-<script src="../../../data.js?v=c5fea981"></script>
-<script src="../../../app.js?v=c5fea981"></script>
+<script src="../../../data.js?v=69c48bc2"></script>
+<script src="../../../app.js?v=69c48bc2"></script>
 </body>
 </html>

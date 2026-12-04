@@ -16,6 +16,12 @@ NAMES_RU = {"Bakı": "Баку", "Keşlə": "Кешля", "Koroğlu": "Кёро�
             "Zabrat 1": "Забрат 1", "Zabrat 2": "Забрат 2", "Məmmədli": "Мамедли", "Pirşağı": "Пиршаги",
             "Görədil": "Гёрадиль", "Novxanı": "Новханы", "Sumqayıt": "Сумгайыт", "Dərnəgül": "Дарнагюль",
             "Biləcəri": "Биладжари", "Xırdalan": "Хырдалан"}
+NAMES_EN = {"Bakı": "Baku", "Keşlə": "Keshla", "Koroğlu": "Koroglu", "Bakıxanov": "Bakikhanov", "Sabunçu": "Sabunchu",
+            "Zabrat 1": "Zabrat 1", "Zabrat 2": "Zabrat 2", "Məmmədli": "Mammadli", "Pirşağı": "Pirshagi",
+            "Görədil": "Goradil", "Novxanı": "Novkhani", "Sumqayıt": "Sumgait", "Dərnəgül": "Darnagul",
+            "Biləcəri": "Bilajari", "Xırdalan": "Khirdalan"}
+NAMES = {"ru": NAMES_RU, "en": NAMES_EN}
+LANGS = ("az", "ru", "en")
 SLUG = {"Bakı": "baki", "Keşlə": "kesle", "Koroğlu": "koroglu", "Bakıxanov": "bakixanov", "Sabunçu": "sabuncu",
         "Zabrat 1": "zabrat-1", "Zabrat 2": "zabrat-2", "Məmmədli": "memmedli", "Pirşağı": "pirsagi",
         "Görədil": "goredil", "Novxanı": "novxani", "Sumqayıt": "sumqayit", "Dərnəgül": "dernegul",
@@ -29,7 +35,7 @@ TX = {
    st_title="{s}: elektrik qatarı cədvəli ({d}) | Qatarlar",
    st_desc="{s} stansiyasından elektrik qatarlarının cədvəli: {d} istiqamətləri, iş və qeyri-iş günləri. Növbəti qatar və neçə dəqiqə qaldığı.",
    h_st="{s} stansiyası: qatar cədvəli", dir_h="{a} → {b} istiqaməti", work="İş günləri (bazar ertəsi – cümə)",
-   non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər", r_abs="<b>ABŞERON</b> üzrə qatarlar", r_dom="<b>ÖLKƏDAXİLİ</b> qatarlar",
+   non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər", r_abs="<b>ABŞERON</b> üzrə qatarlar", r_dom="<b>ÖLKƏDAXİLİ</b> qatarlar", region_h="Bölgə",
    intro="Bakı ətrafı elektrik qatarlarının tam cədvəli. Stansiyanızı seçin: növbəti qatarı və neçə dəqiqə qaldığını görəcəksiniz.",
    bps="Bakı–Pirşağı–Sumqayıt", bxs="Bakı–Xırdalan", bps_s="Pirşağı xətti", bxs_s="Xırdalan xətti", other="Lang", langname="Русский",
    foot="Bu, Azərbaycan Dəmir Yollarının (ADY) rəsmi saytı deyil. Məlumat mənbəyi: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Cədvəl sonuncu dəfə {d} tarixində yenilənib. Bayram və istirahət günlərində qeyri-iş günü cədvəli tətbiq olunur. Dəqiq məlumat üçün ADY: 1822.",
@@ -40,22 +46,33 @@ TX = {
    st_title="{s}: расписание электричек ({d}) | Qatarlar",
    st_desc="Расписание электричек со станции {s}: направления {d}, будни и выходные. Ближайший поезд и сколько минут до него.",
    h_st="Станция {s}: расписание электричек", dir_h="Направление {a} → {b}", work="Будни (понедельник – пятница)",
-   non="Выходные и праздники", stations="Станции", lines_h="Линии", r_abs="Поезда по <b>АБШЕРОНУ</b>", r_dom="Поезда <b>ПО СТРАНЕ</b>",
+   non="Выходные и праздники", stations="Станции", lines_h="Линии", r_abs="Поезда по <b>АБШЕРОНУ</b>", r_dom="Поезда <b>ПО СТРАНЕ</b>", region_h="Регион",
    intro="Полное расписание пригородных электричек Баку. Выберите станцию — увидите ближайший поезд и сколько минут до него осталось.",
    bps="Баку–Пиршаги–Сумгайыт", bxs="Баку–Хырдалан", bps_s="линия Пиршаги", bxs_s="линия Хырдалан", other="Язык", langname="Azərbaycanca",
    foot="Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Расписание обновлено {d}. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.",
    short="до {s}", and_="и"),
+ "en": dict(site="Qatarlar", tag="Suburban train timetable",
+   home_title="Baku suburban train timetable: Sumgait, Khirdalan | Qatarlar",
+   home_desc="Absheron suburban electric train timetable: Baku – Pirshagi – Sumgait and Baku – Khirdalan. Next train and minutes left, weekdays and weekends.",
+   st_title="{s}: suburban train timetable ({d}) | Qatarlar",
+   st_desc="Suburban train timetable from {s} station: directions {d}, weekdays and weekends. Next train and minutes left.",
+   h_st="{s} station: train timetable", dir_h="Direction {a} → {b}", work="Weekdays (Monday – Friday)",
+   non="Weekends and public holidays", stations="Stations", lines_h="Lines", r_abs="<b>ABSHERON</b> trains", r_dom="<b>DOMESTIC</b> trains", region_h="Region",
+   intro="Full timetable of Baku suburban electric trains. Choose your station to see the next train and how many minutes are left.",
+   bps="Baku–Pirshagi–Sumgait", bxs="Baku–Khirdalan", bps_s="Pirshagi line", bxs_s="Khirdalan line", other="Language", langname="English",
+   foot="This is not the official website of Azerbaijan Railways (ADY). Data source: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Timetable last updated {d}. On weekends and public holidays the weekend timetable applies. ADY information: 1822.",
+   short="to {s}", and_="and"),
 }
 
 e = html.escape
 
 
 def N(s, L):
-    return NAMES_RU.get(s, s) if L == "ru" else s
+    return NAMES[L].get(s, s) if L in NAMES else s
 
 
 def path_for(L, station=None):
-    p = ("ru/" if L == "ru" else "") + (f"stansiya/{SLUG[station]}/" if station else "")
+    p = ("" if L == "az" else L + "/") +(f"stansiya/{SLUG[station]}/" if station else "")
     return p
 
 
@@ -114,7 +131,9 @@ def station_links(sched, root, L, cur=None):
 
 def page(sched, L, station, root, ver, updated):
     X = TX[L]
-    other = "az" if L == "ru" else "ru"
+    langs = "".join(
+        f"<a href=\"{href(root, k, station)}\" hreflang=\"{k}\" lang=\"{k}\"{' aria-current=\"true\"' if k == L else ''}>{k.capitalize()}</a>"
+        for k in LANGS)
     if station:
         dirs = sorted({x for ln in lines_of(sched, station) for x in ("Bakı", FAR[ln]) if x != station}, key=lambda x: x != "Bakı")
         d = f" {X['and_']} ".join(N(x, L) for x in dirs)
@@ -125,7 +144,7 @@ def page(sched, L, station, root, ver, updated):
         title, desc = X["home_title"], X["home_desc"]
         body = f"<h2>{X['stations']}</h2><p>{e(X['intro'])}</p>\n{station_links(sched, root, L)}"
     canon = BASE + "/" + path_for(L, station)
-    alt = {k: BASE + "/" + path_for(k, station) for k in ("az", "ru")}
+    alt = {k: BASE + "/" + path_for(k, station) for k in LANGS}
     cfg = json.dumps({"lang": L, "station": station, "root": root}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="{L}">
@@ -137,6 +156,7 @@ def page(sched, L, station, root, ver, updated):
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="az" href="{alt['az']}">
 <link rel="alternate" hreflang="ru" href="{alt['ru']}">
+<link rel="alternate" hreflang="en" href="{alt['en']}">
 <link rel="alternate" hreflang="x-default" href="{alt['az']}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -148,25 +168,22 @@ def page(sched, L, station, root, ver, updated):
 <link rel="apple-touch-icon" href="{root}icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}style.css?v={ver}">
 </head>
 <body>
 <div class="wrap" id="app">
 <header>
-  <div class="top"><a class="brand" href="{href(root, L)}"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>{X['site']}</h1></a><a class="lang" href="{href(root, other, station)}" hreflang="{other}" lang="{other}">{'RU' if L == 'az' else 'AZ'}</a></div>
-  <div class="nowline"><span class="clock" id="clock">--:--</span><span class="sub" id="today">{e(X['tag'])}</span></div>
-  <div class="seg sw region" role="group">
-    <button data-region="abs">{X['r_abs']}</button><button class="arr" data-swap="region" aria-label="⇄">⇄</button><button data-region="dom">{X['r_dom']}</button>
-  </div>
-  <div class="seg sw lines" role="group" aria-label="{X['lines_h']}">
-    <button data-line="BPS"><b>BPS</b><small>{e(X['bps_s'])}</small></button><button class="arr" data-swap="line" aria-label="⇄">⇄</button><button data-line="BXS"><b>BXS</b><small>{e(X['bxs_s'])}</small></button>
+  <div class="top"><a class="brand" href="{href(root, L)}"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1>{X['site']}</h1></a><span class="clock" id="clock">--:--</span><nav class="langs" aria-label="{X['other']}">{langs}</nav></div>
+  <div class="nowline"><span class="sub" id="today">{e(X['tag'])}</span></div>
+  <div class="regionrow"><button class="regbtn" id="regbtn" data-swap="region" type="button" aria-label="{X['region_h']}"><span data-r="abs">{X['r_abs']}</span><span class="rarr" aria-hidden="true">⇄</span><span data-r="dom">{X['r_dom']}</span></button></div>
+  <div class="row lines" role="group" aria-label="{X['lines_h']}">
+    <button class="pill line" type="button" data-line="BPS"><b>BPS</b><small>{e(X['bps_s'])}</small></button><button class="pill line" type="button" data-line="BXS"><b>BXS</b><small>{e(X['bxs_s'])}</small></button>
   </div>
 </header>
 <p class="dom" id="dom" hidden></p>
 <div class="ctl">
   <div class="row dirs" role="group" id="dirs"></div>
-  <div class="row days" role="group" id="days"></div>
 </div>
 <p class="notice" id="notice" hidden></p>
 <div class="gridwrap" id="gridwrap"><div class="gscroll" id="gscroll"></div></div>
@@ -188,20 +205,20 @@ def icons():
     from PIL import Image, ImageDraw
     for size in (192, 512):
         k = size / 512
-        im = Image.new("RGB", (size, size), "#3a9ad9")
+        im = Image.new("RGB", (size, size), "#222222")
         d = ImageDraw.Draw(im)
         d.rounded_rectangle([136 * k, 96 * k, 376 * k, 400 * k], radius=48 * k, fill="#ffffff")
-        d.rounded_rectangle([168 * k, 136 * k, 344 * k, 236 * k], radius=16 * k, fill="#3a9ad9")
-        d.rectangle([136 * k, 268 * k, 376 * k, 296 * k], fill="#e2332c")
+        d.rounded_rectangle([168 * k, 136 * k, 344 * k, 236 * k], radius=16 * k, fill="#222222")
+        d.rectangle([136 * k, 268 * k, 376 * k, 296 * k], fill="#1d7a3a")
         for cx in (196, 316):
-            d.ellipse([(cx - 20) * k, (330 - 20) * k, (cx + 20) * k, (330 + 20) * k], fill="#3a9ad9")
+            d.ellipse([(cx - 20) * k, (330 - 20) * k, (cx + 20) * k, (330 + 20) * k], fill="#222222")
         d.line([(196 * k, 400 * k), (150 * k, 456 * k)], fill="#ffffff", width=int(20 * k))
         d.line([(316 * k, 400 * k), (362 * k, 456 * k)], fill="#ffffff", width=int(20 * k))
         im.save(OUT / f"icon-{size}.png")
     (OUT / "icon.svg").write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#3a9ad9"/>'
-        '<rect x="136" y="96" width="240" height="304" rx="48" fill="#fff"/><rect x="168" y="136" width="176" height="100" rx="16" fill="#3a9ad9"/>'
-        '<rect x="136" y="268" width="240" height="28" fill="#e2332c"/><circle cx="196" cy="330" r="20" fill="#3a9ad9"/><circle cx="316" cy="330" r="20" fill="#3a9ad9"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#222222"/>'
+        '<rect x="136" y="96" width="240" height="304" rx="48" fill="#fff"/><rect x="168" y="136" width="176" height="100" rx="16" fill="#222222"/>'
+        '<rect x="136" y="268" width="240" height="28" fill="#1d7a3a"/><circle cx="196" cy="330" r="20" fill="#222222"/><circle cx="316" cy="330" r="20" fill="#222222"/>'
         '<path d="M196 400 150 456M316 400 362 456" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>', "utf-8")
 
 
@@ -219,7 +236,7 @@ def main():
     ads = json.loads((DATA / "ads.json").read_text("utf-8")) if (DATA / "ads.json").exists() else {"active": False}
     notice = json.loads((DATA / "notice.json").read_text("utf-8")) if (DATA / "notice.json").exists() else {"active": False}
     data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst NOTICE=" + json.dumps(notice, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
-               + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES_RU, ensure_ascii=False) + ";\n")
+               + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES, ensure_ascii=False) + ";\n")
     (OUT / "data.js").write_text(data_js, "utf-8")
     for f in ("app.js", "style.css"):
         shutil.copy(SRC / f, OUT / f)
@@ -227,7 +244,7 @@ def main():
 
     stations = list(dict.fromkeys(sched["BPS_work_fromBaku"]["s"] + sched["BXS_work_fromBaku"]["s"]))
     urls = []
-    for L in ("az", "ru"):
+    for L in LANGS:
         for s in [None] + stations:
             rel = path_for(L, s)
             depth = rel.count("/")
@@ -254,7 +271,7 @@ def main():
     (OUT / "404.html").write_text(
         f'<!DOCTYPE html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>Səhifə tapılmadı | Qatarlar</title><body style="font:17px system-ui;padding:40px;text-align:center">'
-        f'<h1>Səhifə tapılmadı</h1><p><a href="/">Qatarlar ana səhifəsi</a> · <a href="/ru/">Главная страница</a></p></body></html>', "utf-8")
+        f'<h1>Səhifə tapılmadı</h1><p><a href="/">Qatarlar ana səhifəsi</a> · <a href="/ru/">Главная страница</a> · <a href="/en/">Home page</a></p></body></html>', "utf-8")
     icons()
     print(f"Hazırdır: {len(urls)} səhifə, versiya {ver}")
 

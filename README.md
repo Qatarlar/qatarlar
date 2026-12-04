@@ -1,7 +1,7 @@
 # Qatarlar.az
 
 Abşeron elektrik qatarlarının hərəkət cədvəli: BPS (Bakı – Pirşağı – Sumqayıt) və BXS (Bakı – Xırdalan).
-Sayt Azərbaycan və rus dillərindədir, telefonda proqram kimi işləyir. Bu, ADY-nin rəsmi saytı deyil.
+Sayt Azərbaycan, rus və ingilis dillərindədir, telefonda proqram kimi işləyir. Bu, ADY-nin rəsmi saytı deyil.
 
 ## Qovluqlar
 
@@ -32,7 +32,7 @@ GitHub-da `data/ads.json` faylını açın, karandaş işarəsinə basın:
 - `"active"`: `true` olsa, reklam zolağı görünür, `false` olsa, gizlənir;
 - `"seconds"`: reklam pəncərəsi neçə saniyə açıq qalsın;
 - `"link"`: reklamçının saytı (boş qala bilər);
-- `"az"` və `"ru"`: zolağın (`strip`), başlığın (`title`), mətnin (`text`) və düymənin (`button`) yazıları.
+- `"az"`, `"ru"` və `"en"`: zolağın (`strip`), başlığın (`title`), mətnin (`text`) və düymənin (`button`) yazıları.
 
 Sonra **Commit changes** basın.
 
