@@ -203,3 +203,14 @@ button.adstrip{background:var(--card);animation:adFade 2.5s ease-in-out infinite
 .vbtn[aria-pressed=true]{border-color:var(--grn);color:var(--grn)}
 .vbtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .vhint{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+/* Kiçik ekran və böyük şrift: heç nə üst-üstə minməsin, sağa daşmasın */
+.top{grid-template-columns:auto minmax(0,1fr) auto}
+.brand{min-width:0}
+h1{font-size:clamp(14px,4.4vw,18px)}
+.clock{font-size:clamp(20px,6.6vw,26px)}
+.langs a{font-size:clamp(11px,3.3vw,13px);padding:3px clamp(4px,1.6vw,7px)}
+.lines,.dirs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ctl>*,.lines>*,.dirs>*{min-width:0}
+.dirs .pill{font-size:clamp(14px,4.8vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px;padding-right:6px}
+.lines b{font-size:clamp(14px,4.4vw,17px)}
+.lines small{font-size:clamp(10.5px,3.2vw,12.5px)}
