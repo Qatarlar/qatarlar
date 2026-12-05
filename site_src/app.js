@@ -70,10 +70,10 @@ const dayType=()=>st.day||todayType();
  const live=(typeof ADS!=="undefined"&&ADS.active)?(ADS.ads||[]).filter(a=>a.active&&(!a.from||a.from<=today)&&(!a.to||today<=a.to)).sort((a,b)=>(a.own?1:0)-(b.own?1:0)):[];
  let ad=null,link="",img="";
  const waL=x=>{const msg=(x[L]||x.az||{}).wa||"";return ADS.whatsapp?"https://wa.me/"+String(ADS.whatsapp).replace(/\D/g,"")+(msg?"?text="+encodeURIComponent(msg):""):""};
- // Pullu reklam da, öz mal da varsa: hər 3 baxışdan 2-si pullu reklamlara, 1-i öz mallara düşür
- // (öz mallar birlikdə pullu reklamlardan 2 dəfə az göstərilir). İlk baxış həmişə pullu reklamdır.
+ // Pullu reklam da, öz mal da varsa: hər öz mal hər pullu reklamdan 2 dəfə az göstərilir.
+ // Növbə: pullu reklamlar, öz malların yarısı, yenə pullu reklamlar, öz malların o biri yarısı. İlk baxış həmişə pullu reklamdır.
  const paid=live.filter(a=>!a.own),mine=live.filter(a=>a.own),k=+store.get("adturn","0")||0;
- if(paid.length&&mine.length){const c=Math.floor(k/3),r=k%3;ad=r<2?paid[(c*2+r)%paid.length]:mine[c%mine.length]}
+ if(paid.length&&mine.length){const h=Math.ceil(mine.length/2),seq=[...paid,...mine.slice(0,h),...paid,...mine.slice(h)];ad=seq[k%seq.length]}
  else{const pool=paid.length?paid.slice():mine.slice();if(pool.length&&!paid.length&&ADS.house)pool.push(ADS.house);if(pool.length)ad=pool[k%pool.length]}
  if(live.length)store.set("adturn",String(k+1));
  if(!ad&&typeof ADS!=="undefined"&&ADS.active&&ADS.house)ad=ADS.house;
