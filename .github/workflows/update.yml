@@ -20,11 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow 
+      pdfplumber
       - name: Yüklənmiş ADY səhifələrini oxu
         run: |
           shopt -s nullglob nocaseglob
-          files=(*.mhtml *.mht)
+          files=(*.pdf *.mhtml *.mht)
           if [ ${#files[@]} -gt 0 ]; then
             python scripts/fetch_ady.py --from-files "${files[@]}"
             git rm -q -- "${files[@]}"
