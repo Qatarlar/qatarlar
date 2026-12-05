@@ -1,5 +1,5 @@
 // Offline rejim: son açılan səhifələr internet olmadan da görünür
-const C='qatarlar-2cf8be7e';
+const C='qatarlar-0a16474e';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
