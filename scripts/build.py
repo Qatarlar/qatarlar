@@ -20,6 +20,13 @@ NAMES_EN = {"Bakı": "Baku", "Keşlə": "Keshla", "Koroğlu": "Koroglu", "Bakıx
             "Zabrat 1": "Zabrat 1", "Zabrat 2": "Zabrat 2", "Məmmədli": "Mammadli", "Pirşağı": "Pirshagi",
             "Görədil": "Goradil", "Novxanı": "Novkhani", "Sumqayıt": "Sumgait", "Dərnəgül": "Darnagul",
             "Biləcəri": "Bilajari", "Xırdalan": "Khirdalan"}
+# Ölkədaxili və beynəlxalq qatarların stansiyaları
+NAMES_RU.update({"Gəncə": "Гянджа", "Qəbələ": "Габала", "Goran": "Горан", "Yevlax": "Евлах", "Ləki": "Лаки",
+                 "Ağdaş": "Агдаш", "Tbilisi": "Тбилиси", "Ağstafa": "Агстафа", "Böyük Kəsik": "Беюк-Кесик",
+                 "Qardabani": "Гардабани", "Balakən": "Балакен", "Qazax": "Газах", "Ağdam": "Агдам"})
+NAMES_EN.update({"Gəncə": "Ganja", "Qəbələ": "Gabala", "Goran": "Goran", "Yevlax": "Yevlakh", "Ləki": "Laki",
+                 "Ağdaş": "Agdash", "Tbilisi": "Tbilisi", "Ağstafa": "Aghstafa", "Böyük Kəsik": "Boyuk Kasik",
+                 "Qardabani": "Gardabani", "Balakən": "Balakan", "Qazax": "Gazakh", "Ağdam": "Aghdam"})
 NAMES = {"ru": NAMES_RU, "en": NAMES_EN}
 LANGS = ("az", "ru", "en")
 SLUG = {"Bakı": "baki", "Keşlə": "kesle", "Koroğlu": "koroglu", "Bakıxanov": "bakixanov", "Sabunçu": "sabuncu",
@@ -39,7 +46,14 @@ TX = {
    intro="Bakı ətrafı elektrik qatarlarının tam cədvəli. Stansiyanızı seçin: növbəti qatarı və neçə dəqiqə qaldığını görəcəksiniz.",
    bps="Bakı–Pirşağı–Sumqayıt", bxs="Bakı–Xırdalan", bps_s="Pirşağı xətti", bxs_s="Xırdalan xətti", other="Lang", langname="Русский",
    foot="Bu, Azərbaycan Dəmir Yollarının (ADY) rəsmi saytı deyil. Məlumat mənbəyi: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Cədvəl sonuncu dəfə {d} tarixində yenilənib. Bayram və istirahət günlərində qeyri-iş günü cədvəli tətbiq olunur. Dəqiq məlumat üçün ADY: 1822.",
-   short="{s}-dək", and_="və"),
+   short="{s}-dək", and_="və",
+   dom_title="Ölkədaxili qatarlar: {r} cədvəli | Qatarlar",
+   dom_desc="Rayonlararası və beynəlxalq qatarların hərəkət cədvəli: {r}. Yola düşmə və çatma saatları, yolda olma müddəti, dayanacaqlar.",
+   dom_h="Ölkədaxili və beynəlxalq qatarlar", dom_link="Ölkədaxili və beynəlxalq qatarlar: {r} →",
+   dom_note="Cədvəl ADY-nin rəsmi elanlarına əsasən tərtib olunub, son yoxlama: {d}. Vaxtlar dəyişə bilər, yola çıxmazdan əvvəl biletdə yoxlayın. ≈ — təxmini çatma vaxtı.",
+   arr="çatır", nextday="növbəti gün", stops_h="Dayanacaqlar", dur="yolda {h} saat {m} dəq", dur0="yolda {h} saat",
+   soon="Tezliklə: {r}. Hələlik bu qatarların vaxtını ticket.ady.az, ADY Mobile tətbiqi və ya 1822 nömrəsi ilə öyrənin.",
+   buy="Bilet al: ticket.ady.az"),
  "ru": dict(site="Qatarlar", tag="Расписание электричек Абшерона",
    home_title="Расписание электричек Баку: Сумгайыт (Сумгаит), Хырдалан | Qatarlar",
    home_desc="Расписание пригородных электричек Абшерона: Баку – Пиршаги – Сумгайыт и Баку – Хырдалан. Ближайший поезд и сколько минут осталось, будни и выходные.",
@@ -50,7 +64,14 @@ TX = {
    intro="Полное расписание пригородных электричек Баку. Выберите станцию — увидите ближайший поезд и сколько минут до него осталось.",
    bps="Баку–Пиршаги–Сумгайыт", bxs="Баку–Хырдалан", bps_s="линия Пиршаги", bxs_s="линия Хырдалан", other="Язык", langname="Azərbaycanca",
    foot="Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Расписание обновлено {d}. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.",
-   short="до {s}", and_="и"),
+   short="до {s}", and_="и",
+   dom_title="Поезда по Азербайджану: расписание {r} | Qatarlar",
+   dom_desc="Расписание междугородних и международных поездов: {r}. Время отправления и прибытия, время в пути, остановки.",
+   dom_h="Поезда по стране и международные", dom_link="Поезда по стране и международные: {r} →",
+   dom_note="Расписание составлено по официальным объявлениям ADY, последняя проверка: {d}. Время может измениться, проверьте его в билете перед поездкой. ≈ — примерное время прибытия.",
+   arr="прибытие", nextday="на след. день", stops_h="Остановки", dur="в пути {h} ч {m} мин", dur0="в пути {h} ч",
+   soon="Скоро: {r}. Пока время этих поездов можно узнать на ticket.ady.az, в приложении ADY Mobile или по номеру 1822.",
+   buy="Купить билет: ticket.ady.az"),
  "en": dict(site="Qatarlar", tag="Suburban train timetable",
    home_title="Baku suburban train timetable: Sumgait, Khirdalan | Qatarlar",
    home_desc="Absheron suburban electric train timetable: Baku – Pirshagi – Sumgait and Baku – Khirdalan. Next train and minutes left, weekdays and weekends.",
@@ -61,7 +82,14 @@ TX = {
    intro="Full timetable of Baku suburban electric trains. Choose your station to see the next train and how many minutes are left.",
    bps="Baku–Pirshagi–Sumgait", bxs="Baku–Khirdalan", bps_s="Pirshagi line", bxs_s="Khirdalan line", other="Language", langname="English",
    foot="This is not the official website of Azerbaijan Railways (ADY). Data source: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Timetable last updated {d}. On weekends and public holidays the weekend timetable applies. ADY information: 1822.",
-   short="to {s}", and_="and"),
+   short="to {s}", and_="and",
+   dom_title="Azerbaijan intercity trains: {r} timetable | Qatarlar",
+   dom_desc="Timetable of intercity and international trains: {r}. Departure and arrival times, journey time, stops.",
+   dom_h="Domestic and international trains", dom_link="Domestic and international trains: {r} →",
+   dom_note="Compiled from official ADY announcements, last checked {d}. Times may change, check your ticket before travelling. ≈ — approximate arrival time.",
+   arr="arrives", nextday="next day", stops_h="Stops", dur="{h} h {m} min journey", dur0="{h} h journey",
+   soon="Coming soon: {r}. For now, check these trains on ticket.ady.az, in the ADY Mobile app or by calling 1822.",
+   buy="Buy tickets: ticket.ady.az"),
 }
 
 e = html.escape
@@ -71,14 +99,59 @@ def N(s, L):
     return NAMES[L].get(s, s) if L in NAMES else s
 
 
-def path_for(L, station=None):
-    p = ("" if L == "az" else L + "/") +(f"stansiya/{SLUG[station]}/" if station else "")
+def path_for(L, station=None, dom=False):
+    p = ("" if L == "az" else L + "/") + ("olkedaxili/" if dom else f"stansiya/{SLUG[station]}/" if station else "")
     return p
 
 
-def href(root, L, station=None):
-    p = path_for(L, station)
+def href(root, L, station=None, dom=False):
+    p = path_for(L, station, dom)
     return root + p + ("index.html" if PREVIEW else "")
+
+
+# ---- Ölkədaxili və beynəlxalq qatarlar (data/intercity.json) ----
+def rname(r, L):
+    return " – ".join(N(x, L) for x in r.split(" – "))
+
+
+def all_routes(inter, L):
+    return ", ".join(rname(r["name"], L) for g in inter["groups"] for r in g["routes"])
+
+
+def trip_dur(dep, arr, L):
+    a = arr.lstrip("+≈")
+    m = toM(a) - toM(dep) + (1440 if arr.startswith("+") or toM(a) < toM(dep) else 0)
+    h, mm = divmod(m, 60)
+    return TX[L]["dur"].format(h=h, m=mm) if mm else TX[L]["dur0"].format(h=h)
+
+
+def toM(t):
+    h, m = t.split(":")
+    return int(h) * 60 + int(m)
+
+
+def dom_html(inter, L):
+    X = TX[L]
+    loc = lambda o: o.get(L) or o.get("az", "")
+    y, m, d = inter["updated"].split("-")
+    h = [f"<h2>{e(X['dom_h'])}</h2>", f"<p class=\"domnote\">{e(X['dom_note'].format(d=f'{d}.{m}.{y}'))}</p>"]
+    for g in inter["groups"]:
+        h.append(f"<h3 class=\"grp\">{e(loc(g['title']))}</h3>")
+        for r in g["routes"]:
+            meta = " · ".join(x for x in (loc(r.get("days", {})), loc(r.get("kind", {}))) if x)
+            trips = []
+            for fr, dep, to, arr in r["trips"]:
+                nd = f"<br><small>{e(X['nextday'])}</small>" if arr.startswith("+") else ""
+                trips.append(f"<li><span class=\"tm\">{dep}</span><span class=\"info2\"><b>{e(N(fr, L))} → {e(N(to, L))}</b><br>{e(trip_dur(dep, arr, L))}</span>"
+                             f"<span class=\"ar\">{e(X['arr'])}<br><b>{arr.lstrip('+')}</b>{nd}</span></li>")
+            stops = ", ".join(e(N(s, L)) for s in r.get("stops", []))
+            h.append(f"<article class=\"route\"><h3>{e(rname(r['name'], L))}</h3><p class=\"rmeta\">{e(meta)}</p>"
+                     f"<ul class=\"trips\">{''.join(trips)}</ul>"
+                     + (f"<p class=\"rstops\"><b>{e(X['stops_h'])}:</b> {stops}</p>" if stops else "") + "</article>")
+    if inter.get("soon"):
+        h.append(f"<p class=\"soon\">{e(X['soon'].format(r=', '.join(rname(x, L) for x in inter['soon'])))}</p>")
+    h.append(f"<a class=\"buy\" href=\"https://ticket.ady.az/\" target=\"_blank\" rel=\"noopener\">{e(X['buy'])}</a>")
+    return "\n".join(h)
 
 
 def lines_of(sched, s):
@@ -129,12 +202,17 @@ def station_links(sched, root, L, cur=None):
     return "\n".join(out)
 
 
-def page(sched, L, station, root, ver, updated):
+def page(sched, L, station, root, ver, updated, inter=None, dom=False):
     X = TX[L]
     langs = "".join(
-        f"<a href=\"{href(root, k, station)}\" hreflang=\"{k}\" lang=\"{k}\"{' aria-current=\"true\"' if k == L else ''}>{k.capitalize()}</a>"
+        f"<a href=\"{href(root, k, station, dom)}\" hreflang=\"{k}\" lang=\"{k}\"{' aria-current=\"true\"' if k == L else ''}>{k.capitalize()}</a>"
         for k in LANGS)
-    if station:
+    domlink = f"<p class=\"domlink\"><a href=\"{href(root, L, dom=True)}\">{e(X['dom_link'].format(r=all_routes(inter, L)))}</a></p>\n" if inter else ""
+    if dom:
+        rr = all_routes(inter, L)
+        title, desc = X["dom_title"].format(r=rr), X["dom_desc"].format(r=rr)
+        body = f"<h2>{X['stations']}</h2><p>{e(X['intro'])}</p>\n{station_links(sched, root, L)}"
+    elif station:
         dirs = sorted({x for ln in lines_of(sched, station) for x in ("Bakı", FAR[ln]) if x != station}, key=lambda x: x != "Bakı")
         d = f" {X['and_']} ".join(N(x, L) for x in dirs)
         title, desc = X["st_title"].format(s=N(station, L), d=d), X["st_desc"].format(s=N(station, L), d=d)
@@ -142,10 +220,11 @@ def page(sched, L, station, root, ver, updated):
         body = f"<h2>{e(h2)}</h2>\n{timetable(sched, station, L)}\n<h2 style=\"margin-top:28px\">{X['stations']}</h2>\n{station_links(sched, root, L, station)}"
     else:
         title, desc = X["home_title"], X["home_desc"]
-        body = f"<h2>{X['stations']}</h2><p>{e(X['intro'])}</p>\n{station_links(sched, root, L)}"
-    canon = BASE + "/" + path_for(L, station)
-    alt = {k: BASE + "/" + path_for(k, station) for k in LANGS}
-    cfg = json.dumps({"lang": L, "station": station, "root": root}, ensure_ascii=False)
+        body = f"{domlink}<h2>{X['stations']}</h2><p>{e(X['intro'])}</p>\n{station_links(sched, root, L)}"
+    canon = BASE + "/" + path_for(L, station, dom)
+    alt = {k: BASE + "/" + path_for(k, station, dom) for k in LANGS}
+    cfg = json.dumps({"lang": L, "station": station, "root": root, "region": "dom" if dom else "abs"}, ensure_ascii=False)
+    domblock = f"<div class=\"dom\" id=\"dom\"{'' if dom else ' hidden'}>\n{dom_html(inter, L)}\n</div>" if inter else "<div class=\"dom\" id=\"dom\" hidden></div>"
     return f"""<!DOCTYPE html>
 <html lang="{L}">
 <head>
@@ -181,7 +260,7 @@ def page(sched, L, station, root, ver, updated):
     <button class="pill line" type="button" data-line="BPS"><b>BPS</b><small>{e(X['bps_s'])}</small></button><button class="pill line" type="button" data-line="BXS"><b>BXS</b><small>{e(X['bxs_s'])}</small></button>
   </div>
 </header>
-<p class="dom" id="dom" hidden></p>
+{domblock}
 <div class="ctl">
   <div class="row dirs" role="group" id="dirs"></div>
 </div>
@@ -242,17 +321,19 @@ def main():
         shutil.copy(SRC / f, OUT / f)
     if (DATA / "ads").is_dir():  # reklam şəkilləri
         shutil.copytree(DATA / "ads", OUT / "ads")
-    ver = hashlib.md5((data_js + (SRC / "app.js").read_text("utf-8") + (SRC / "style.css").read_text("utf-8")).encode()).hexdigest()[:8]
+    inter_txt = (DATA / "intercity.json").read_text("utf-8") if (DATA / "intercity.json").exists() else ""
+    ver = hashlib.md5((data_js + inter_txt + (SRC / "app.js").read_text("utf-8") + (SRC / "style.css").read_text("utf-8")).encode()).hexdigest()[:8]
 
+    inter = json.loads((DATA / "intercity.json").read_text("utf-8")) if (DATA / "intercity.json").exists() else None
     stations = list(dict.fromkeys(sched["BPS_work_fromBaku"]["s"] + sched["BXS_work_fromBaku"]["s"]))
     urls = []
     for L in LANGS:
-        for s in [None] + stations:
-            rel = path_for(L, s)
+        for s, dom in [(None, False)] + [(x, False) for x in stations] + ([(None, True)] if inter else []):
+            rel = path_for(L, s, dom)
             depth = rel.count("/")
             root = "../" * depth if depth else "./"
             (OUT / rel).mkdir(parents=True, exist_ok=True)
-            (OUT / rel / "index.html").write_text(page(sched, L, s, root, ver, updated), "utf-8")
+            (OUT / rel / "index.html").write_text(page(sched, L, s, root, ver, updated, inter, dom), "utf-8")
             urls.append(BASE + "/" + rel)
 
     (OUT / "manifest.webmanifest").write_text(json.dumps({

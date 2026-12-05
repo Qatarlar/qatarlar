@@ -83,7 +83,28 @@ h1{font:400 18px/1 "Inter Tight",sans-serif;margin:0;letter-spacing:.02em;text-t
 @keyframes adt{from{width:100%}to{width:0}}
 
 .notice{margin:12px max(4vw,14px) 0;padding:12px 14px;border-radius:12px;background:#fff3cd;color:#5c4400;border:1px solid #f0d98a;font-weight:400;font-size:15px}
-.dom{margin:16px max(4vw,14px) 0;padding:22px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+/* Ölkədaxili və beynəlxalq qatarlar: hər marşrut bir kart, içində reyslər — solda yola düşmə, sağda çatma */
+.dom{margin:14px max(4vw,14px) 0}
+.dom>h2{margin:4px 0 6px}
+.domnote{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.dom .grp{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:18px 0 8px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.route h3{font:800 21px/1.2 "Inter Tight",sans-serif;margin:0;padding:14px 14px 2px}
+.rmeta{margin:0;padding:0 14px 10px;font-size:14px;color:var(--mute)}
+.trips{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.trips li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.trips li:last-child{border-bottom:0}
+.trips .ar b{font:700 17px "Inter Tight",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.trips .ar small{font-size:11.5px;color:var(--red)}
+.rstops{margin:0;padding:10px 14px 12px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+.rstops b{color:var(--ink);font-weight:600}
+.soon{margin:6px 0 12px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--mute)}
+.buy{display:inline-block;background:#1d7a3a;color:#fff;text-decoration:none;font-weight:600;padding:11px 16px;border-radius:12px;font-size:15px}
+.buy:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.domlink{margin:0 0 18px}
+.domlink a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--grn);font-weight:600;text-decoration:none}
+.adstrip.out{width:auto;margin:12px max(4vw,14px) 0}
+@media(max-width:420px){.trips li{grid-template-columns:64px 1fr auto;gap:10px;padding:12px}}
 
 /* Tam cədvəl: solda stansiyalar, yuxarıda qatarlar */
 .gridwrap{margin:12px max(4vw,14px) 0;scroll-margin-top:8px}

@@ -1,0 +1,39 @@
+{
+ "_qeyd": "Ölkədaxili və beynəlxalq qatarlar. trips: [haradan, yola düşmə, haraya, çatma]. Çatma saatının əvvəlində '+' — növbəti gün, '≈' — təxmini vaxt. soon: cədvəli hələ dəqiqləşdirilən marşrutlar. updated: məlumatın son yoxlandığı gün.",
+ "updated": "2026-12-05",
+ "groups": [
+  {
+   "title": {"az": "Ölkədaxili", "ru": "По стране", "en": "Domestic"},
+   "routes": [
+    {
+     "name": "Gəncə – Qəbələ",
+     "days": {"az": "hər gün", "ru": "ежедневно", "en": "daily"},
+     "kind": {"az": "elektrik qatarı, oturacaqlı", "ru": "электропоезд, сидячие места", "en": "electric train, seats"},
+     "trips": [
+      ["Gəncə", "10:10", "Qəbələ", "≈12:00"],
+      ["Qəbələ", "18:00", "Gəncə", "≈19:50"]
+     ],
+     "stops": ["Gəncə", "Goran", "Yevlax", "Ləki", "Ağdaş", "Qəbələ"]
+    }
+   ]
+  },
+  {
+   "title": {"az": "Beynəlxalq", "ru": "Международные", "en": "International"},
+   "routes": [
+    {
+     "name": "Bakı – Tbilisi",
+     "days": {"az": "hər gün, 4 reys", "ru": "ежедневно, 4 рейса", "en": "daily, 4 services"},
+     "kind": {"az": "Tbilisi vaxtı Bakı vaxtı ilə eynidir", "ru": "время в Тбилиси совпадает с бакинским", "en": "Tbilisi time is the same as Baku time"},
+     "trips": [
+      ["Bakı", "09:10", "Tbilisi", "19:11"],
+      ["Bakı", "23:10", "Tbilisi", "+08:41"],
+      ["Tbilisi", "11:00", "Bakı", "20:26"],
+      ["Tbilisi", "22:00", "Bakı", "+07:57"]
+     ],
+     "stops": ["Bakı", "Biləcəri", "Yevlax", "Gəncə", "Ağstafa", "Böyük Kəsik", "Qardabani", "Tbilisi"]
+    }
+   ]
+  }
+ ],
+ "soon": ["Bakı – Balakən", "Bakı – Qazax", "Bakı – Qəbələ", "Bakı – Ağdam", "Bakı – Ağstafa"]
+}

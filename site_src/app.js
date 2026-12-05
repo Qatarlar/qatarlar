@@ -10,7 +10,6 @@ const T={
   wd:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"],mn:["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"],
   station:"Stansiya",pick:"Stansiyanızın adına cədvəldə toxunun: o, \"mənim stansiyam\" olacaq və məlumatı burada açılacaq.",
   my:"Mənim stansiyam",back:"↑ Cədvələ qayıt",print:"A4 çap et",full:"Tam ekran",close:"Bağla",
-  dom:"Ölkədaxili qatarların (Bakı – Gəncə, Bakı – Balakən, Bakı – Astara və s.) cədvəli tezliklə əlavə olunacaq.",
   ad:"Reklam",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
   sat:"şənbə",sun:"bazar",hol:"bayram",wn:"{w} – {r} gün",sw:"Digər cədvələ keç"},
  ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
@@ -21,7 +20,6 @@ const T={
   wd:["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"],mn:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
   station:"Станция",pick:"Нажмите на название вашей станции в таблице: она станет «моей станцией», и информация откроется здесь.",
   my:"Моя станция",back:"↑ К таблице",print:"Печать A4",full:"Во весь экран",close:"Закрыть",
-  dom:"Расписание поездов по стране (Баку – Гянджа, Баку – Балакен, Баку – Астара и др.) скоро появится.",
   ad:"Реклама",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
   sat:"суббота",sun:"воскресенье",hol:"праздник",wn:"{w} – {r} день",sw:"Другое расписание"},
  en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",here:"Starts here",exp:"Express",then:"Then:",
@@ -32,7 +30,6 @@ const T={
   wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mn:["January","February","March","April","May","June","July","August","September","October","November","December"],
   station:"Station",pick:"Tap your station's name in the table: it becomes \"my station\" and its details open here.",
   my:"My station",back:"↑ Back to table",print:"Print A4",full:"Full screen",close:"Close",
-  dom:"Timetables of domestic trains (Baku – Ganja, Baku – Balakan, Baku – Astara and others) are coming soon.",
   ad:"Ad",printTitle:"{s} station → {d}",printFoot:"Source: ticket.ady.az · qatarlar.com · Not the official ADY timetable",
   sat:"Saturday",sun:"Sunday",hol:"public holiday",wn:"{w} – day {r}",sw:"Switch timetable"}
 }[L];
@@ -52,7 +49,7 @@ const has=(line,s)=>!!s&&DATA[line+"_work_fromBaku"].s.includes(s);
 const myKey=l=>"my_"+l;
 
 // Vəziyyət: xətt həmişə BPS ilə açılır; "mənim stansiyam" yadda qalır
-let st={region:"abs",line:"BPS",dir:store.get("dir","fromBaku"),day:null,station:null,open:null,past:false,full:false};
+let st={region:CFG.region==="dom"?"dom":"abs",line:"BPS",dir:store.get("dir","fromBaku"),day:null,station:null,open:null,past:false,full:false};
 if(CFG.station){st.line=has("BPS",CFG.station)?"BPS":"BXS";st.station=CFG.station;st.page=true}
 else st.station=store.get(myKey("BPS"),null);
 if(!DATA[st.line+"_work_"+st.dir])st.dir="fromBaku";
@@ -103,8 +100,12 @@ function trainsAt(tb,si){const S=tb.s;
 
 function render(){
   document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
-  const dom=st.region==="dom";$("dom").hidden=!dom;$("dom").textContent=T.dom;
-  for(const el of [document.querySelector(".lines"),document.querySelector(".ctl"),$("adstrip"),$("gridwrap"),$("info"),document.querySelector("section.tt")])if(el)el.hidden=dom;
+  // Ölkədaxili bölmə: qatar kartları səhifənin özündədir (build.py yığır), burada yalnız göstərilir və gizlənir
+  const dom=st.region==="dom";$("dom").hidden=!dom;
+  for(const el of [document.querySelector(".lines"),document.querySelector(".ctl"),$("gridwrap"),$("info"),document.querySelector("section.tt")])if(el)el.hidden=dom;
+  $("notice").hidden=dom||!$("notice").textContent;
+  // Reklam zolağı hər iki bölmədə görünür: Abşeronda istiqamətlərin altında, ölkədaxilidə kartların üstündə
+  const ad=$("adstrip");if(ad){if(dom)$("dom").before(ad);else $("dirs").after(ad);ad.classList.toggle("out",dom)}
   if(dom)return;
   document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];

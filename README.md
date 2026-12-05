@@ -10,6 +10,7 @@ Sayt Azərbaycan, rus və ingilis dillərindədir, telefonda proqram kimi işlə
 | `site/` | Hazır sayt. Cloudflare Pages məhz bu qovluğu göstərir |
 | `data/schedule.json` | Bütün cədvəllər (8 ədəd) |
 | `data/holidays.json` | Bayram günləri. **Hər il yeniləmək lazımdır** |
+| `data/intercity.json` | Ölkədaxili və beynəlxalq qatarlar (qatarlar.com/olkedaxili/) |
 | `data/ads.json` | Reklam zolağının mətni, müddəti və linki |
 | `data/status.json` | Cədvəlin sonuncu yenilənmə tarixi |
 | `site_src/` | Saytın görünüşü (`style.css`) və proqramı (`app.js`) |
@@ -25,6 +26,17 @@ Sayt Azərbaycan, rus və ingilis dillərindədir, telefonda proqram kimi işlə
 4. Robot 8 cədvəli oxuyur, köhnəsi ilə müqayisə edir və yalnız dəyişəni yeniləyir. Şübhəli cədvəl (az qatar, vaxtlar ardıcıl deyil) qəbul olunmur, köhnəsi qalır. PDF faylı oxunandan sonra özü silinir.
 
 Köhnə üsul da işləyir: ADY səhifələrini Ctrl + S ilə .mhtml kimi saxlayıb yükləmək.
+
+## Ölkədaxili və beynəlxalq qatarlar
+
+GitHub-da `data/intercity.json` faylını açın, karandaş işarəsinə basın:
+- `"updated"`: məlumatın son yoxlandığı gün, məsələn `"2026-12-05"`;
+- `"trips"`: reyslər, hər biri belədir: `["Haradan", "yola düşmə", "Haraya", "çatma"]`. Qatar növbəti gün çatırsa, saatın qarşısına `+` yazın (`"+08:41"`), çatma vaxtı təxminidirsə, `≈` yazın (`"≈12:00"`);
+- `"stops"`: dayanacaqlar;
+- yeni marşrut: mövcud marşrutlardan birini kopyalayıb dəyişin, sonra onun adını `"soon"` (tezliklə) siyahısından silin.
+
+Yeni stansiyanın rus və ingilis adlarını `scripts/build.py` faylında `NAMES_RU` və `NAMES_EN` siyahılarına əlavə edin, yoxsa ad Azərbaycanca göstərilir.
+Sonra **Commit changes** basın.
 
 ## Reklamı dəyişmək
 

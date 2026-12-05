@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../style.css?v=8c5701f0">
+<link rel="stylesheet" href="../../../style.css?v=9e9755c1">
 </head>
 <body>
 <div class="wrap" id="app">
@@ -33,7 +33,16 @@
     <button class="pill line" type="button" data-line="BPS"><b>BPS</b><small>Pirshagi line</small></button><button class="pill line" type="button" data-line="BXS"><b>BXS</b><small>Khirdalan line</small></button>
   </div>
 </header>
-<p class="dom" id="dom" hidden></p>
+<div class="dom" id="dom" hidden>
+<h2>Domestic and international trains</h2>
+<p class="domnote">Compiled from official ADY announcements, last checked 05.12.2026. Times may change, check your ticket before travelling. ≈ — approximate arrival time.</p>
+<h3 class="grp">Domestic</h3>
+<article class="route"><h3>Ganja – Gabala</h3><p class="rmeta">daily · electric train, seats</p><ul class="trips"><li><span class="tm">10:10</span><span class="info2"><b>Ganja → Gabala</b><br>1 h 50 min journey</span><span class="ar">arrives<br><b>≈12:00</b></span></li><li><span class="tm">18:00</span><span class="info2"><b>Gabala → Ganja</b><br>1 h 50 min journey</span><span class="ar">arrives<br><b>≈19:50</b></span></li></ul><p class="rstops"><b>Stops:</b> Ganja, Goran, Yevlakh, Laki, Agdash, Gabala</p></article>
+<h3 class="grp">International</h3>
+<article class="route"><h3>Baku – Tbilisi</h3><p class="rmeta">daily, 4 services · Tbilisi time is the same as Baku time</p><ul class="trips"><li><span class="tm">09:10</span><span class="info2"><b>Baku → Tbilisi</b><br>10 h 1 min journey</span><span class="ar">arrives<br><b>19:11</b></span></li><li><span class="tm">23:10</span><span class="info2"><b>Baku → Tbilisi</b><br>9 h 31 min journey</span><span class="ar">arrives<br><b>08:41</b><br><small>next day</small></span></li><li><span class="tm">11:00</span><span class="info2"><b>Tbilisi → Baku</b><br>9 h 26 min journey</span><span class="ar">arrives<br><b>20:26</b></span></li><li><span class="tm">22:00</span><span class="info2"><b>Tbilisi → Baku</b><br>9 h 57 min journey</span><span class="ar">arrives<br><b>07:57</b><br><small>next day</small></span></li></ul><p class="rstops"><b>Stops:</b> Baku, Bilajari, Yevlakh, Ganja, Aghstafa, Boyuk Kasik, Gardabani, Tbilisi</p></article>
+<p class="soon">Coming soon: Baku – Balakan, Baku – Gazakh, Baku – Gabala, Baku – Aghdam, Baku – Aghstafa. For now, check these trains on ticket.ady.az, in the ADY Mobile app or by calling 1822.</p>
+<a class="buy" href="https://ticket.ady.az/" target="_blank" rel="noopener">Buy tickets: ticket.ady.az</a>
+</div>
 <div class="ctl">
   <div class="row dirs" role="group" id="dirs"></div>
 </div>
@@ -54,8 +63,8 @@
 </section>
 <footer>This is not the official website of Azerbaijan Railways (ADY). Data source: <a href="https://ticket.ady.az/">ticket.ady.az</a>. Timetable last updated 05.12.2026. On weekends and public holidays the weekend timetable applies. ADY information: 1822.</footer>
 </div>
-<script>const CFG={"lang": "en", "station": "Məmmədli", "root": "../../../"};</script>
-<script src="../../../data.js?v=8c5701f0"></script>
-<script src="../../../app.js?v=8c5701f0"></script>
+<script>const CFG={"lang": "en", "station": "Məmmədli", "root": "../../../", "region": "abs"};</script>
+<script src="../../../data.js?v=9e9755c1"></script>
+<script src="../../../app.js?v=9e9755c1"></script>
 </body>
 </html>

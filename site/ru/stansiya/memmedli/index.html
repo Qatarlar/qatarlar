@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../style.css?v=8c5701f0">
+<link rel="stylesheet" href="../../../style.css?v=9e9755c1">
 </head>
 <body>
 <div class="wrap" id="app">
@@ -33,7 +33,16 @@
     <button class="pill line" type="button" data-line="BPS"><b>BPS</b><small>линия Пиршаги</small></button><button class="pill line" type="button" data-line="BXS"><b>BXS</b><small>линия Хырдалан</small></button>
   </div>
 </header>
-<p class="dom" id="dom" hidden></p>
+<div class="dom" id="dom" hidden>
+<h2>Поезда по стране и международные</h2>
+<p class="domnote">Расписание составлено по официальным объявлениям ADY, последняя проверка: 05.12.2026. Время может измениться, проверьте его в билете перед поездкой. ≈ — примерное время прибытия.</p>
+<h3 class="grp">По стране</h3>
+<article class="route"><h3>Гянджа – Габала</h3><p class="rmeta">ежедневно · электропоезд, сидячие места</p><ul class="trips"><li><span class="tm">10:10</span><span class="info2"><b>Гянджа → Габала</b><br>в пути 1 ч 50 мин</span><span class="ar">прибытие<br><b>≈12:00</b></span></li><li><span class="tm">18:00</span><span class="info2"><b>Габала → Гянджа</b><br>в пути 1 ч 50 мин</span><span class="ar">прибытие<br><b>≈19:50</b></span></li></ul><p class="rstops"><b>Остановки:</b> Гянджа, Горан, Евлах, Лаки, Агдаш, Габала</p></article>
+<h3 class="grp">Международные</h3>
+<article class="route"><h3>Баку – Тбилиси</h3><p class="rmeta">ежедневно, 4 рейса · время в Тбилиси совпадает с бакинским</p><ul class="trips"><li><span class="tm">09:10</span><span class="info2"><b>Баку → Тбилиси</b><br>в пути 10 ч 1 мин</span><span class="ar">прибытие<br><b>19:11</b></span></li><li><span class="tm">23:10</span><span class="info2"><b>Баку → Тбилиси</b><br>в пути 9 ч 31 мин</span><span class="ar">прибытие<br><b>08:41</b><br><small>на след. день</small></span></li><li><span class="tm">11:00</span><span class="info2"><b>Тбилиси → Баку</b><br>в пути 9 ч 26 мин</span><span class="ar">прибытие<br><b>20:26</b></span></li><li><span class="tm">22:00</span><span class="info2"><b>Тбилиси → Баку</b><br>в пути 9 ч 57 мин</span><span class="ar">прибытие<br><b>07:57</b><br><small>на след. день</small></span></li></ul><p class="rstops"><b>Остановки:</b> Баку, Биладжари, Евлах, Гянджа, Агстафа, Беюк-Кесик, Гардабани, Тбилиси</p></article>
+<p class="soon">Скоро: Баку – Балакен, Баку – Газах, Баку – Габала, Баку – Агдам, Баку – Агстафа. Пока время этих поездов можно узнать на ticket.ady.az, в приложении ADY Mobile или по номеру 1822.</p>
+<a class="buy" href="https://ticket.ady.az/" target="_blank" rel="noopener">Купить билет: ticket.ady.az</a>
+</div>
 <div class="ctl">
   <div class="row dirs" role="group" id="dirs"></div>
 </div>
@@ -54,8 +63,8 @@
 </section>
 <footer>Это не официальный сайт Азербайджанских железных дорог (ADY). Источник данных: <a href="https://ticket.ady.az/">ticket.ady.az</a>. Расписание обновлено 05.12.2026. В выходные и праздничные дни действует расписание выходного дня. Справки ADY: 1822.</footer>
 </div>
-<script>const CFG={"lang": "ru", "station": "Məmmədli", "root": "../../../"};</script>
-<script src="../../../data.js?v=8c5701f0"></script>
-<script src="../../../app.js?v=8c5701f0"></script>
+<script>const CFG={"lang": "ru", "station": "Məmmədli", "root": "../../../", "region": "abs"};</script>
+<script src="../../../data.js?v=9e9755c1"></script>
+<script src="../../../app.js?v=9e9755c1"></script>
 </body>
 </html>
