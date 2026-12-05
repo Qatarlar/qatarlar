@@ -1,15 +1,10 @@
 {
- "checked_at": "2026-12-01T13:38:52+00:00",
- "checked_day": "2026-12-01",
- "errors": [
-  "BPS_work_fromBaku: HTTP Error 403: Forbidden",
-  "BPS_nonwork_fromBaku: HTTP Error 403: Forbidden",
-  "BPS_work_toBaku: HTTP Error 403: Forbidden",
-  "BPS_nonwork_toBaku: HTTP Error 403: Forbidden",
-  "BXS_work_fromBaku: HTTP Error 403: Forbidden",
-  "BXS_nonwork_fromBaku: HTTP Error 403: Forbidden",
-  "BXS_work_toBaku: HTTP Error 403: Forbidden",
-  "BXS_nonwork_toBaku: HTTP Error 403: Forbidden"
- ],
- "changed_at": "2026-12-01T09:00:00+00:00"
+ "checked_at": "2026-12-05T13:49:12+00:00",
+ "checked_day": "2026-12-05",
+ "errors": [],
+ "changed_at": "2026-12-05T13:49:12+00:00",
+ "changed": [
+  "BPS_nonwork_fromBaku",
+  "BPS_nonwork_toBaku"
+ ]
 }
