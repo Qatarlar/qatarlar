@@ -54,7 +54,7 @@ Sonra **Commit changes** basın. Sayt özü yenilənəcək.
    - `az`, `ru`, `en` mətnlərini yaz: zolaq (`strip`) 30–35 hərf, başlıq (`title`) 30 hərfə qədər, mətn (`text`) 2–3 qısa cümlə.
    - **Commit changes**.
 4. Son tarixdən sonra reklam özü gizlənir və yenə «Bu yerdə sizin reklamınız ola bilər» görünür.
-5. Eyni vaxtda 3-ə qədər reklam ola bilər, onlar növbə ilə göstərilir.
+5. Bütün aktiv reklamlar (pullu və öz mallar) növbə ilə göstərilir, sayı məhdud deyil. Pullu reklam olanda «Reklamınız burada» yazısı gizlənir.
 
 ## Öz malını reklam etmək
 
