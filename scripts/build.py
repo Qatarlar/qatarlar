@@ -240,6 +240,8 @@ def main():
     (OUT / "data.js").write_text(data_js, "utf-8")
     for f in ("app.js", "style.css"):
         shutil.copy(SRC / f, OUT / f)
+    if (DATA / "ads").is_dir():  # reklam şəkilləri
+        shutil.copytree(DATA / "ads", OUT / "ads")
     ver = hashlib.md5((data_js + (SRC / "app.js").read_text("utf-8") + (SRC / "style.css").read_text("utf-8")).encode()).hexdigest()[:8]
 
     stations = list(dict.fromkeys(sched["BPS_work_fromBaku"]["s"] + sched["BXS_work_fromBaku"]["s"]))

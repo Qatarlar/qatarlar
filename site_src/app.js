@@ -61,17 +61,28 @@ if(!DATA[st.line+"_work_"+st.dir])st.dir="fromBaku";
 const todayType=()=>autoType(bakuNow());
 const dayType=()=>st.day||todayType();
 
-// Reklam zolağı və pəncərəsi
-{const A=(typeof ADS!=="undefined"&&ADS.active)?(ADS[L]||ADS.az):null;
+// Reklam zolağı və pəncərəsi.
+// ADS.ads: ödənişli reklamlar (vaxtı keçməmiş və active olanlar, 3-ə qədər növbə ilə göstərilir).
+// Heç biri yoxdursa, ADS.house göstərilir: "Reklamınız burada" + WhatsApp düyməsi.
+{const today=(()=>{const n=bakuNow();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())})();
+ const live=(typeof ADS!=="undefined"&&ADS.active)?(ADS.ads||[]).filter(a=>a.active&&(!a.from||a.from<=today)&&(!a.to||today<=a.to)).slice(0,3):[];
+ let ad=null,link="",img="";
+ if(live.length){let k=+store.get("adturn","0")||0;ad=live[k%live.length];store.set("adturn",String(k+1));link=ad.link||"";img=ad.image||""}
+ else if(typeof ADS!=="undefined"&&ADS.active&&ADS.house){ad=ADS.house;
+   const msg=(ad[L]||ad.az).wa||"";link=ADS.whatsapp?"https://wa.me/"+String(ADS.whatsapp).replace(/\D/g,"")+(msg?"?text="+encodeURIComponent(msg):""):""}
+ const A=ad?(ad[L]||ad.az):null;
  if(A){const s=document.createElement("button");s.className="adstrip";s.id="adstrip";s.type="button";
   s.innerHTML=`<span class="adlbl">${T.ad}</span><span class="adtxt">${esc(A.strip)}</span><span class="adgo">›</span>`;$("dirs").after(s);
   const pn=document.createElement("div");pn.className="adpanel";pn.id="adpanel";pn.hidden=true;pn.setAttribute("role","dialog");
-  pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="${T.close}">✕</button><span class="adlbl">${T.ad}</span><h3>${esc(A.title)}</h3><p>${esc(A.text)}</p>${ADS.link?`<a class="adlink" href="${esc(ADS.link)}" rel="sponsored noopener">${esc(A.button||ADS.link)}</a>`:""}<div class="adbar"><i id="adbar"></i></div></div>`;
+  pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="${T.close}">✕</button><span class="adlbl">${T.ad}</span>${img?`<img class="adimg" src="${esc(CFG.root+img)}" alt="" loading="lazy">`:""}<h3>${esc(A.title)}</h3><p>${esc(A.text)}</p>${link?`<a class="adlink" href="${esc(link)}" target="_blank" rel="sponsored noopener">${esc(A.button||"›")}</a>`:""}<div class="adbar"><i id="adbar"></i></div></div>`;
   document.body.append(pn);
   const sec=ADS.seconds||10;document.documentElement.style.setProperty("--adsec",sec+"s");
   let tm=null;const close=()=>{pn.hidden=true;clearTimeout(tm)};
-  s.addEventListener("click",()=>{pn.hidden=false;const bar=$("adbar");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,sec*1000)});
+  s.addEventListener("click",()=>{pn.hidden=false;const bar=$("adbar");bar.parentNode.classList.remove("held");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,sec*1000)});
   pn.addEventListener("click",e=>{if(e.target===pn||e.target.id==="adx")close()});
+  // İstifadəçi pəncərəyə toxunanda, sürüşdürəndə və ya üstünə gələndə avtomatik bağlanma dayanır — o özü bağlayana qədər açıq qalır
+  const hold=()=>{if(!tm)return;clearTimeout(tm);tm=null;const bar=$("adbar");if(bar)bar.parentNode.classList.add("held")};
+  const box=pn.querySelector(".adbox");["pointerdown","touchstart","wheel","scroll","focusin","mouseenter"].forEach(ev=>box.addEventListener(ev,hold,{passive:true}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
  const nt=(typeof NOTICE!=="undefined"&&NOTICE.active)?(NOTICE[L]||NOTICE.az):"";
  if(nt){$("notice").textContent=nt;$("notice").hidden=false}}

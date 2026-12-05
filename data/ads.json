@@ -1,24 +1,56 @@
 {
- "_qeyd": "Reklam ayarları. active: true/false. seconds: pəncərə neçə saniyə açıq qalsın. link: reklamçının saytı (boş ola bilər).",
+ "_qeyd": "REKLAM AYARLARI. active: false olsa, reklam zolağı ümumiyyətlə görünmür. seconds: pəncərə neçə saniyə açıq qalsın. whatsapp: reklam vermək istəyənlərin yazacağı WhatsApp nömrəsi (994 ilə, boşluqsuz). house: ödənişli reklam olmayanda göstərilən öz elanımız. ads: ödənişli reklamlar — hər biri üçün active (true/false), from və to (başlanğıc və son tarix, İL-AY-GÜN), image (şəkil: data/ads qovluğuna yüklə və burada ads/fayl-adı.jpg yaz), link (reklamçının WhatsApp, telefon və ya sayt linki), az/ru/en mətnləri. Eyni vaxtda 3-ə qədər reklam növbə ilə göstərilir. Vaxtı bitən reklam özü gizlənir və yenidən house görünür.",
  "active": true,
  "seconds": 10,
- "link": "",
- "az": {
-  "strip": "Bu yerdə sizin reklamınız ola bilər",
-  "title": "Reklamınız burada",
-  "text": "Hər gün minlərlə sərnişin bu cədvələ baxır. Mağazanızı, xidmətinizi və ya elanınızı onlara göstərin.",
-  "button": "Ətraflı"
+ "whatsapp": "994552802233",
+ "house": {
+  "az": {
+   "strip": "Bu yerdə sizin reklamınız ola bilər",
+   "title": "Reklamınız burada",
+   "text": "Bakı–Sumqayıt və Bakı–Xırdalan qatarlarının sərnişinlərinə malınızı və ya xidmətinizi göstərin. 1 həftə — 10 manat. Düyməni basın və WhatsApp-da «Göndər»ə toxunun, qalanını biz edərik.",
+   "button": "WhatsApp-la yazın",
+   "wa": "Salam! qatarlar.com saytında 1 həftəlik reklam (10 manat) vermək istəyirəm. Mənimlə əlaqə saxlayın."
+  },
+  "ru": {
+   "strip": "Здесь может быть ваша реклама",
+   "title": "Ваша реклама здесь",
+   "text": "Покажите ваш товар или услугу пассажирам электричек Баку–Сумгаит и Баку–Хырдалан. 1 неделя — 10 манатов. Нажмите кнопку и «Отправить» в WhatsApp — остальное сделаем мы.",
+   "button": "Написать в WhatsApp",
+   "wa": "Здравствуйте! Хочу дать рекламу на qatarlar.com на 1 неделю (10 манатов). Свяжитесь со мной."
+  },
+  "en": {
+   "strip": "Your ad could be here",
+   "title": "Advertise here",
+   "text": "Show your product or service to passengers of the Baku–Sumgayit and Baku–Khirdalan trains. 1 week — 10 AZN. Tap the button and press Send in WhatsApp — we will do the rest.",
+   "button": "Message on WhatsApp",
+   "wa": "Hello! I would like to advertise on qatarlar.com for 1 week (10 AZN). Please contact me."
+  }
  },
- "ru": {
-  "strip": "Здесь может быть ваша реклама",
-  "title": "Ваша реклама здесь",
-  "text": "Каждый день тысячи пассажиров смотрят это расписание. Покажите им ваш магазин, услугу или объявление.",
-  "button": "Подробнее"
- },
- "en": {
-  "strip": "Your ad could be here",
-  "title": "Advertise here",
-  "text": "Thousands of passengers check this timetable every day. Show them your shop, service or offer.",
-  "button": "Learn more"
- }
+ "ads": [
+  {
+   "active": false,
+   "from": "2026-12-08",
+   "to": "2026-12-14",
+   "image": "ads/numune.jpg",
+   "link": "https://wa.me/994500000000",
+   "az": {
+    "strip": "Zabrat 2: təzə çörək, 7:00-dan",
+    "title": "Nümunə mağaza",
+    "text": "Bu, nümunədir. Reklamçının 2–3 qısa cümləsi buraya yazılır.",
+    "button": "WhatsApp-la yazın"
+   },
+   "ru": {
+    "strip": "Забрат 2: свежий хлеб с 7:00",
+    "title": "Пример магазина",
+    "text": "Это пример. Здесь 2–3 коротких предложения рекламодателя.",
+    "button": "Написать в WhatsApp"
+   },
+   "en": {
+    "strip": "Zabrat 2: fresh bread from 7:00",
+    "title": "Example shop",
+    "text": "This is an example. The advertiser's 2–3 short sentences go here.",
+    "button": "Message on WhatsApp"
+   }
+  }
+ ]
 }
