@@ -92,6 +92,9 @@ def check(t):
     for r in t["tr"]:
         if not any(r[1:]):
             raise ValueError(f"qatar {r[0]}: vaxt yoxdur")
+        v = [x for x in r[1:] if x]
+        if v != sorted(v):
+            raise ValueError(f"qatar {r[0]}: vaxtlar ardıcıl deyil")
     return t
 
 
@@ -115,7 +118,33 @@ def main():
 
     if "--from-files" in sys.argv:
         for f in sys.argv[sys.argv.index("--from-files") + 1:]:
+            if f.lower().endswith(".pdf"):  # ADY-nin "Yeni hərəkət cədvəli" PDF faylı
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                from ady_pdf import parse_pdf
+                try:
+                    for key, t in parse_pdf(f).items():
+                        try:
+                            new[key] = check(t)
+                        except Exception as e:
+                            errors.append(f"{key}: {e}")
+                except Exception as e:
+                    errors.append(f"{f}: {e}")
+                continue
             raw = Path(f).read_bytes()
+            if raw.lstrip()[:1] == b"{":  # "ADY cədvəli" düyməsinin yığdığı fayl: 8 səhifə bir yerdə
+                bundle = json.loads(raw.decode("utf-8"))
+                valid = {f"{l}_{d}_{r}" for (l, r) in ROADS for d in DAYS}
+                for key, html in bundle.items():
+                    if key not in valid:
+                        continue
+                    try:
+                        t = check(parse(html))
+                        if ("Pirşağı" in t["s"]) != key.startswith("BPS"):
+                            raise ValueError("xətt uyğun gəlmir")
+                        new[key] = t
+                    except Exception as e:
+                        errors.append(f"{key}: {e}")
+                continue
             i = raw.find(b"<!DOCTYPE")
             j = raw.find(b"------MultipartBoundary", i)
             key, t = detect(raw[i:j if j > 0 else None].decode("utf-8", "replace"))

@@ -19,12 +19,12 @@ Sayt Azərbaycan, rus və ingilis dillərindədir, telefonda proqram kimi işlə
 
 ## Cədvəl dəyişəndə
 
-1. ADY saytında (ticket.ady.az) lazımi xətti, günü və istiqaməti açın.
-2. **Ctrl + S** basın, "Веб-страница, один файл" (.mhtml) seçib yadda saxlayın.
-3. GitHub-da **Add file → Upload files** ilə faylı əsas qovluğa yükləyin, **Commit changes** basın.
-4. GitHub cədvəli oxuyub saytı yeniləyəcək, Cloudflare 2–3 dəqiqəyə yerləşdirəcək.
+1. **ticket.ady.az/az/yeni-hereket-cedveli** səhifəsini açın.
+2. «Abşeron dairəvi hərəkət cədvəli» PDF-ini açın və **⬇** ilə endirin.
+3. GitHub-da **Add file → Upload files** ilə PDF-i yükləyin, **Commit changes** basın.
+4. Robot 8 cədvəli oxuyur, köhnəsi ilə müqayisə edir və yalnız dəyişəni yeniləyir. Şübhəli cədvəl (az qatar, vaxtlar ardıcıl deyil) qəbul olunmur, köhnəsi qalır. PDF faylı oxunandan sonra özü silinir.
 
-ADY saytı avtomatik yoxlamanı blokladığı üçün (403) cədvəl hələlik belə, əl ilə yenilənir.
+Köhnə üsul da işləyir: ADY səhifələrini Ctrl + S ilə .mhtml kimi saxlayıb yükləmək.
 
 ## Reklamı dəyişmək
 
