@@ -62,12 +62,12 @@ const todayType=()=>autoType(bakuNow());
 const dayType=()=>st.day||todayType();
 
 // Reklam zolağı və pəncərəsi.
-// ADS.ads: reklamlar (vaxtı keçməmiş və active olanlar, 3-ə qədər növbə ilə göstərilir).
+// ADS.ads: reklamlar (vaxtı keçməmiş və active olanlar, hamısı növbə ilə göstərilir; pullu reklamlar siyahıda birincidir).
 // "own": true — sahibin öz malı. Yalnız öz mallar gedəndə "Reklamınız burada" (ADS.house) da növbəyə qoşulur.
 // Heç biri yoxdursa, ADS.house göstərilir: "Reklamınız burada" + WhatsApp düyməsi.
 // Reklamda "link" yoxdursa, amma dil bölməsində "wa" mətni varsa, düymə ADS.whatsapp nömrəsinə həmin mətnlə aparır.
 {const today=(()=>{const n=bakuNow();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())})();
- const live=(typeof ADS!=="undefined"&&ADS.active)?(ADS.ads||[]).filter(a=>a.active&&(!a.from||a.from<=today)&&(!a.to||today<=a.to)).slice(0,3):[];
+ const live=(typeof ADS!=="undefined"&&ADS.active)?(ADS.ads||[]).filter(a=>a.active&&(!a.from||a.from<=today)&&(!a.to||today<=a.to)).sort((a,b)=>(a.own?1:0)-(b.own?1:0)):[];
  let ad=null,link="",img="";
  const waL=x=>{const msg=(x[L]||x.az||{}).wa||"";return ADS.whatsapp?"https://wa.me/"+String(ADS.whatsapp).replace(/\D/g,"")+(msg?"?text="+encodeURIComponent(msg):""):""};
  const pool=live.slice();
