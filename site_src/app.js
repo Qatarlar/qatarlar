@@ -62,14 +62,19 @@ const todayType=()=>autoType(bakuNow());
 const dayType=()=>st.day||todayType();
 
 // Reklam zolağı və pəncərəsi.
-// ADS.ads: ödənişli reklamlar (vaxtı keçməmiş və active olanlar, 3-ə qədər növbə ilə göstərilir).
+// ADS.ads: reklamlar (vaxtı keçməmiş və active olanlar, 3-ə qədər növbə ilə göstərilir).
+// "own": true — sahibin öz malı. Yalnız öz mallar gedəndə "Reklamınız burada" (ADS.house) da növbəyə qoşulur.
 // Heç biri yoxdursa, ADS.house göstərilir: "Reklamınız burada" + WhatsApp düyməsi.
+// Reklamda "link" yoxdursa, amma dil bölməsində "wa" mətni varsa, düymə ADS.whatsapp nömrəsinə həmin mətnlə aparır.
 {const today=(()=>{const n=bakuNow();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())})();
  const live=(typeof ADS!=="undefined"&&ADS.active)?(ADS.ads||[]).filter(a=>a.active&&(!a.from||a.from<=today)&&(!a.to||today<=a.to)).slice(0,3):[];
  let ad=null,link="",img="";
- if(live.length){let k=+store.get("adturn","0")||0;ad=live[k%live.length];store.set("adturn",String(k+1));link=ad.link||"";img=ad.image||""}
- else if(typeof ADS!=="undefined"&&ADS.active&&ADS.house){ad=ADS.house;
-   const msg=(ad[L]||ad.az).wa||"";link=ADS.whatsapp?"https://wa.me/"+String(ADS.whatsapp).replace(/\D/g,"")+(msg?"?text="+encodeURIComponent(msg):""):""}
+ const waL=x=>{const msg=(x[L]||x.az||{}).wa||"";return ADS.whatsapp?"https://wa.me/"+String(ADS.whatsapp).replace(/\D/g,"")+(msg?"?text="+encodeURIComponent(msg):""):""};
+ const pool=live.slice();
+ if(pool.length&&ADS.house&&pool.every(a=>a.own))pool.push(ADS.house);
+ if(pool.length){let k=+store.get("adturn","0")||0;ad=pool[k%pool.length];store.set("adturn",String(k+1))}
+ else if(typeof ADS!=="undefined"&&ADS.active&&ADS.house)ad=ADS.house;
+ if(ad){img=ad===ADS.house?"":(ad.image||"");link=ad===ADS.house?waL(ad):(ad.link||waL(ad))}
  const A=ad?(ad[L]||ad.az):null;
  if(A){const s=document.createElement("button");s.className="adstrip";s.id="adstrip";s.type="button";
   s.innerHTML=`<span class="adlbl">${T.ad}</span><span class="adtxt">${esc(A.strip)}</span><span class="adgo">›</span>`;$("dirs").after(s);

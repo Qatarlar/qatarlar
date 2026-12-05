@@ -1,5 +1,5 @@
 {
- "_qeyd": "REKLAM AYARLARI. active: false olsa, reklam zolağı ümumiyyətlə görünmür. seconds: pəncərə neçə saniyə açıq qalsın. whatsapp: reklam vermək istəyənlərin yazacağı WhatsApp nömrəsi (994 ilə, boşluqsuz). house: ödənişli reklam olmayanda göstərilən öz elanımız. ads: ödənişli reklamlar — hər biri üçün active (true/false), from və to (başlanğıc və son tarix, İL-AY-GÜN), image (şəkil: data/ads qovluğuna yüklə və burada ads/fayl-adı.jpg yaz), link (reklamçının WhatsApp, telefon və ya sayt linki), az/ru/en mətnləri. Eyni vaxtda 3-ə qədər reklam növbə ilə göstərilir. Vaxtı bitən reklam özü gizlənir və yenidən house görünür.",
+ "_qeyd": "REKLAM AYARLARI. active: false olsa, reklam zolağı ümumiyyətlə görünmür. seconds: pəncərə neçə saniyə açıq qalsın. whatsapp: reklam vermək istəyənlərin yazacağı WhatsApp nömrəsi (994 ilə, boşluqsuz). house: ödənişli reklam olmayanda göstərilən öz elanımız. ads: ödənişli reklamlar — hər biri üçün active (true/false), from və to (başlanğıc və son tarix, İL-AY-GÜN), image (şəkil: data/ads qovluğuna yüklə və burada ads/fayl-adı.jpg yaz), link (reklamçının WhatsApp, telefon və ya sayt linki), az/ru/en mətnləri. \"own\": true — öz malın (onda \"Reklamınız burada\" da növbəyə qoşulur, link boş qalsa düymə yuxarıdakı whatsapp nömrəsinə aparır; \"wa\" — WhatsApp-da hazır mesaj). Eyni vaxtda 3-ə qədər reklam növbə ilə göstərilir. Vaxtı bitən reklam özü gizlənir və yenidən house görünür.",
  "active": true,
  "seconds": 10,
  "whatsapp": "994552802233",
@@ -27,6 +27,35 @@
   }
  },
  "ads": [
+  {
+   "active": true,
+   "own": true,
+   "from": "2026-12-05",
+   "to": "2027-12-31",
+   "image": "ads/audio1.jpg",
+   "link": "",
+   "az": {
+    "strip": "Təzə audio çevirici — 18 AZN",
+    "title": "Audio çevirici: optik → RCA",
+    "text": "Televizorun səsini köhnə dinamiklərə, musiqi mərkəzinə və ya gücləndiriciyə ötürün. Optik və koaksial çıxışı RCA-ya çevirir. Təp-təzə, qutusunda — 18 AZN. Görüş: BPS xəttinin (Bakı–Pirşağı–Sumqayıt) istənilən stansiyası və ya 28 May.",
+    "button": "WhatsApp-la yazın",
+    "wa": "Salam! qatarlar.com-da gördüyüm təzə audio çevirici (18 AZN) hələ satılır?"
+   },
+   "ru": {
+    "strip": "Аудиоконвертер — 18 AZN",
+    "title": "Аудиоконвертер: оптика → RCA",
+    "text": "Выведите звук телевизора на старые колонки, музыкальный центр или усилитель. Преобразует оптический и коаксиальный выход в RCA. Совершенно новый, в коробке — 18 AZN. Встреча: любая станция линии BPS (Баку–Пиршаги–Сумгаит) или 28 Мая.",
+    "button": "Написать в WhatsApp",
+    "wa": "Здравствуйте! Новый аудиоконвертер (18 AZN) с qatarlar.com ещё продаётся?"
+   },
+   "en": {
+    "strip": "New audio converter — 18 AZN",
+    "title": "Audio converter: optical → RCA",
+    "text": "Play your TV's sound through older speakers, a stereo or an amplifier. Converts optical and coaxial output to RCA. Brand new, in its box — 18 AZN. Meet-up: any station on the BPS line (Baku–Pirshagi–Sumgayit) or 28 May.",
+    "button": "Message on WhatsApp",
+    "wa": "Hello! Is the new audio converter (18 AZN) from qatarlar.com still available?"
+   }
+  },
   {
    "active": false,
    "from": "2026-12-08",

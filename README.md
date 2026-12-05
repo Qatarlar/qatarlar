@@ -56,4 +56,11 @@ Sonra **Commit changes** basın. Sayt özü yenilənəcək.
 4. Son tarixdən sonra reklam özü gizlənir və yenə «Bu yerdə sizin reklamınız ola bilər» görünür.
 5. Eyni vaxtda 3-ə qədər reklam ola bilər, onlar növbə ilə göstərilir.
 
+## Öz malını reklam etmək
+
+1. Malın şəklini **data/ads** qovluğuna yüklə (məsələn `mal2.jpg`).
+2. **data/ads.json** faylında `ads` siyahısına reklam əlavə et, `"own": true` yaz və `"link": ""` boş saxla. Onda düymə yuxarıdakı `"whatsapp"` nömrəsinə aparır, `"wa"` sətri WhatsApp-da hazır mesaj olur.
+3. Yalnız öz malların gedəndə «Bu yerdə sizin reklamınız ola bilər» yazısı da növbəyə qoşulur.
+4. Mal satılanda həmin reklamda `"active": false` yaz və **Commit changes** bas.
+
 Reklam üçün WhatsApp nömrəsi `data/ads.json` faylında `"whatsapp"` sətrindədir, istənilən vaxt dəyişmək olar.
