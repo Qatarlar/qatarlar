@@ -240,3 +240,8 @@ h1{font-size:clamp(14px,4.4vw,18px)}
 @media (min-width:600px){.adimg{height:300px}}
 .adlink{background:#1d7a3a}
 .adbar.held{visibility:hidden}
+/* Reklam pəncərəsində bütün reklamlar siyahı kimi */
+.adcard.more{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;scroll-margin-top:8px}
+.admore{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;margin-top:18px;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--mute);font-size:15px;text-align:center}
+.admore:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.adbox .adx{position:sticky;top:0;float:right;margin:-12px -10px 0 0;z-index:2;background:var(--card)}

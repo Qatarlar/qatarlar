@@ -10,7 +10,7 @@ const T={
   wd:["Bazar","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə","Şənbə"],mn:["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"],
   station:"Stansiya",pick:"Stansiyanızın adına cədvəldə toxunun: o, \"mənim stansiyam\" olacaq və məlumatı burada açılacaq.",
   my:"Mənim stansiyam",back:"↑ Cədvələ qayıt",print:"A4 çap et",full:"Tam ekran",close:"Bağla",
-  ad:"Reklam",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
+  ad:"Reklam",adMore:"Digər elanlar: {n}",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
   sat:"şənbə",sun:"bazar",hol:"bayram",wn:"{w} – {r} gün",sw:"Digər cədvələ keç"},
  ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
   work:"Будни",non:"Выходные",workl:"будний день",nonl:"выходной",
@@ -20,7 +20,7 @@ const T={
   wd:["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"],mn:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],
   station:"Станция",pick:"Нажмите на название вашей станции в таблице: она станет «моей станцией», и информация откроется здесь.",
   my:"Моя станция",back:"↑ К таблице",print:"Печать A4",full:"Во весь экран",close:"Закрыть",
-  ad:"Реклама",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
+  ad:"Реклама",adMore:"Другие объявления: {n}",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
   sat:"суббота",sun:"воскресенье",hol:"праздник",wn:"{w} – {r} день",sw:"Другое расписание"},
  en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",here:"Starts here",exp:"Express",then:"Then:",
   work:"Weekday",non:"Weekend",workl:"working day",nonl:"day off",
@@ -30,7 +30,7 @@ const T={
   wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mn:["January","February","March","April","May","June","July","August","September","October","November","December"],
   station:"Station",pick:"Tap your station's name in the table: it becomes \"my station\" and its details open here.",
   my:"My station",back:"↑ Back to table",print:"Print A4",full:"Full screen",close:"Close",
-  ad:"Ad",printTitle:"{s} station → {d}",printFoot:"Source: ticket.ady.az · qatarlar.com · Not the official ADY timetable",
+  ad:"Ad",adMore:"More ads: {n}",printTitle:"{s} station → {d}",printFoot:"Source: ticket.ady.az · qatarlar.com · Not the official ADY timetable",
   sat:"Saturday",sun:"Sunday",hol:"public holiday",wn:"{w} – day {r}",sw:"Switch timetable"}
 }[L];
 const f=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
@@ -79,7 +79,12 @@ const dayType=()=>st.day||todayType();
  if(A){const s=document.createElement("button");s.className="adstrip";s.id="adstrip";s.type="button";
   s.innerHTML=`<span class="adlbl">${T.ad}</span><span class="adtxt">${esc(A.strip)}</span><span class="adgo">›</span>`;$("dirs").after(s);
   const pn=document.createElement("div");pn.className="adpanel";pn.id="adpanel";pn.hidden=true;pn.setAttribute("role","dialog");
-  pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="${T.close}">✕</button><span class="adlbl">${T.ad}</span>${img?`<img class="adimg" src="${esc(CFG.root+img)}" alt="" loading="lazy">`:""}<h3>${esc(A.title)}</h3><p>${esc(A.text)}</p>${link?`<a class="adlink" href="${esc(link)}" target="_blank" rel="sponsored noopener">${esc(A.button||"›")}</a>`:""}<div class="adbar"><i id="adbar"></i></div></div>`;
+  // Pəncərədə əvvəl zolaqdakı reklam, altında qalan bütün reklamlar (sonda "Reklamınız burada") — yuxarı-aşağı sürüşdürüb hamısını oxumaq olur
+  const isH=x=>x===ADS.house,others=live.filter(x=>x!==ad);if(ADS.house&&!isH(ad)&&!live.some(x=>!x.own))others.push(ADS.house);
+  const card=(x,first)=>{const B=x[L]||x.az||{},im=isH(x)?"":(x.image||""),ln=isH(x)?waL(x):(x.link||waL(x));
+   return`<div class="adcard${first?"":" more"}">${im?`<img class="adimg" src="${esc(CFG.root+im)}" alt="" loading="${first?"eager":"lazy"}">`:""}<h3>${esc(B.title||"")}</h3><p>${esc(B.text||"")}</p>${ln?`<a class="adlink" href="${esc(ln)}" target="_blank" rel="sponsored noopener">${esc(B.button||"›")}</a>`:""}</div>`};
+  pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="${T.close}">✕</button><span class="adlbl">${T.ad}</span>${card(ad,true)}${others.length?`<button class="admore" id="admore" type="button">↓ ${esc(f(T.adMore,{n:others.length}))}</button>`+others.map(x=>card(x,false)).join(""):""}<div class="adbar"><i id="adbar"></i></div></div>`;
+  const mb=pn.querySelector("#admore");if(mb)mb.addEventListener("click",()=>{const nx=pn.querySelector(".adcard.more");if(nx)nx.scrollIntoView({behavior:"smooth",block:"start"})});
   document.body.append(pn);
   const sec=ADS.seconds||10;document.documentElement.style.setProperty("--adsec",sec+"s");
   let tm=null;const close=()=>{pn.hidden=true;clearTimeout(tm)};
