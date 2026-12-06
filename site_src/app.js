@@ -2,7 +2,7 @@
 {
 const L=CFG.lang;
 const T={
- az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Diqqət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
+ az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
   work:"İş günü",non:"Qeyri-iş günü",workl:"iş günü",nonl:"qeyri-iş günü",
   none:"Bu stansiyadan bu istiqamətdə qatar yoxdur",terminal:"{s} bu istiqamətdə son dayanacaqdır. Yuxarıda əks istiqaməti seçin.",
   over:"Bu gün {s} stansiyasından qatar qalmayıb",tmr:"sabah ilk qatar",tmrNote:"Sabah {t} cədvəli ilə",first:"ilk qatar",last:"Son qatar",total:"cəmi {n} qatar",
@@ -193,15 +193,23 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   else if(d.no){st.open=st.open===d.no?null:d.no;st.keepScroll=true}
   else return;
   render();
+  if(d.st)announce();
   if(scrollTo)setTimeout(()=>{try{$(scrollTo).scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60);
 });
 // Səsli xəbər: düymə basılanda qalan dəqiqəni deyir; qatar stansiyaya daxil olanda (gedişdən ~45 san. əvvəl) xəbərdarlıq edir
 const CAN_SPEAK="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 let VO=null,WL=null;
-function pickVoice(){const vs=speechSynthesis.getVoices(),by=p=>vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(p));
-  return L==="az"?(by("az")||by("tr")):by(L)}
-function say(text){if(!CAN_SPEAK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=pickVoice();
-  u.lang=v?v.lang:({az:"az-AZ",ru:"ru-RU",en:"en-US"})[L];if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+// Azərbaycan dilində səs telefonlarda çox vaxt yoxdur, ona görə azərbaycanca mətn türk səsi ilə oxunur.
+// Türk səsi ə, x, q hərflərini tanımır: onları türk oxunuşuna yaxın hərflərlə əvəz edirik (qatar → gatar, Xırdalan → Hırdalan).
+const trSay=s=>s.replace(/ə/g,"e").replace(/Ə/g,"E").replace(/x/g,"h").replace(/X/g,"H").replace(/q/g,"g").replace(/Q/g,"G");
+if(CAN_SPEAK)try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}  // səslərin siyahısını əvvəlcədən yüklət
+function pickVoice(){const vs=speechSynthesis.getVoices(),by=p=>vs.find(v=>v.lang&&v.lang.toLowerCase().replace("_","-").startsWith(p));
+  return L==="az"?(by("tr")||by("az")):by(L)}
+function say(text){if(!CAN_SPEAK)return;try{speechSynthesis.cancel();const v=pickVoice(),u=new SpeechSynthesisUtterance(L==="az"?trSay(text):text);
+  u.lang=v?v.lang:({az:"tr-TR",ru:"ru-RU",en:"en-US"})[L];if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+// Stansiya seçilən kimi növbəti qatara neçə dəqiqə qaldığını bir dəfə deyir. Davamı (qatar gələndə xəbərdarlıq) — «Səsli xəbər» düyməsi ilə.
+function announce(){const vb=$("info")&&$("info").querySelector(".vbtn");if(!CAN_SPEAK||!vb)return;
+  const left=Math.ceil(secLeft(vb.dataset.vt)/60);say(left<=0?T.sNow:f(T.sIn,{m:minWords(left)}))}
 function minWords(n,acc){if(L==="ru"){const a=n%10,b=n%100;return n+" "+(a===1&&b!==11?(acc?"минуту":"минута"):a>=2&&a<=4&&(b<12||b>14)?"минуты":"минут")}
   if(L==="en")return n+(n===1?" minute":" minutes");return n+" dəqiqə"}
 function secLeft(t){const n=bakuNow();return toMin(t)*60-(n.getHours()*3600+n.getMinutes()*60+n.getSeconds())}
