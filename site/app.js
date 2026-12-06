@@ -202,7 +202,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   if(scrollTo)setTimeout(()=>{try{$(scrollTo).scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60);
 });
 // Səsli xəbər: düymə basılanda qalan dəqiqəni deyir; qatar stansiyaya daxil olanda (gedişdən ~45 san. əvvəl) xəbərdarlıq edir
-const CAN_SPEAK="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+// Azərbaycan səhifəsində telefon səsi müvəqqəti söndürülüb: telefonların çoxunda Azərbaycan/türk səsi yoxdur və mətn rus/ingilis səsi ilə qarışıq oxunurdu.
+// Qadın səsi ilə hazır səs yazıları əlavə olunanda Azərbaycan səsi onlarla işləyəcək.
+const CAN_SPEAK=L!=="az"&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 let VO=null,WL=null;
 // Azərbaycan dilində səs telefonlarda çox vaxt yoxdur, ona görə azərbaycanca mətn türk səsi ilə oxunur.
 // Türk səsi ə, x, q hərflərini tanımır: onları türk oxunuşuna yaxın hərflərlə əvəz edirik (qatar → gatar, Xırdalan → Hırdalan).
