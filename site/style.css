@@ -74,7 +74,7 @@ h1{font:400 18px/1 "Inter Tight",sans-serif;margin:0;letter-spacing:.02em;text-t
 .adpanel{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
 .adbox{position:relative;width:100%;max-width:760px;min-height:38vh;max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;padding:22px 20px 28px}
 .adbox h3{font:800 22px/1.2 "Inter Tight",sans-serif;margin:10px 0 8px}
-.adbox p{margin:0 0 14px;font-size:16px;color:var(--mute)}
+.adbox p{margin:0 0 14px;font-size:16px;color:var(--mute);white-space:pre-line}
 .adx{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;font-size:20px;border-radius:50%}
 .adx:hover{background:var(--soft)}
 .adlink{display:inline-block;background:var(--ink);color:var(--card);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px}
