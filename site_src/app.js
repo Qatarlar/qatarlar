@@ -115,8 +115,8 @@ function render(){
   document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
   // İstiqamətlər iki sütunda: solda BPS-in, sağda BXS-in istiqamətləri (hər biri öz xəttinin altında)
-  $("dirs").innerHTML=["fromBaku","toBaku"].map(v=>["BPS","BXS"].map(l=>{const fr=FAR[l],t=v==="fromBaku"?N("Bakı")+" → "+N(fr):N(fr)+" → "+N("Bakı");
-    return`<button class="pill dir" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}">${esc(t)}</button>`}).join("")).join("");
+  $("dirs").innerHTML=["fromBaku","toBaku"].map(v=>["BPS","BXS"].map(l=>{const fr=FAR[l],a=v==="fromBaku"?N("Bakı"):N(fr),z=v==="fromBaku"?N(fr):N("Bakı");
+    return`<button class="pill dir" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(a+" → "+z)}"><span>${esc(a)} →</span><span>${esc(z)}</span></button>`}).join("")).join("");
   renderGrid(tb);renderInfo(tb);
 }
 
@@ -158,7 +158,7 @@ function renderInfo(tb){
     <div class="meta">№ ${esc(x.no)} → <strong>${esc(N(x.to))}</strong>, ${T.arr} ${x.end} ${tag(x)}</div>`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx?nx.t:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
-    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then">${T.then} ${more.map(m=>`<span><b>${m.t}</b> → ${esc(N(m.to))}</span>`).join("")}</div>`}
+    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> → ${esc(N(m.to))}</span>`).join("")}</div>`}
   else if(live){const tm=new Date(now);tm.setDate(tm.getDate()+1);const ty=autoType(tm),tl=trainsAt(DATA[st.line+"_"+ty+"_"+st.dir],si);
     b=`<div class="k">${esc(f(T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>`}
   else b=`<div class="k">${dayType()==="work"?T.work:T.non}</div><div class="big"><span class="t">${list[0].t}</span><span class="cd mute">${T.first}</span></div><div class="meta">${T.last}: <strong>${list[list.length-1].t}</strong> · ${f(T.total,{n:list.length})}</div>`;
@@ -179,8 +179,10 @@ const ROMAN=["VII","I","II","III","IV","V","VI"];
 function tick(){const n=bakuNow(),y=n.getFullYear(),w=n.getDay();$("clock").textContent=pad(n.getHours())+":"+pad(n.getMinutes());
   // Statusu düymədir: bugünkü cədvəl — yaşıl; basanda digər cədvəl — boz; bir də basanda geri
   const tt=autoType(n),cur=dayType(),isT=cur===tt,why=w===6?T.sat:w===0?T.sun:T.hol;
-  let lab=(cur==="work"?T.workl:T.nonl)+(isT&&cur==="nonwork"?" ("+why+")":"");lab=lab.charAt(0).toLocaleUpperCase(L==="az"?"az":L)+lab.slice(1);
-  $("today").innerHTML=`<button type="button" class="daybtn${isT?"":" alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}">${esc(lab)} ⇄</button><span>${pad(n.getDate())}.${pad(n.getMonth()+1)}.${y}</span><span class="wdn">${esc(f(T.wn,{w:T.wd[w],r:ROMAN[w]}))}</span>`}
+  // "İş günü" — yaşıl, yağlı; "Qeyri-iş günü" — qırmızı, yağlı; mötərizədəki gün adı eyni rəngdə, adi şriftlə
+  const loc=L==="az"?"az":L,ty=cur==="work"?T.workl:T.nonl,head=ty.charAt(0).toLocaleUpperCase(loc)+ty.slice(1);
+  const par=!isT?"":cur==="nonwork"?why:(L==="en"?T.wd[w]:T.wd[w].toLocaleLowerCase(loc));
+  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?" ("+esc(par)+")":""} ⇄</button><span>${pad(n.getDate())}.${pad(n.getMonth()+1)}.${y}</span><span class="wdn">${esc(f(T.wn,{w:T.wd[w],r:ROMAN[w]}))}</span>`}
 
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#app"))return;
   const d=t.dataset;let scrollTo=null;
@@ -190,7 +192,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null}
   else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn)}
   else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
-  else if(d.st){st.station=d.st;store.set(myKey(st.line),d.st);st.open=null;st.past=false;st.keepScroll=true;if(st.full)st.full=false;scrollTo="info"}
+  else if(d.st){const last=st.dir==="fromBaku"?FAR[st.line]:"Bakı";if(d.st===last){st.dir=st.dir==="fromBaku"?"toBaku":"fromBaku";store.set("dir",st.dir)}
+    st.station=d.st;store.set(myKey(st.line),d.st);st.open=null;st.past=false;st.keepScroll=true;if(st.full)st.full=false;scrollTo="info"}
   else if(d.full){st.full=!st.full;st.keepScroll=true}
   else if(d.back)scrollTo="gridwrap";
   else if(d.print){try{window.print()}catch(err){}return}

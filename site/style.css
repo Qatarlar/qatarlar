@@ -245,3 +245,26 @@ h1{font-size:clamp(14px,4.4vw,18px)}
 .admore{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;margin-top:18px;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--mute);font-size:15px;text-align:center}
 .admore:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .adbox .adx{position:sticky;top:0;float:right;margin:-12px -10px 0 0;z-index:2;background:var(--card)}
+/* ===== 13.12.2026 dizayn dəyişiklikləri ===== */
+/* 1) QATARLAR — yağlı (ölçü eyni); qatar loqosu göy rəngdə */
+h1{font-weight:800}
+.logo{color:#1e6fd9}
+/* 2) İş günü — yaşıl, Qeyri-iş günü — qırmızı; növ yağlı, mötərizə adi */
+.daybtn.dw{color:#1d7a3a}
+.daybtn.dn{color:var(--red)}
+.daybtn b{font-weight:800}
+/* 3) BPS / BXS düymələri: çərçivə eyni (44px), şriftlər sığdığı qədər böyük */
+.lines .pill{padding-left:4px;padding-right:4px;gap:4px}
+.lines b{font-size:clamp(18px,6.1vw,26px)}
+.lines small{font-size:clamp(12px,3.9vw,17px)}
+/* 4) İstiqamət düymələri: hündürlük 2 dəfə, yazı iki sətirdə, iri və yağlı */
+.dirs .pill{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(18px,6.4vw,27px)/1.08 "Inter Tight",sans-serif;padding:3px 6px}
+.dirs .pill[aria-pressed=true]{font-weight:700}
+.dirs .pill span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 5) Reklam zolağı: hündürlük 1,5 dəfə, yazı yağlı */
+.adstrip{min-height:44px;font-weight:700}
+.adstrip .adtxt,.adstrip .adlbl{font-weight:700}
+/* 7) Sonrakılar: vaxtlar alt-alta, eyni şaquldə */
+.then{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;align-items:baseline}
+.then .thi{grid-column:2}
+html[lang=ru] .lines small{font-size:clamp(11px,3.3vw,13.5px)}
