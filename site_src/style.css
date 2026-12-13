@@ -268,3 +268,6 @@ h1{font-weight:800}
 .then{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;align-items:baseline}
 .then .thi{grid-column:2}
 html[lang=ru] .lines small{font-size:clamp(11px,3.3vw,13.5px)}
+/* Son qatar xəbərdarlığı */
+.lastw{margin-top:8px;color:var(--red);font-weight:800;font-size:15px}
+.lastm{color:var(--red);font-size:12px;font-weight:700}

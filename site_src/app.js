@@ -2,7 +2,7 @@
 {
 const L=CFG.lang;
 const T={
- az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",nextArr:"Növbəti qatar çatır",overArr:"Bu gün {s} stansiyasına daha qatar gəlmir",noteArr:"{s} son dayanacaqdır: bura {n} qatar çatır. Qatara toxunun, bütün dayanacaqlar açılsın.",printArr:"{s} stansiyasına çatan qatarlar",dep:"çıxır",sInArr:"Qatarın {s} stansiyasına çatmasına {m} qaldı.",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
+ az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",nextArr:"Növbəti qatar çatır",overArr:"Bu gün {s} stansiyasına daha qatar gəlmir",noteArr:"{s} son dayanacaqdır: bura {n} qatar çatır. Qatara toxunun, bütün dayanacaqlar açılsın.",printArr:"{s} stansiyasına çatan qatarlar",dep:"çıxır",sInArr:"Qatarın {s} stansiyasına çatmasına {m} qaldı.",sNoMore:"Bu gün {s} stansiyasından qatar qalmayıb.",sNoMoreArr:"Bu gün {s} stansiyasına daha qatar gəlmir.",sTmr:" Sabah ilk qatarın vaxtı: {t}.",sTmrArr:" Sabah ilk qatarın çatma vaxtı: {t}.",sLast:" Diqqət! Bu, bu günün son qatarıdır.",lastTr:"Bu günün son qatarı",lastSh:"son qatar",listen:"Səsli dinlə",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
   work:"İş günü",non:"Qeyri-iş günü",workl:"iş günü",nonl:"qeyri-iş günü",
   none:"Bu stansiyadan bu istiqamətdə qatar yoxdur",terminal:"{s} bu istiqamətdə son dayanacaqdır. Yuxarıda əks istiqaməti seçin.",
   over:"Bu gün {s} stansiyasından qatar qalmayıb",tmr:"sabah ilk qatar",tmrNote:"Sabah {t} cədvəli ilə",first:"ilk qatar",last:"Son qatar",total:"cəmi {n} qatar",
@@ -12,7 +12,7 @@ const T={
   my:"Mənim stansiyam",back:"↑ Cədvələ qayıt",print:"A4 çap et",full:"Tam ekran",close:"Bağla",
   ad:"Reklam",adMore:"Digər elanlar: {n}",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
   sat:"şənbə",sun:"bazar",hol:"bayram",wn:"{w} – {r} gün",sw:"Digər cədvələ keç"},
- ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",nextArr:"Ближайший поезд прибывает",overArr:"Сегодня на станцию {s} поездов больше нет",noteArr:"{s} — конечная станция: сюда прибывает {n} поездов. Нажмите на поезд, чтобы увидеть все остановки.",printArr:"Поезда, прибывающие на станцию {s}",dep:"отпр.",sInArr:"До прибытия поезда на станцию {s} осталось {m}.",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
+ ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",nextArr:"Ближайший поезд прибывает",overArr:"Сегодня на станцию {s} поездов больше нет",noteArr:"{s} — конечная станция: сюда прибывает {n} поездов. Нажмите на поезд, чтобы увидеть все остановки.",printArr:"Поезда, прибывающие на станцию {s}",dep:"отпр.",sInArr:"До прибытия поезда на станцию {s} осталось {m}.",sNoMore:"Сегодня со станции {s} поездов больше нет.",sNoMoreArr:"Сегодня на станцию {s} поездов больше нет.",sTmr:" Первый поезд завтра в {t}.",sTmrArr:" Завтра первый поезд прибывает в {t}.",sLast:" Внимание! Это последний поезд сегодня.",lastTr:"Последний поезд сегодня",lastSh:"последний",listen:"Прослушать",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
   work:"Будни",non:"Выходные",workl:"будний день",nonl:"выходной",
   none:"С этой станции в этом направлении поездов нет",terminal:"{s} — конечная в этом направлении. Выберите обратное направление вверху.",
   over:"Сегодня со станции {s} поездов больше нет",tmr:"первый поезд завтра",tmrNote:"Завтра: {t}",first:"первый поезд",last:"Последний",total:"всего {n}",
@@ -22,7 +22,7 @@ const T={
   my:"Моя станция",back:"↑ К таблице",print:"Печать A4",full:"Во весь экран",close:"Закрыть",
   ad:"Реклама",adMore:"Другие объявления: {n}",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
   sat:"суббота",sun:"воскресенье",hol:"праздник",wn:"{w} – {r} день",sw:"Другое расписание"},
- en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",nextArr:"Next train arrives",overArr:"No more trains arrive at {s} today",noteArr:"{s} is the last stop: {n} trains arrive here. Tap a train to see all its stops.",printArr:"Trains arriving at {s}",dep:"departs",sInArr:"The train arrives at {s} in {m}.",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",here:"Starts here",exp:"Express",then:"Then:",
+ en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",nextArr:"Next train arrives",overArr:"No more trains arrive at {s} today",noteArr:"{s} is the last stop: {n} trains arrive here. Tap a train to see all its stops.",printArr:"Trains arriving at {s}",dep:"departs",sInArr:"The train arrives at {s} in {m}.",sNoMore:"No more trains from {s} today.",sNoMoreArr:"No more trains arrive at {s} today.",sTmr:" The first train tomorrow is at {t}.",sTmrArr:" Tomorrow the first train arrives at {t}.",sLast:" Attention! This is the last train today.",lastTr:"Last train today",lastSh:"last",listen:"Listen",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",here:"Starts here",exp:"Express",then:"Then:",
   work:"Weekday",non:"Weekend",workl:"working day",nonl:"day off",
   none:"No trains from this station in this direction",terminal:"{s} is the last stop in this direction. Choose the opposite direction above.",
   over:"No more trains from {s} today",tmr:"first train tomorrow",tmrNote:"Tomorrow: {t} timetable",first:"first train",last:"Last train",total:"{n} trains in total",
@@ -157,16 +157,17 @@ function renderInfo(tb){
   const list=TA(tb,si),now=bakuNow(),nm=now.getHours()*60+now.getMinutes(),tt=todayType(),live=dayType()===tt;
   const nextI=live?list.findIndex(x=>x.m>=nm):-1;
   const tag=x=>{let s="";if(x.to!==tail)s+=`<span class="tag r">${esc(f(T.till,{s:N(x.to)}))}</span> `;if(x.firstI===si&&x.from!==S[0])s+=`<span class="tag">${T.here}</span> `;if(x.skips)s+=`<span class="tag">${T.exp}</span>`;return s};
-  let b="";
+  let b="",overSay="";
   if(!list.length)b=`<div class="k">${T.none}</div>`;
-  else if(live&&nextI>=0){const x=list[nextI],left=x.m-nm;
+  else if(live&&nextI>=0){const x=list[nextI],left=x.m-nm,isLast=nextI===list.length-1;
     b=`<div class="k">${arrM?T.nextArr:T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span></div>
-    <div class="meta">${arrM?`№ ${esc(x.no)} · ${esc(N(x.from))} ${x.start} → <strong>${SN}</strong> ${x.t} ${tag(x)}`:`№ ${esc(x.no)} → <strong>${esc(N(x.to))}</strong>, ${T.arr} ${x.end} ${tag(x)}`}</div>`;
+    <div class="meta">${arrM?`№ ${esc(x.no)} · ${esc(N(x.from))} ${x.start} → <strong>${SN}</strong> ${x.t} ${tag(x)}`:`№ ${esc(x.no)} → <strong>${esc(N(x.to))}</strong>, ${T.arr} ${x.end} ${tag(x)}`}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
-      b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
-    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}</span>`).join("")}</div>`}
+      b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
+    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`}
   else if(live){const tm=new Date(now);tm.setDate(tm.getDate()+1);const ty=autoType(tm),tl=TA(DATA[st.line+"_"+ty+"_"+st.dir],si);
-    b=`<div class="k">${esc(f(arrM?T.overArr:T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>`}
+    overSay=f(arrM?T.sNoMoreArr:T.sNoMore,{s:N(st.station)})+(tl[0]?f(arrM?T.sTmrArr:T.sTmr,{t:tl[0].t}):"");
+    b=`<div class="k">${esc(f(arrM?T.overArr:T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>${CAN_SPEAK?`<button class="vbtn" type="button" data-sayover="1">🔈 ${T.listen}</button>`:""}`}
   else b=`<div class="k">${dayType()==="work"?T.work:T.non}</div><div class="big"><span class="t">${list[0].t}</span><span class="cd mute">${T.first}</span></div><div class="meta">${T.last}: <strong>${list[list.length-1].t}</strong> · ${f(T.total,{n:list.length})}</div>`;
   const pastN=live?(nextI<0?list.length:nextI):0,canHide=pastN>0&&pastN<list.length,hide=canHide&&!st.past;
   const btn=canHide?`<div class="tr"><button data-past="1" class="morebtn">${st.past?T.hidePast:f(T.showPast,{n:pastN})}</button></div>`:"";
@@ -177,7 +178,7 @@ function renderInfo(tb){
   const dest=N(st.dir==="fromBaku"?far:"Bakı");
   const pr=`<div class="printv"><h1>${esc(arrM?f(T.printArr,{s:N(st.station)}):f(T.printTitle,{s:N(st.station),d:dest}))}</h1>${["work","nonwork"].map(d=>{const l=TA(DATA[st.line+"_"+d+"_"+st.dir],si);
     return`<h2>${d==="work"?T.work:T.non} · ${l.length}</h2><ul>${l.map(x=>`<li>${x.t}${x.to!==tail?`<small>${esc(f(T.till,{s:N(x.to)}))}</small>`:""}</li>`).join("")}</ul>`}).join("")}<p>${T.printFoot}</p></div>`;
-  $("info").innerHTML=top+`<section class="board" aria-live="polite">${b}</section><p class="note">${esc(f(arrM?T.noteArr:T.note,{s:N(st.station),d:dest,n:list.length}))}</p><div class="list">${rows}</div><div class="acts"><button class="pill small" data-print="1" type="button">🖨 ${T.print}</button><button class="pill small" data-back="1" type="button">${T.back}</button></div>`+pr;
+  $("info").innerHTML=top+`<section class="board" aria-live="polite"${overSay?` data-say="${esc(overSay)}"`:""}>${b}</section><p class="note">${esc(f(arrM?T.noteArr:T.note,{s:N(st.station),d:dest,n:list.length}))}</p><div class="list">${rows}</div><div class="acts"><button class="pill small" data-print="1" type="button">🖨 ${T.print}</button><button class="pill small" data-back="1" type="button">${T.back}</button></div>`+pr;
 }
 
 // 2-ci sətir: [iş günü düyməsi] · tarix · həftənin neçənci günü (I–VII, bazar ertəsi = I): "Cümə – V gün" · günün statusu
@@ -196,7 +197,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   else if(d.swap==="region")st.region=st.region==="abs"?"dom":"abs";
   else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false}
   else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null}
-  else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va)}
+  else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va,d.vl)}
+  else if(d.sayover){const bd=$("info").querySelector(".board[data-say]");if(bd)say(bd.dataset.say);return}
   else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
   else if(d.st){st.station=d.st;store.set(myKey(st.line),d.st);st.open=null;st.past=false;st.keepScroll=true;if(st.full)st.full=false;scrollTo="info"}
   else if(d.full){st.full=!st.full;st.keepScroll=true}
@@ -223,14 +225,16 @@ function pickVoice(){const vs=speechSynthesis.getVoices(),by=p=>vs.find(v=>v.lan
 function say(text){if(!CAN_SPEAK)return;try{speechSynthesis.cancel();const v=pickVoice(),u=new SpeechSynthesisUtterance(L==="az"?trSay(text):text);
   u.lang=v?v.lang:({az:"tr-TR",ru:"ru-RU",en:"en-US"})[L];if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
 // Stansiya seçilən kimi növbəti qatara neçə dəqiqə qaldığını bir dəfə deyir. Davamı (qatar gələndə xəbərdarlıq) — «Səsli xəbər» düyməsi ilə.
-function announce(){const vb=$("info")&&$("info").querySelector(".vbtn");if(!CAN_SPEAK||!vb)return;
-  const left=Math.ceil(secLeft(vb.dataset.vt)/60);say(vb.dataset.va?f(T.sInArr,{s:N(st.station),m:minWords(Math.max(left,0))}):left<=0?T.sNow:f(T.sIn,{m:minWords(left)}))}
+function announce(){const box=$("info");if(!CAN_SPEAK||!box)return;const vb=box.querySelector(".vbtn[data-voice]"),bd=box.querySelector(".board[data-say]");
+  if(vb){const left=Math.ceil(secLeft(vb.dataset.vt)/60);
+    say((vb.dataset.va?f(T.sInArr,{s:N(st.station),m:minWords(Math.max(left,0))}):left<=0?T.sNow:f(T.sIn,{m:minWords(left)}))+(vb.dataset.vl?T.sLast:""))}
+  else if(bd)say(bd.dataset.say)}
 function minWords(n,acc){if(L==="ru"){const a=n%10,b=n%100;return n+" "+(a===1&&b!==11?(acc?"минуту":"минута"):a>=2&&a<=4&&(b<12||b>14)?"минуты":"минут")}
   if(L==="en")return n+(n===1?" minute":" minutes");return n+" dəqiqə"}
 function secLeft(t){const n=bakuNow();return toMin(t)*60-(n.getHours()*3600+n.getMinutes()*60+n.getSeconds())}
 function lockScreen(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{WL=l}).catch(()=>{})}catch(e){}}
-function voiceOn(no,t,nx,arr){VO={no,t,nx,arr:!!arr,station:st.station,done:false};lockScreen();
-  const left=Math.ceil(secLeft(t)/60);say(arr?f(T.sInArr,{s:N(st.station),m:minWords(Math.max(left,0))}):left<=0?T.sNow:f(T.sIn,{m:minWords(left)}));render()}
+function voiceOn(no,t,nx,arr,last){VO={no,t,nx,arr:!!arr,station:st.station,done:false};lockScreen();
+  const left=Math.ceil(secLeft(t)/60);say((arr?f(T.sInArr,{s:N(st.station),m:minWords(Math.max(left,0))}):left<=0?T.sNow:f(T.sIn,{m:minWords(left)}))+(last?T.sLast:""));render()}
 function voiceOff(){VO=null;try{speechSynthesis.cancel()}catch(e){}try{if(WL)WL.release()}catch(e){}WL=null;render()}
 document.addEventListener("visibilitychange",()=>{if(VO&&document.visibilityState==="visible")lockScreen()});
 setInterval(()=>{if(!VO)return;const s=secLeft(VO.t);
