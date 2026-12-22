@@ -360,3 +360,15 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* Region düyməsi telefonda bir sətrə sığsın */
 .regbtn{font-size:clamp(12px,3.4vw,16px);padding:2px}
 .regbtn span[data-r]{padding:6px clamp(3px,1.2vw,10px)}
+/* ===== 22.12.2026, 6-cı düzəliş: başlıq cədvəl kimi ===== */
+/* 1-ci sətir: loqo · saat · tarix · dillər. Saat və tarix daha 3–4 boşluq sağa (kiçik telefonda yer çatmadığı üçün az sürüşür).
+   2-ci sətir: "İş günü (…) ⇄" tarixin altından, onunla eyni şaquldən başlayır. */
+.top{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:0;row-gap:4px}
+.top>.brand{grid-column:1;grid-row:1}
+.top>.clock{grid-column:2;grid-row:1;margin-left:clamp(6px,calc((100vw - 340px)*.45),38px);margin-right:clamp(10px,4.4vw,22px)}
+.top>.date{grid-column:3;grid-row:1;justify-self:start}
+.top>.langs{grid-column:4;grid-row:1}
+.top>.nowline{grid-column:3/5;grid-row:2;margin:0;padding:0}
+/* Telefonda yer çatmasa, mötərizədəki gün adı bütöv halda alt sətrə keçir (yarıdan bölünmür) */
+.daybtn{white-space:normal}
+.daybtn .par{display:inline-block}

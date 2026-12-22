@@ -200,7 +200,7 @@ function tick(){const n=bakuNow(),y=n.getFullYear(),w=n.getDay();$("clock").text
   const par=!isT?"":cur==="nonwork"?why:(L==="en"?T.wd[w]:T.wd[w].toLocaleLowerCase(loc));
   // 22.12.2026: tarix 1-ci sətrə, loqonun yanına keçdi ("Qatarlar" sözünün yerinə); "Çərşənbə axşamı – II gün" sətri götürüldü
   $("date").textContent=pad(n.getDate())+"."+pad(n.getMonth()+1)+"."+y;
-  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?" ("+esc(par)+")":""} ⇄</button>`}
+  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?` <span class="par">(${esc(par)})</span>`:""} ⇄</button>`}
 
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#app"))return;
   const d=t.dataset;let scrollTo=null;

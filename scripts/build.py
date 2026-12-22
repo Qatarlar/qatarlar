@@ -254,8 +254,8 @@ def page(sched, L, station, root, ver, updated, inter=None, dom=False):
 <body>
 <div class="wrap" id="app">
 <header>
-  <div class="top"><div class="brandrow"><a class="brand" href="{href(root, L)}"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1 class="vh">{X['site']}</h1></a><span class="clock" id="clock">--:--</span><span class="date" id="date"></span></div><nav class="langs" aria-label="{X['other']}">{langs}</nav></div>
-  <div class="nowline"><span class="sub" id="today">{e(X['tag'])}</span></div>
+  <div class="top"><a class="brand" href="{href(root, L)}"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="21" rx="5" fill="currentColor"/><rect x="10" y="7" width="12" height="7" rx="2" fill="#fff"/><circle cx="11.5" cy="19" r="1.8" fill="#fff"/><circle cx="20.5" cy="19" r="1.8" fill="#fff"/><path d="M11 24 7.5 29M21 24l3.5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h1 class="vh">{X['site']}</h1></a><span class="clock" id="clock">--:--</span><span class="date" id="date"></span><nav class="langs" aria-label="{X['other']}">{langs}</nav>
+  <div class="nowline"><span class="sub" id="today">{e(X['tag'])}</span></div></div>
   <div class="regionrow"><button class="regbtn" id="regbtn" data-swap="region" type="button" aria-label="{X['region_h']}"><span data-r="abs">{X['r_abs']}</span><span class="rarr" aria-hidden="true">⇄</span><span data-r="dom">{X['r_dom']}</span></button></div>
   <div class="row lines" role="group" aria-label="{X['lines_h']}">
     <button class="pill line" type="button" data-line="BPS"><b>BPS</b><small>{e(X['bps_s'])}</small></button><button class="pill line" type="button" data-line="BXS"><b>BXS</b><small>{e(X['bxs_s'])}</small></button>
