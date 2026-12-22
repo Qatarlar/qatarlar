@@ -152,7 +152,8 @@ function renderInfo(tb){
   const S=tb.s,si=S.indexOf(st.station),far=FAR[st.line],tail=S[S.length-1];
   if(si<0){$("info").innerHTML=`<p class="pick">${esc(T.pick)}</p>`;return}
   const SN=esc(N(st.station));
-  const top=`<div class="infohead"><span class="mytag">★ ${T.my}</span><button class="pill small" data-back="1" type="button">${T.back}</button><h2>${SN}</h2></div>`;
+  // 22.12.2026: "★ Mənim stansiyam" və "↑ Cədvələ qayıt" götürüldü; stansiyanın adı yağlı yaşıl
+  const top=`<div class="infohead"><h2>${SN}</h2></div>`;
   const arrM=si===S.length-1,TA=arrM?trainsArr:trainsAt;  // son dayanacaq: qatarların çatma vaxtları
   const list=TA(tb,si),now=bakuNow(),nm=now.getHours()*60+now.getMinutes(),tt=todayType(),live=dayType()===tt;
   const nextI=live?list.findIndex(x=>x.m>=nm):-1;
@@ -160,8 +161,10 @@ function renderInfo(tb){
   let b="",overSay="";
   if(!list.length)b=`<div class="k">${T.none}</div>`;
   else if(live&&nextI>=0){const x=list[nextI],left=x.m-nm,isLast=nextI===list.length-1;
-    b=`<div class="k">${arrM?T.nextArr:T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span></div>
-    <div class="meta">${arrM?`№ ${esc(x.no)} · ${esc(N(x.from))} ${x.start} → <strong>${SN}</strong> ${x.t} ${tag(x)}`:`№ ${esc(x.no)} → <strong>${esc(N(x.to))}</strong>, ${T.arr} ${x.end} ${tag(x)}`}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
+    // 22.12.2026: qatarın nömrəsi, son mənzil və çatma vaxtı olan sətirlər götürüldü.
+    // Yalnız qatar xəttin sonuna qədər getmirsə (məs. "Pirşağı-dək"), bu qısa qırmızı nişan saxlanılır — yoxsa adam səhv qatara minə bilər.
+    const early=!arrM&&x.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(x.to)}))}</span>`:"";
+    b=`<div class="k">${arrM?T.nextArr:T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
     const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`}
@@ -169,16 +172,11 @@ function renderInfo(tb){
     overSay=f(arrM?T.sNoMoreArr:T.sNoMore,{s:N(st.station)})+(tl[0]?f(arrM?T.sTmrArr:T.sTmr,{t:tl[0].t}):"");
     b=`<div class="k">${esc(f(arrM?T.overArr:T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>${CAN_SPEAK?`<button class="vbtn" type="button" data-sayover="1">🔈 ${T.listen}</button>`:""}`}
   else b=`<div class="k">${dayType()==="work"?T.work:T.non}</div><div class="big"><span class="t">${list[0].t}</span><span class="cd mute">${T.first}</span></div><div class="meta">${T.last}: <strong>${list[list.length-1].t}</strong> · ${f(T.total,{n:list.length})}</div>`;
-  const pastN=live?(nextI<0?list.length:nextI):0,canHide=pastN>0&&pastN<list.length,hide=canHide&&!st.past;
-  const btn=canHide?`<div class="tr"><button data-past="1" class="morebtn">${st.past?T.hidePast:f(T.showPast,{n:pastN})}</button></div>`:"";
-  const rows=list.length?btn+list.map((x,i)=>{if(hide&&i<pastN)return"";
-    const c=["tr"];if(live&&i<pastN)c.push("past");if(i===nextI)c.push("next");if(st.open===x.no)c.push("open");
-    const stops=x.times.map((t,j)=>t?`<li class="${j===si?"me":""}"><span>${esc(N(S[j]))}</span><span>${t}</span></li>`:"").join("");
-    return`<div class="${c.join(" ")}"><button data-no="${esc(x.no)}" aria-expanded="${st.open===x.no}"><span class="tm">${x.t}</span><span class="info2"><b>${arrM?esc(N(x.from))+" →":"→ "+esc(N(x.to))}</b> · № ${esc(x.no)}<br>${tag(x)}</span><span class="ar">${arrM?T.dep+"<br>"+x.start:T.arr+"<br>"+x.end}</span></button><div class="stops"><ol>${stops}</ol></div></div>`}).join(""):"";
+  // 22.12.2026: "Sonrakılar"dan aşağı olan hər şey (izah, bütün qatarların siyahısı, çap və geri düymələri) götürüldü
   const dest=N(st.dir==="fromBaku"?far:"Bakı");
   const pr=`<div class="printv"><h1>${esc(arrM?f(T.printArr,{s:N(st.station)}):f(T.printTitle,{s:N(st.station),d:dest}))}</h1>${["work","nonwork"].map(d=>{const l=TA(DATA[st.line+"_"+d+"_"+st.dir],si);
     return`<h2>${d==="work"?T.work:T.non} · ${l.length}</h2><ul>${l.map(x=>`<li>${x.t}${x.to!==tail?`<small>${esc(f(T.till,{s:N(x.to)}))}</small>`:""}</li>`).join("")}</ul>`}).join("")}<p>${T.printFoot}</p></div>`;
-  $("info").innerHTML=top+`<section class="board" aria-live="polite"${overSay?` data-say="${esc(overSay)}"`:""}>${b}</section><p class="note">${esc(f(arrM?T.noteArr:T.note,{s:N(st.station),d:dest,n:list.length}))}</p><div class="list">${rows}</div><div class="acts"><button class="pill small" data-print="1" type="button">🖨 ${T.print}</button><button class="pill small" data-back="1" type="button">${T.back}</button></div>`+pr;
+  $("info").innerHTML=top+`<section class="board" aria-live="polite"${overSay?` data-say="${esc(overSay)}"`:""}>${b}</section>`+pr;
 }
 
 // 2-ci sətir: [iş günü düyməsi] · tarix · həftənin neçənci günü (I–VII, bazar ertəsi = I): "Cümə – V gün" · günün statusu
@@ -189,7 +187,9 @@ function tick(){const n=bakuNow(),y=n.getFullYear(),w=n.getDay();$("clock").text
   // "İş günü" — yaşıl, yağlı; "Qeyri-iş günü" — qırmızı, yağlı; mötərizədəki gün adı eyni rəngdə, adi şriftlə
   const loc=L==="az"?"az":L,ty=cur==="work"?T.workl:T.nonl,head=ty.charAt(0).toLocaleUpperCase(loc)+ty.slice(1);
   const par=!isT?"":cur==="nonwork"?why:(L==="en"?T.wd[w]:T.wd[w].toLocaleLowerCase(loc));
-  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?" ("+esc(par)+")":""} ⇄</button><span>${pad(n.getDate())}.${pad(n.getMonth()+1)}.${y}</span><span class="wdn">${esc(f(T.wn,{w:T.wd[w],r:ROMAN[w]}))}</span>`}
+  // 22.12.2026: tarix 1-ci sətrə, loqonun yanına keçdi ("Qatarlar" sözünün yerinə); "Çərşənbə axşamı – II gün" sətri götürüldü
+  $("date").textContent=pad(n.getDate())+"."+pad(n.getMonth()+1)+"."+y;
+  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?" ("+esc(par)+")":""} ⇄</button>`}
 
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#app"))return;
   const d=t.dataset;let scrollTo=null;
