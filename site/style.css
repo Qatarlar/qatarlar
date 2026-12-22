@@ -382,3 +382,17 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .g2 .cd{font-size:clamp(18px,5.4vw,26px)}
 /* Reklam zolağı cədvəl ilə eyni endə */
 .adstrip.out{width:calc(100% - 2*max(4vw,14px));margin-left:max(4vw,14px);margin-right:max(4vw,14px)}
+/* ===== 22.12.2026, 8-ci düzəliş: kart ekrana sığana qədər proporsional kiçilir ===== */
+/* --s — kiçiltmə əmsalı (1 = tam ölçü), app.js-dəki fitBoard() ekranın eninə görə hesablayır. Hər sətir bir xətdədir, heç nə kəsilmir. */
+.g2{--s:1;grid-template-columns:max-content max-content;column-gap:calc(14px*var(--s))}
+.g2 .k.nx{font-size:calc(26px*var(--s));white-space:nowrap}
+.g2 .nxv{flex-wrap:nowrap;column-gap:calc(18px*var(--s));white-space:nowrap}
+.g2 .nxv .t{font-size:calc(25px*var(--s))}
+.g2 .cd{font-size:calc(26px*var(--s));white-space:nowrap}
+.g2 .nxv .tag.r{font-size:calc(15px*var(--s))}
+.g2 .thl{font-size:calc(30px*var(--s));white-space:nowrap}
+.g2 .thi{font-size:calc(15px*var(--s));white-space:nowrap}
+.g2 .then b{font-size:calc(19px*var(--s))}
+.g2 .lastm{font-size:calc(12px*var(--s))}
+/* İkinci sütun boş yeri doldurur (qırıq xətt kartın sonuna qədər), amma məzmundan dar olmur — ölçmə düz işləsin */
+.g2{grid-template-columns:max-content minmax(max-content,1fr)}

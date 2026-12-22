@@ -126,7 +126,7 @@ function render(){
   // İstiqamətlər iki sütunda: solda BPS-in, sağda BXS-in istiqamətləri (hər biri öz xəttinin altında)
   $("dirs").innerHTML=["fromBaku","toBaku"].map(v=>["BPS","BXS"].map(l=>{const fr=FAR[l],a=v==="fromBaku"?N("Bakı"):N(fr),z=v==="fromBaku"?N(fr):N("Bakı");
     return`<button class="pill dir" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(a+" → "+z)}"><span>${esc(a)} →</span><span>${esc(z)}</span></button>`}).join("")).join("");
-  renderGrid(tb);renderInfo(tb);
+  renderGrid(tb);renderInfo(tb);fitBoard();
 }
 
 function renderGrid(tb){
@@ -254,6 +254,13 @@ setInterval(()=>{if(!VO)return;const s=secLeft(VO.t);
   else if(s<=-60)voiceOff()},1000);
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.full){st.full=false;st.keepScroll=true;render()}});
+// "Növbəti qatar / Sonrakılar" kartı ekrana sığmasa (dar ekran və ya telefonda iri yazı ayarı), bütün yazılar eyni nisbətdə kiçilir.
+// Hər sətir bir xətdə qalır: əvvəl tam ölçü (--s=1) ilə enini ölçür, sığmırsa --s = mövcud en / lazım olan en.
+function fitBoard(){const g=document.querySelector("#info .g2");if(!g||!g.clientWidth)return;
+  g.style.setProperty("--s","1");const need=g.scrollWidth,have=g.clientWidth;
+  if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3))}
+addEventListener("resize",()=>fitBoard());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBoard);
 tick();render();
 let lm=-1;setInterval(()=>{const n=bakuNow();if(n.getMinutes()!==lm){lm=n.getMinutes();tick();if(!st.open&&!st.full){st.keepScroll=true;render()}}},5000);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register(CFG.root+"sw.js").catch(()=>{});
