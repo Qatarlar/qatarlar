@@ -164,10 +164,12 @@ function renderInfo(tb){
     // 22.12.2026: qatarın nömrəsi, son mənzil və çatma vaxtı olan sətirlər götürüldü.
     // Yalnız qatar xəttin sonuna qədər getmirsə (məs. "Pirşağı-dək"), bu qısa qırmızı nişan saxlanılır — yoxsa adam səhv qatara minə bilər.
     const early=!arrM&&x.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(x.to)}))}</span>`:"";
-    b=`<div class="k nx">${arrM?T.nextArr:T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
+    // 22.12.2026, 4-cü düzəliş: "Növbəti qatar | 18:19 26 dəq sonra" bir sətirdə, "Sonrakılar: | 18:39 → Sumqayıt" ilə eyni iki sütunda (g2 cədvəli)
+    b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
-      b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
-    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`}
+      b+=`<div class="span"><button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}</div>`}
+    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
+    b+=`</div>`}
   else if(live){const tm=new Date(now);tm.setDate(tm.getDate()+1);const ty=autoType(tm),tl=TA(DATA[st.line+"_"+ty+"_"+st.dir],si);
     overSay=f(arrM?T.sNoMoreArr:T.sNoMore,{s:N(st.station)})+(tl[0]?f(arrM?T.sTmrArr:T.sTmr,{t:tl[0].t}):"");
     b=`<div class="k">${esc(f(arrM?T.overArr:T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>${CAN_SPEAK?`<button class="vbtn" type="button" data-sayover="1">🔈 ${T.listen}</button>`:""}`}

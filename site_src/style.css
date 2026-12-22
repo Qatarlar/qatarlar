@@ -307,3 +307,17 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* ===== 22.12.2026, 3-cü düzəliş: səhifənin sonunda mənim stansiyamın qatar siyahısı ===== */
 .info{margin-bottom:28px}
 .info .list{margin-top:12px}
+/* ===== 22.12.2026, 4-cü düzəliş ===== */
+/* Növbəti qatar və Sonrakılar — eyni iki sütunlu cədvəldə: solda yazı, sağda vaxtlar (bir şaquldə) */
+.board{overflow:hidden}
+.g2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:6px;align-items:baseline}
+.g2 .k.nx{grid-column:1;color:var(--grn)}               /* "Növbəti qatar" — yaşıl */
+.g2 .nxv{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.g2 .nxv .t{font:800 clamp(26px,7.5vw,38px)/1.05 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.g2 .cd{color:var(--red)}                                /* "XX dəq sonra" — qırmızı */
+.g2 .lastw,.g2 .span,.g2 .sep{grid-column:1/-1}
+.g2 .sep{border-top:1px dashed var(--line);margin:6px 0 2px}
+.g2 .then{display:contents}
+.g2 .thl{grid-column:1}
+.g2 .thi{grid-column:2}
+.g2 .then b{font-size:19px}                              /* Sonrakılar-dakı vaxtlar 2 dəfə kiçik: 38px → 19px */
