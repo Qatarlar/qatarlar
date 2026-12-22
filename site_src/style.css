@@ -372,3 +372,13 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* Telefonda yer çatmasa, mötərizədəki gün adı bütöv halda alt sətrə keçir (yarıdan bölünmür) */
 .daybtn{white-space:normal}
 .daybtn .par{display:inline-block}
+/* ===== 22.12.2026, 7-ci düzəliş ===== */
+/* "19:14  →  2 dəq sonra": xəbərdarlıq vaxtdan bir az aralı, arada ona yönələn ox */
+.g2 .nxv{column-gap:18px}
+.g2 .cd .arw{font-weight:400;margin-right:4px}
+/* Reklam zolağı cədvəlin altında */
+.adstrip.out{width:auto;margin:12px max(4vw,14px) 0;scroll-margin-top:8px}
+/* Telefonda "→ 2 dəq sonra" vaxtın altında bir sətrə sığsın (kompüterdə 26px qalır) */
+.g2 .cd{font-size:clamp(18px,5.4vw,26px)}
+/* Reklam zolağı cədvəl ilə eyni endə */
+.adstrip.out{width:calc(100% - 2*max(4vw,14px));margin-left:max(4vw,14px);margin-right:max(4vw,14px)}

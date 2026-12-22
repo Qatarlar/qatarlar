@@ -2,7 +2,7 @@
 {
 const L=CFG.lang;
 const T={
- az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",nextArr:"Növbəti qatar çatır",overArr:"Bu gün {s} stansiyasına daha qatar gəlmir",noteArr:"{s} son dayanacaqdır: bura {n} qatar çatır. Qatara toxunun, bütün dayanacaqlar açılsın.",printArr:"{s} stansiyasına çatan qatarlar",dep:"çıxır",sInArr:"Qatarın {s} stansiyasına çatmasına {m} qaldı.",sNoMore:"Bu gün {s} stansiyasından qatar qalmayıb.",sNoMoreArr:"Bu gün {s} stansiyasına daha qatar gəlmir.",sTmr:" Sabah ilk qatarın vaxtı: {t}.",sTmrArr:" Sabah ilk qatarın çatma vaxtı: {t}.",sLast:" Diqqət! Bu, bu günün son qatarıdır.",lastTr:"Bu günün son qatarı",lastSh:"son qatar",listen:"Səsli dinlə",in:"{d} sonra",now:"indi",min:"dəqiqə",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
+ az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",nextArr:"Növbəti qatar çatır",overArr:"Bu gün {s} stansiyasına daha qatar gəlmir",noteArr:"{s} son dayanacaqdır: bura {n} qatar çatır. Qatara toxunun, bütün dayanacaqlar açılsın.",printArr:"{s} stansiyasına çatan qatarlar",dep:"çıxır",sInArr:"Qatarın {s} stansiyasına çatmasına {m} qaldı.",sNoMore:"Bu gün {s} stansiyasından qatar qalmayıb.",sNoMoreArr:"Bu gün {s} stansiyasına daha qatar gəlmir.",sTmr:" Sabah ilk qatarın vaxtı: {t}.",sTmrArr:" Sabah ilk qatarın çatma vaxtı: {t}.",sLast:" Diqqət! Bu, bu günün son qatarıdır.",lastTr:"Bu günün son qatarı",lastSh:"son qatar",listen:"Səsli dinlə",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
   work:"İş günü",non:"Qeyri-iş günü",workl:"iş günü",nonl:"qeyri-iş günü",
   none:"Bu stansiyadan bu istiqamətdə qatar yoxdur",terminal:"{s} bu istiqamətdə son dayanacaqdır. Yuxarıda əks istiqaməti seçin.",
   over:"Bu gün {s} stansiyasından qatar qalmayıb",tmr:"sabah ilk qatar",tmrNote:"Sabah {t} cədvəli ilə",first:"ilk qatar",last:"Son qatar",total:"cəmi {n} qatar",
@@ -118,7 +118,8 @@ function render(){
   for(const el of [document.querySelector(".lines"),document.querySelector(".ctl"),$("gridwrap"),$("info"),document.querySelector("section.tt")])if(el)el.hidden=dom;
   $("notice").hidden=dom||!$("notice").textContent;
   // Reklam zolağı hər iki bölmədə görünür: Abşeronda istiqamətlərin altında, ölkədaxilidə kartların üstündə
-  const ad=$("adstrip");if(ad){if(dom)$("dom").before(ad);else $("dirs").after(ad);ad.classList.toggle("out",dom)}
+  // 22.12.2026: Abşeron bölməsində reklam zolağı cədvəlin dərhal altındadır (yuxarıdakı düymələr blokunu pozmasın), ölkədaxilidə — kartların üstündə
+  const ad=$("adstrip");if(ad){if(dom)$("dom").before(ad);else $("gridwrap").after(ad);ad.classList.add("out")}
   if(dom)return;
   document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
@@ -167,7 +168,7 @@ function renderInfo(tb){
     // Yalnız qatar xəttin sonuna qədər getmirsə (məs. "Pirşağı-dək"), bu qısa qırmızı nişan saxlanılır — yoxsa adam səhv qatara minə bilər.
     const early=!arrM&&x.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(x.to)}))}</span>`:"";
     // 22.12.2026, 4-cü düzəliş: "Növbəti qatar | 18:19 26 dəq sonra" bir sətirdə, "Sonrakılar: | 18:39 → Sumqayıt" ilə eyni iki sütunda (g2 cədvəli)
-    b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
+    b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd"><span class="arw" aria-hidden="true">→</span> ${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<div class="span"><button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}</div>`}
     const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
@@ -211,7 +212,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va,d.vl)}
   else if(d.sayover){const bd=$("info").querySelector(".board[data-say]");if(bd)say(bd.dataset.say);return}
   else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
-  else if(d.st){st.station=d.st;store.set(myKey(st.line),d.st);st.open=null;st.past=false;st.keepScroll=true;if(st.full)st.full=false;scrollTo="info"}
+  else if(d.st){st.station=d.st;store.set(myKey(st.line),d.st);st.open=null;st.past=false;st.keepScroll=true;if(st.full)st.full=false;scrollTo=$("adstrip")?"adstrip":"info"}
   else if(d.full){st.full=!st.full;st.keepScroll=true}
   else if(d.back)scrollTo="gridwrap";
   else if(d.print){try{window.print()}catch(err){}return}
