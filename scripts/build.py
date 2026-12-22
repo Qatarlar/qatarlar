@@ -269,7 +269,9 @@ def page(sched, L, station, root, ver, updated, inter=None, dom=False):
 <p class="notice" id="notice" hidden></p>
 <div class="gridwrap" id="gridwrap"><div class="gscroll" id="gscroll"></div></div>
 <section class="info" id="info"></section>
-<!-- 22.12.2026: səhifənin altındakı "Stansiyalar" hissəsi və altlıq (ADY qeydi) götürüldü; yerinə mənim stansiyamın qatar siyahısı göstərilir -->
+<!-- 22.12.2026: səhifənin altındakı "Stansiyalar" hissəsi götürüldü; yerinə mənim stansiyamın qatar siyahısı göstərilir.
+     "ADY-nin rəsmi saytı deyil" altlığı hüquqi səbəbdən saxlanılır — silməyin. -->
+<footer>{X['foot'].format(d=updated)}</footer>
 </div>
 <script>const CFG={cfg};</script>
 <script src="{root}data.js?v={ver}"></script>
