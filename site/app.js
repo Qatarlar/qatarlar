@@ -172,11 +172,18 @@ function renderInfo(tb){
     overSay=f(arrM?T.sNoMoreArr:T.sNoMore,{s:N(st.station)})+(tl[0]?f(arrM?T.sTmrArr:T.sTmr,{t:tl[0].t}):"");
     b=`<div class="k">${esc(f(arrM?T.overArr:T.over,{s:N(st.station)}))}</div><div class="big"><span class="t">${tl[0]?tl[0].t:"—"}</span><span class="cd mute">${T.tmr}</span></div><div class="meta">${f(T.tmrNote,{t:ty==="work"?T.workl:T.nonl})}</div>${CAN_SPEAK?`<button class="vbtn" type="button" data-sayover="1">🔈 ${T.listen}</button>`:""}`}
   else b=`<div class="k">${dayType()==="work"?T.work:T.non}</div><div class="big"><span class="t">${list[0].t}</span><span class="cd mute">${T.first}</span></div><div class="meta">${T.last}: <strong>${list[list.length-1].t}</strong> · ${f(T.total,{n:list.length})}</div>`;
-  // 22.12.2026: "Sonrakılar"dan aşağı olan hər şey (izah, bütün qatarların siyahısı, çap və geri düymələri) götürüldü
+  // 22.12.2026: "Sonrakılar"dan aşağıda izah, çap və geri düymələri götürüldü.
+  // Səhifənin altındakı "Stansiyalar" hissəsinin yerinə bütün qatarların siyahısı (əvvəlki kimi) qaytarıldı.
+  const pastN=live?(nextI<0?list.length:nextI):0,canHide=pastN>0&&pastN<list.length,hide=canHide&&!st.past;
+  const btn=canHide?`<div class="tr"><button data-past="1" class="morebtn">${st.past?T.hidePast:f(T.showPast,{n:pastN})}</button></div>`:"";
+  const rows=list.length?btn+list.map((x,i)=>{if(hide&&i<pastN)return"";
+    const c=["tr"];if(live&&i<pastN)c.push("past");if(i===nextI)c.push("next");if(st.open===x.no)c.push("open");
+    const stops=x.times.map((t,j)=>t?`<li class="${j===si?"me":""}"><span>${esc(N(S[j]))}</span><span>${t}</span></li>`:"").join("");
+    return`<div class="${c.join(" ")}"><button data-no="${esc(x.no)}" aria-expanded="${st.open===x.no}"><span class="tm">${x.t}</span><span class="info2"><b>${arrM?esc(N(x.from))+" →":"→ "+esc(N(x.to))}</b> · № ${esc(x.no)}<br>${tag(x)}</span><span class="ar">${arrM?T.dep+"<br>"+x.start:T.arr+"<br>"+x.end}</span></button><div class="stops"><ol>${stops}</ol></div></div>`}).join(""):"";
   const dest=N(st.dir==="fromBaku"?far:"Bakı");
   const pr=`<div class="printv"><h1>${esc(arrM?f(T.printArr,{s:N(st.station)}):f(T.printTitle,{s:N(st.station),d:dest}))}</h1>${["work","nonwork"].map(d=>{const l=TA(DATA[st.line+"_"+d+"_"+st.dir],si);
     return`<h2>${d==="work"?T.work:T.non} · ${l.length}</h2><ul>${l.map(x=>`<li>${x.t}${x.to!==tail?`<small>${esc(f(T.till,{s:N(x.to)}))}</small>`:""}</li>`).join("")}</ul>`}).join("")}<p>${T.printFoot}</p></div>`;
-  $("info").innerHTML=top+`<section class="board" aria-live="polite"${overSay?` data-say="${esc(overSay)}"`:""}>${b}</section>`+pr;
+  $("info").innerHTML=top+`<section class="board" aria-live="polite"${overSay?` data-say="${esc(overSay)}"`:""}>${b}</section><div class="list">${rows}</div>`+pr;
 }
 
 // 2-ci sətir: [iş günü düyməsi] · tarix · həftənin neçənci günü (I–VII, bazar ertəsi = I): "Cümə – V gün" · günün statusu

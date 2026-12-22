@@ -304,3 +304,6 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* Növbəti qatarın vaxtı 2 dəfə kiçik (76px → 38px); "Növbəti qatar" yazısı qırmızı */
 .big .t{font-size:clamp(26px,7.5vw,38px)}
 .board .k.nx{color:var(--red)}
+/* ===== 22.12.2026, 3-cü düzəliş: səhifənin sonunda mənim stansiyamın qatar siyahısı ===== */
+.info{margin-bottom:28px}
+.info .list{margin-top:12px}
