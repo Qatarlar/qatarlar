@@ -164,7 +164,7 @@ function renderInfo(tb){
     // 22.12.2026: qatarın nömrəsi, son mənzil və çatma vaxtı olan sətirlər götürüldü.
     // Yalnız qatar xəttin sonuna qədər getmirsə (məs. "Pirşağı-dək"), bu qısa qırmızı nişan saxlanılır — yoxsa adam səhv qatara minə bilər.
     const early=!arrM&&x.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(x.to)}))}</span>`:"";
-    b=`<div class="k">${arrM?T.nextArr:T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
+    b=`<div class="k nx">${arrM?T.nextArr:T.next}</div><div class="big"><span class="t">${x.t}</span><span class="cd">${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}`}
     const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`}

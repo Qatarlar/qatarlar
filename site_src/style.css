@@ -274,8 +274,10 @@ html[lang=ru] .lines small{font-size:clamp(11px,3.3vw,13.5px)}
 /* ===== 22.12.2026 dizayn dəyişiklikləri ===== */
 /* Görünməz başlıq: "Qatarlar" ekranda yoxdur, amma Google və ekran oxuyucuları üçün qalır */
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 1) "QATARLAR" yerinə tarix — 1,5 dəfə iri (14px → 21px), loqonun yanında */
-.brandrow{display:flex;align-items:center;gap:6px;min-width:0;justify-self:start}
+/* 1) "QATARLAR" yerinə: loqo · saat · tarix (tarix 1,5 dəfə iri: 14px → 21px), sağda dillər */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brandrow{display:flex;align-items:center;gap:6px;min-width:0}
+.brandrow .clock{margin-right:4px}
 .date{font:700 clamp(16px,5.1vw,21px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 /* 2) "İş günü" düyməsi — 1,5 dəfə iri (14px → 21px) */
 .daybtn{font-size:clamp(17px,5.1vw,21px)}
@@ -298,3 +300,7 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .then .thl{font:800 30px/1.1 Inter,sans-serif;color:var(--ink)}
 .then .thi{white-space:nowrap}
 .then b{font-size:38px;font-weight:800;line-height:1.05}
+/* ===== 22.12.2026, 2-ci düzəliş ===== */
+/* Növbəti qatarın vaxtı 2 dəfə kiçik (76px → 38px); "Növbəti qatar" yazısı qırmızı */
+.big .t{font-size:clamp(26px,7.5vw,38px)}
+.board .k.nx{color:var(--red)}
