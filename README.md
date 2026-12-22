@@ -53,6 +53,15 @@ Sonra **Commit changes** basın.
 GitHub-da `data/holidays.json` faylını açın, karandaş işarəsinə basın və tarixləri `"2027-03-10"` formatında əlavə edin.
 Sonra **Commit changes** basın. Sayt özü yenilənəcək.
 
+## Dəyişikliyi əvvəlcə demo-da yoxlamaq
+
+`demo` qolu var. Ora edilən dəyişiklik yalnız **https://demo.qatarlar.pages.dev** ünvanında görünür, qatarlar.com dəyişmir.
+1. Əvvəl `demo` qolunu `main` ilə bərabərləşdirin, yoxsa demo köhnə cədvəli göstərə bilər.
+2. Dəyişikliyi `demo` qoluna yükləyin, 1–2 dəqiqə sonra demo ünvanında baxın.
+3. Hər şey qaydasındadırsa, eyni dəyişikliyi `main` qoluna keçirin, onda qatarlar.com yenilənəcək.
+
+Cloudflare demo səhifələrini Google-a göstərmir (noindex), amma linki bilən hər kəs aça bilər.
+
 ## Domeni dəyişmək
 
 `scripts/build.py` faylında `BASE = "https://qatarlar.com"` sətrini dəyişin.
