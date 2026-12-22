@@ -72,12 +72,12 @@ Brauzer keşi qaydaları `scripts/build.py` faylında yazılır (`site/_headers`
 
 `scripts/build.py` faylında `BASE = "https://qatarlar.com"` sətrini dəyişin.
 
-## Reklamçı əlavə etmək (1 həftə = 10 manat)
+## Reklamçı əlavə etmək (1 ay = 10 manat)
 
 1. Reklamçının malının şəklini al (eni 1200, hündürlüyü 600 piksel yaxşıdır; .jpg).
 2. GitHub-da **data/ads** qovluğuna gir → **Add file → Upload files** → şəkli yüklə (adında boşluq və Azərbaycan hərfi olmasın, məsələn `cörek` yox, `corek1.jpg`).
 3. **data/ads.json** faylını aç → ✏️ qələm:
-   - `ads` siyahısındakı nümunəni düzəlt: `"active": true`, `"from"` — başlanğıc tarixi, `"to"` — son tarix (1 həftə: 7 gün), `"image": "ads/corek1.jpg"`, `"link"` — reklamçının WhatsApp linki (`https://wa.me/99450XXXXXXX`) və ya saytı.
+   - `ads` siyahısındakı nümunəni düzəlt: `"active": true`, `"from"` — başlanğıc tarixi, `"to"` — son tarix (1 ay: təxminən 30 gün), `"image": "ads/corek1.jpg"`, `"link"` — reklamçının WhatsApp linki (`https://wa.me/99450XXXXXXX`) və ya saytı.
    - `az`, `ru`, `en` mətnlərini yaz: zolaq (`strip`) 30–35 hərf, başlıq (`title`) 30 hərfə qədər, mətn (`text`) 2–3 qısa cümlə.
    - **Commit changes**.
 4. Son tarixdən sonra reklam özü gizlənir və yenə «Bu yerdə sizin reklamınız ola bilər» görünür.

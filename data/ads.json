@@ -5,25 +5,25 @@
  "whatsapp": "994552802233",
  "house": {
   "az": {
-   "strip": "Bu yerdə sizin reklamınız ola bilər",
+   "strip": "Reklamınız burada — ayda cəmi 10 AZN",
    "title": "Reklamınız burada",
-   "text": "Bakı–Sumqayıt və Bakı–Xırdalan qatarlarının sərnişinlərinə malınızı və ya xidmətinizi göstərin. 1 həftə — 10 manat. Düyməni basın və WhatsApp-da «Göndər»ə toxunun, qalanını biz edərik.",
+   "text": "Bakı–Sumqayıt və Bakı–Xırdalan qatarlarının sərnişinlərinə malınızı və ya xidmətinizi göstərin.\nQiymət: 1 ay — 10 manat.\n\nWhatsApp-a göndərin:\n• malın və ya xidmətin şəkli;\n• nə satırsınız və qiyməti;\n• əlaqə üçün WhatsApp nömrəniz;\n• reklam hansı tarixdən başlasın və neçə ay getsin.\n\nReklam mətnini Azərbaycan, rus və ingilis dillərində biz hazırlayırıq.",
    "button": "WhatsApp-la yazın",
-   "wa": "Salam! qatarlar.com saytında 1 həftəlik reklam (10 manat) vermək istəyirəm. Mənimlə əlaqə saxlayın."
+   "wa": "Salam! qatarlar.com saytında reklam vermək istəyirəm (ayda 10 manat). Şəkli və məlumatı göndərirəm:"
   },
   "ru": {
-   "strip": "Здесь может быть ваша реклама",
+   "strip": "Ваша реклама здесь — всего 10 AZN в месяц",
    "title": "Ваша реклама здесь",
-   "text": "Покажите ваш товар или услугу пассажирам электричек Баку–Сумгаит и Баку–Хырдалан. 1 неделя — 10 манатов. Нажмите кнопку и «Отправить» в WhatsApp — остальное сделаем мы.",
+   "text": "Покажите ваш товар или услугу пассажирам электричек Баку–Сумгайыт и Баку–Хырдалан.\nЦена: 1 месяц — 10 манатов.\n\nОтправьте в WhatsApp:\n• фото товара или услуги;\n• что продаёте и цену;\n• ваш номер WhatsApp для связи;\n• с какой даты начать и на сколько месяцев.\n\nТекст рекламы на азербайджанском, русском и английском подготовим мы.",
    "button": "Написать в WhatsApp",
-   "wa": "Здравствуйте! Хочу дать рекламу на qatarlar.com на 1 неделю (10 манатов). Свяжитесь со мной."
+   "wa": "Здравствуйте! Хочу дать рекламу на qatarlar.com (10 манатов в месяц). Отправляю фото и информацию:"
   },
   "en": {
-   "strip": "Your ad could be here",
+   "strip": "Your ad here — only 10 AZN a month",
    "title": "Advertise here",
-   "text": "Show your product or service to passengers of the Baku–Sumgayit and Baku–Khirdalan trains. 1 week — 10 AZN. Tap the button and press Send in WhatsApp — we will do the rest.",
+   "text": "Show your product or service to passengers of the Baku–Sumgayit and Baku–Khirdalan trains.\nPrice: 1 month — 10 AZN.\n\nSend us on WhatsApp:\n• a photo of your product or service;\n• what you sell and the price;\n• your WhatsApp number;\n• the start date and for how many months.\n\nWe write the ad text in Azerbaijani, Russian and English.",
    "button": "Message on WhatsApp",
-   "wa": "Hello! I would like to advertise on qatarlar.com for 1 week (10 AZN). Please contact me."
+   "wa": "Hello! I would like to advertise on qatarlar.com (10 AZN a month). Here are the photo and details:"
   }
  },
  "ads": [
