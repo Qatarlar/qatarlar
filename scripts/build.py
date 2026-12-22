@@ -247,9 +247,8 @@ def page(sched, L, station, root, ver, updated, inter=None, dom=False):
 <link rel="manifest" href="{root}manifest.webmanifest">
 <link rel="icon" href="{root}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{root}fonts/inter-400-lat.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="{root}fonts/inter-tight-800-lat.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="{root}style.css?v={ver}">
 </head>
 <body>
@@ -320,6 +319,18 @@ def main():
     (OUT / "data.js").write_text(data_js, "utf-8")
     for f in ("app.js", "style.css"):
         shutil.copy(SRC / f, OUT / f)
+    # Şriftlər saytın özündədir (Google Fonts yox) — bax scripts/make_fonts.py
+    if (SRC / "fonts").is_dir():
+        shutil.copytree(SRC / "fonts", OUT / "fonts")
+    # Brauzer keşi: versiyalı fayllar (app.js?v=..., data.js?v=..., style.css?v=...) və şriftlər 1 il saxlanılır —
+    # yenilənəndə ünvandakı ?v= dəyişir, ona görə köhnə fayl göstərilmir. Şrift faylını dəyişsəniz, adını da dəyişin.
+    # Reklam şəkilləri 1 gün saxlanılır. HTML səhifələr hər dəfə yoxlanılır (cədvəl həmişə təzə olsun).
+    (OUT / "_headers").write_text(
+        "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/app.js\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/data.js\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/style.css\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/ads/*\n  Cache-Control: public, max-age=86400\n", "utf-8")
     if (DATA / "ads").is_dir():  # reklam şəkilləri
         shutil.copytree(DATA / "ads", OUT / "ads")
     inter_txt = (DATA / "intercity.json").read_text("utf-8") if (DATA / "intercity.json").exists() else ""
@@ -343,12 +354,20 @@ def main():
         "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
         ensure_ascii=False, indent=1), "utf-8")
+    # Service worker: 1) offline rejim — son açılan səhifələr internet olmadan da görünür;
+    # 2) sürət — versiyalı fayllar, şriftlər və reklam şəkilləri telefonun yaddaşından dərhal götürülür;
+    # 3) səhifənin özü internetdən alınır, internet 3 saniyədən çox ləngisə, yaddaşdakı nüsxə göstərilir.
     (OUT / "sw.js").write_text(
-        f"// Offline rejim: son açılan səhifələr internet olmadan da görünür\nconst C='qatarlar-{ver}';\n"
+        f"// Qatarlar service worker\nconst C='qatarlar-{ver}';\n"
         "self.addEventListener('install',e=>self.skipWaiting());\n"
         "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));\n"
-        "self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;\n"
-        " e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(C).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r)))});\n", "utf-8")
+        "const put=(r,res)=>{if(res&&res.ok){const c=res.clone();caches.open(C).then(x=>x.put(r,c))}return res};\n"
+        "self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;\n"
+        " if(u.search.includes('v=')||/\\/(fonts|ads)\\/|icon/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>put(r,res))));return}\n"
+        " if(r.mode==='navigate'){e.respondWith(new Promise(ok=>{let done=false;const fin=x=>{if(!done&&x){done=true;ok(x)}};\n"
+        "  const t=setTimeout(()=>caches.match(r).then(fin),3000);\n"
+        "  fetch(r).then(res=>{clearTimeout(t);fin(put(r,res))}).catch(()=>caches.match(r).then(m=>{clearTimeout(t);fin(m||Response.error())}))}));return}\n"
+        " e.respondWith(fetch(r).then(res=>put(r,res)).catch(()=>caches.match(r)))});\n", "utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", "utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc><lastmod>{upd[:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n", "utf-8")

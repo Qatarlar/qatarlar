@@ -62,6 +62,12 @@ Sonra **Commit changes** basın. Sayt özü yenilənəcək.
 
 Cloudflare demo səhifələrini Google-a göstərmir (noindex), amma linki bilən hər kəs aça bilər.
 
+## Şriftlər və sürət
+
+Şriftlər (Inter) saytın özündədir: `site_src/fonts/`. Google Fonts işlədilmir, çünki səhifənin açılmasını ləngidirdi.
+Şrifti yenidən yaratmaq lazım olsa: `python3 scripts/make_fonts.py /usr/share/fonts/opentype/inter`.
+Brauzer keşi qaydaları `scripts/build.py` faylında yazılır (`site/_headers`): şriftlər və versiyalı fayllar 1 il, reklam şəkilləri 1 gün saxlanılır.
+
 ## Domeni dəyişmək
 
 `scripts/build.py` faylında `BASE = "https://qatarlar.com"` sətrini dəyişin.

@@ -1,3 +1,22 @@
+/* Şriftlər saytın özündədir (əvvəl Google Fonts-dan yüklənirdi və səhifənin görünməsini ləngidirdi).
+   Inter — SIL Open Font License 1.1 (fonts/LICENSE-Inter.txt). "Inter Tight" adı altında Inter Display faylları gedir.
+   font-display:swap — şrift gələnə qədər yazı telefonun öz şrifti ilə dərhal görünür. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-400-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-400-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-600-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-600-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-700-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-700-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-tight-800-lat.woff) format("woff");unicode-range:U+0000-00FF,U+011E-011F,U+0130-0131,U+015E-015F,U+018F,U+0259,U+2010-2027,U+2030-203A,U+20AC,U+20BC,U+2116,U+2122,U+2190-2195,U+21C4,U+21C6,U+2212}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-tight-800-cyr.woff) format("woff");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
 /* VOICE: sakit, faydalı; stansiyadakı lövhə kimi aydın
    IDEA: ağ vərəqdə çap olunmuş qatar cədvəli; növbəti qatar qırmızı ilə, bugünkü seçimlər qızılı ilə işarələnir
    PICTURE: tam cədvəlin özü — solda stansiyalar, yuxarıda qatar nömrələri
@@ -321,3 +340,23 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .g2 .thl{grid-column:1}
 .g2 .thi{grid-column:2}
 .g2 .then b{font-size:19px}                              /* Sonrakılar-dakı vaxtlar 2 dəfə kiçik: 38px → 19px */
+/* ===== 22.12.2026, 5-ci düzəliş ===== */
+/* 1) Növbəti qatarın vaxtı 1,5 dəfə kiçik (38px → 25px) */
+.g2 .nxv .t{font-size:clamp(17px,5vw,25px)}
+/* 2) "XX dəqiqə sonra" — 1/4 iri (21px → 26px) */
+.g2 .cd{font-size:clamp(21px,6.3vw,26px)}
+/* 3) Ən üst sətir: saat və tarix bir az sağa, tarix saatdan bir az aralı */
+.brandrow .clock{margin-left:clamp(4px,2.6vw,14px);margin-right:clamp(10px,4.4vw,22px)}
+/* 4) ABŞERON üzrə qatarlar ⇄ ÖLKƏDAXİLİ qatarlar — ikisi də görünür: aktiv yağlı qara, passiv boz */
+.regbtn{flex-wrap:wrap;justify-content:center;white-space:normal;font-size:clamp(12.5px,3.75vw,16px);row-gap:0}
+.regbtn span[data-r]{padding:6px clamp(4px,1.8vw,10px);white-space:nowrap}
+.regbtn span[data-r]:not(.on){display:inline;color:#8a8a8a;font-weight:400}
+.regbtn span[data-r]:not(.on) b{font-weight:400}
+.regbtn span.on{color:var(--ink);font-weight:800}
+.regbtn span.on b{font-weight:800}
+.regbtn .rarr{order:0;padding:0 2px}
+/* Telefon: "XX dəqiqə sonra" kəsilməsin — yer çatmayanda sözlər alt sətrə keçir */
+.g2 .cd{white-space:normal;line-height:1.1}
+/* Region düyməsi telefonda bir sətrə sığsın */
+.regbtn{font-size:clamp(12px,3.4vw,16px);padding:2px}
+.regbtn span[data-r]{padding:6px clamp(3px,1.2vw,10px)}

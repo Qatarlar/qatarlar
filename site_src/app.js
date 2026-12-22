@@ -2,7 +2,7 @@
 {
 const L=CFG.lang;
 const T={
- az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",nextArr:"Növbəti qatar çatır",overArr:"Bu gün {s} stansiyasına daha qatar gəlmir",noteArr:"{s} son dayanacaqdır: bura {n} qatar çatır. Qatara toxunun, bütün dayanacaqlar açılsın.",printArr:"{s} stansiyasına çatan qatarlar",dep:"çıxır",sInArr:"Qatarın {s} stansiyasına çatmasına {m} qaldı.",sNoMore:"Bu gün {s} stansiyasından qatar qalmayıb.",sNoMoreArr:"Bu gün {s} stansiyasına daha qatar gəlmir.",sTmr:" Sabah ilk qatarın vaxtı: {t}.",sTmrArr:" Sabah ilk qatarın çatma vaxtı: {t}.",sLast:" Diqqət! Bu, bu günün son qatarıdır.",lastTr:"Bu günün son qatarı",lastSh:"son qatar",listen:"Səsli dinlə",in:"{d} sonra",now:"indi",min:"dəq",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
+ az:{vOn:"Səsli xəbər",vOff:"Səsli xəbəri söndür",vHint:"Qatar stansiyaya daxil olanda səsli xəbər veriləcək. Saytı açıq saxlayın.",sIn:"Növbəti qatara {m} qaldı.",sNow:"Qatar indi yola düşür.",sArr:"Dikkət! Qatar {s} stansiyasına daxil oldu.",sNext:" Tələsməyin! Növbəti qatarın vaxtı {m}dən sonradır.",next:"Növbəti qatar",nextArr:"Növbəti qatar çatır",overArr:"Bu gün {s} stansiyasına daha qatar gəlmir",noteArr:"{s} son dayanacaqdır: bura {n} qatar çatır. Qatara toxunun, bütün dayanacaqlar açılsın.",printArr:"{s} stansiyasına çatan qatarlar",dep:"çıxır",sInArr:"Qatarın {s} stansiyasına çatmasına {m} qaldı.",sNoMore:"Bu gün {s} stansiyasından qatar qalmayıb.",sNoMoreArr:"Bu gün {s} stansiyasına daha qatar gəlmir.",sTmr:" Sabah ilk qatarın vaxtı: {t}.",sTmrArr:" Sabah ilk qatarın çatma vaxtı: {t}.",sLast:" Diqqət! Bu, bu günün son qatarıdır.",lastTr:"Bu günün son qatarı",lastSh:"son qatar",listen:"Səsli dinlə",in:"{d} sonra",now:"indi",min:"dəqiqə",hr:"saat",arr:"çatır",till:"{s}-dək",here:"Buradan çıxır",exp:"Ekspres",then:"Sonrakılar:",
   work:"İş günü",non:"Qeyri-iş günü",workl:"iş günü",nonl:"qeyri-iş günü",
   none:"Bu stansiyadan bu istiqamətdə qatar yoxdur",terminal:"{s} bu istiqamətdə son dayanacaqdır. Yuxarıda əks istiqaməti seçin.",
   over:"Bu gün {s} stansiyasından qatar qalmayıb",tmr:"sabah ilk qatar",tmrNote:"Sabah {t} cədvəli ilə",first:"ilk qatar",last:"Son qatar",total:"cəmi {n} qatar",
@@ -82,10 +82,12 @@ const dayType=()=>st.day||todayType();
   // Pəncərədə əvvəl zolaqdakı reklam, altında qalan bütün reklamlar (sonda "Reklamınız burada") — yuxarı-aşağı sürüşdürüb hamısını oxumaq olur
   const isH=x=>x===ADS.house,others=live.filter(x=>x!==ad);if(ADS.house&&!isH(ad)&&!live.some(x=>!x.own))others.push(ADS.house);
   const card=(x,first)=>{const B=x[L]||x.az||{},im=isH(x)?"":(x.image||""),ln=isH(x)?waL(x):(x.link||waL(x));
-   return`<div class="adcard${first?"":" more"}">${im?`<img class="adimg" src="${esc(CFG.root+im)}" alt="" loading="${first?"eager":"lazy"}">`:""}<h3>${esc(B.title||"")}</h3><p>${esc(B.text||"")}</p>${ln?`<a class="adlink" href="${esc(ln)}" target="_blank" rel="sponsored noopener">${esc(B.button||"›")}</a>`:""}</div>`};
+   return`<div class="adcard${first?"":" more"}">${im?`<img class="adimg" src="${esc(CFG.root+im)}" alt="" loading="lazy">`:""}<h3>${esc(B.title||"")}</h3><p>${esc(B.text||"")}</p>${ln?`<a class="adlink" href="${esc(ln)}" target="_blank" rel="sponsored noopener">${esc(B.button||"›")}</a>`:""}</div>`};
   pn.innerHTML=`<div class="adbox"><button class="adx" id="adx" type="button" aria-label="${T.close}">✕</button><span class="adlbl">${T.ad}</span>${card(ad,true)}${others.length?`<button class="admore" id="admore" type="button">↓ ${esc(f(T.adMore,{n:others.length}))}</button>`+others.map(x=>card(x,false)).join(""):""}<div class="adbar"><i id="adbar"></i></div></div>`;
   const mb=pn.querySelector("#admore");if(mb)mb.addEventListener("click",()=>{const nx=pn.querySelector(".adcard.more");if(nx)nx.scrollIntoView({behavior:"smooth",block:"start"})});
   document.body.append(pn);
+  // Sürət: reklam şəkli səhifə açılanda yüklənmir (pəncərə bağlıdır); səhifə tam açılandan 1,5 san. sonra yaddaşa götürülür ki, reklama toxunanda dərhal görünsün
+  if(img)addEventListener("load",()=>setTimeout(()=>{const pre=new Image();pre.src=CFG.root+img},1500));
   const sec=ADS.seconds||10;document.documentElement.style.setProperty("--adsec",sec+"s");
   let tm=null;const close=()=>{pn.hidden=true;clearTimeout(tm)};
   s.addEventListener("click",()=>{pn.hidden=false;const bar=$("adbar");bar.parentNode.classList.remove("held");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,sec*1000)});
@@ -203,7 +205,7 @@ function tick(){const n=bakuNow(),y=n.getFullYear(),w=n.getDay();$("clock").text
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#app"))return;
   const d=t.dataset;let scrollTo=null;
   if(d.region)st.region=d.region;
-  else if(d.swap==="region")st.region=st.region==="abs"?"dom":"abs";
+  else if(d.swap==="region"){const sp=e.target.closest("[data-r]");st.region=sp?sp.dataset.r:(st.region==="abs"?"dom":"abs")}
   else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false}
   else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null}
   else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va,d.vl)}
