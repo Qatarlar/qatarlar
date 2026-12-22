@@ -228,9 +228,11 @@ def page(sched, L, station, root, ver, updated, inter=None, dom=False):
     cfg = json.dumps({"lang": L, "station": station, "root": root, "region": "dom" if dom else "abs"}, ensure_ascii=False)
     domblock = f"<div class=\"dom\" id=\"dom\"{'' if dom else ' hidden'}>\n{dom_html(inter, L)}\n</div>" if inter else "<div class=\"dom\" id=\"dom\" hidden></div>"
     return f"""<!DOCTYPE html>
-<html lang="{L}">
+<html lang="{L}" translate="no">
 <head>
 <meta charset="utf-8">
+<!-- Brauzerin avtomatik tərcüməsi söndürülüb: sayt özü 3 dildədir, maşın tərcüməsi stansiya adlarını təhrif edir (Хырдалан → Хирдалан) -->
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
