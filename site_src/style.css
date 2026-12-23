@@ -402,3 +402,7 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .daybtn{display:inline-block;white-space:nowrap;font-size:calc(var(--ds,1)*clamp(17px,5.1vw,21px))}
 .daybtn .par{display:inline}
 .regbtn{flex-wrap:nowrap;white-space:nowrap;font-size:calc(var(--rs,1)*clamp(12px,3.4vw,16px))}
+/* 23.12.2026, 2-ci variant: yazı kiçilmir. "İş günü" sətri sığmasa sola sürüşür (app.js fitHead),
+   region düyməsi isə rus dilində qısa yazılır ("По АБШЕРОНУ ⇄ ПО СТРАНЕ"); yenə sığmasa, alt sətrə keçir */
+.daybtn{font-size:clamp(17px,5.1vw,21px)}
+.regbtn{font-size:clamp(12px,3.4vw,16px);flex-wrap:wrap}

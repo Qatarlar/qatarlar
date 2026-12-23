@@ -259,12 +259,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.full){st.full=fa
 function fitBoard(){const g=document.querySelector("#info .g2");if(!g||!g.clientWidth)return;
   g.style.setProperty("--s","1");const need=g.scrollWidth,have=g.clientWidth;
   if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3))}
-// 23.12.2026: rus və ingilis dillərində sözlər uzundur — "İş günü (…) ⇄" sətri və "ABŞERON ⇄ ÖLKƏDAXİLİ" düyməsi
-// bir xəttə sığmasa, yazı eyni nisbətdə kiçilir (kart kimi). Əmsal qutuya yazılır (--ds, --rs), çünki düymənin özü hər dəqiqə yenidən çəkilir.
-function fitLine(box,el,v,min){if(!box||!el||!box.clientWidth)return;box.style.setProperty(v,"1");
-  const need=Math.max(el.scrollWidth,el.getBoundingClientRect().width),have=box.clientWidth;
-  if(need>have)box.style.setProperty(v,Math.max(min,have/need*.97).toFixed(3))}
-function fitHead(){fitLine(document.querySelector(".nowline"),document.querySelector(".daybtn"),"--ds",.6);fitLine(document.querySelector(".regionrow"),$("regbtn"),"--rs",.6)}
+// 23.12.2026: "İş günü (…) ⇄" sətri tarixin altından başlayır. Sığmasa (rus, ingilis dili, iri yazı), yazı KİÇİLMİR —
+// sətir sığana qədər sola sürüşür (ən çox ekranın sol kənarına qədər). Orada da sığmasa, alt sətrə keçir.
+function fitHead(){const n=document.querySelector(".nowline"),d=document.querySelector(".daybtn");if(!n||!d||!n.clientWidth)return;
+  n.style.marginLeft="0";d.style.whiteSpace="";
+  // ölçülər səhifənin öz piksellərində (offsetWidth/offsetLeft): böyütmə və iri yazı ayarı ölçməni pozmur
+  const need=d.offsetWidth,have=n.clientWidth;if(need<=have)return;
+  const b=document.querySelector(".top>.brand"),room=Math.max(0,n.offsetLeft-(b?b.offsetLeft:n.offsetLeft));
+  n.style.marginLeft=-Math.min(room,Math.ceil(need-have)+2)+"px";
+  if(need>have+room)d.style.whiteSpace="normal"}
 addEventListener("resize",()=>{fitHead();fitBoard()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHead();fitBoard()});
 tick();render();
