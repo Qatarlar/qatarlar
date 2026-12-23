@@ -396,3 +396,9 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .g2 .lastm{font-size:calc(12px*var(--s))}
 /* İkinci sütun boş yeri doldurur (qırıq xətt kartın sonuna qədər), amma məzmundan dar olmur — ölçmə düz işləsin */
 .g2{grid-template-columns:max-content minmax(max-content,1fr)}
+/* ===== 23.12.2026: rus və ingilis dillərində də bir sətir ===== */
+/* "Будний день (среда) ⇄", "Working day (Wednesday) ⇄" və "Поезда по АБШЕРОНУ ⇄ Поезда ПО СТРАНЕ" bir xətdə qalır;
+   sığmasa, app.js-dəki fitHead() yazını eyni nisbətdə kiçildir (--ds, --rs) */
+.daybtn{display:inline-block;white-space:nowrap;font-size:calc(var(--ds,1)*clamp(17px,5.1vw,21px))}
+.daybtn .par{display:inline}
+.regbtn{flex-wrap:nowrap;white-space:nowrap;font-size:calc(var(--rs,1)*clamp(12px,3.4vw,16px))}

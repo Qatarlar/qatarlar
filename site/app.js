@@ -201,7 +201,7 @@ function tick(){const n=bakuNow(),y=n.getFullYear(),w=n.getDay();$("clock").text
   const par=!isT?"":cur==="nonwork"?why:(L==="en"?T.wd[w]:T.wd[w].toLocaleLowerCase(loc));
   // 22.12.2026: tarix 1-ci sətrə, loqonun yanına keçdi ("Qatarlar" sözünün yerinə); "Çərşənbə axşamı – II gün" sətri götürüldü
   $("date").textContent=pad(n.getDate())+"."+pad(n.getMonth()+1)+"."+y;
-  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?` <span class="par">(${esc(par)})</span>`:""} ⇄</button>`}
+  $("today").innerHTML=`<button type="button" class="daybtn ${isT?(cur==="work"?"dw":"dn"):"alt"}" data-daytoggle="1" title="${T.sw}" aria-pressed="${!isT}"><b>${esc(head)}</b>${par?` <span class="par">(${esc(par)})</span>`:""} ⇄</button>`;fitHead()}
 
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#app"))return;
   const d=t.dataset;let scrollTo=null;
@@ -259,8 +259,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.full){st.full=fa
 function fitBoard(){const g=document.querySelector("#info .g2");if(!g||!g.clientWidth)return;
   g.style.setProperty("--s","1");const need=g.scrollWidth,have=g.clientWidth;
   if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3))}
-addEventListener("resize",()=>fitBoard());
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBoard);
+// 23.12.2026: rus və ingilis dillərində sözlər uzundur — "İş günü (…) ⇄" sətri və "ABŞERON ⇄ ÖLKƏDAXİLİ" düyməsi
+// bir xəttə sığmasa, yazı eyni nisbətdə kiçilir (kart kimi). Əmsal qutuya yazılır (--ds, --rs), çünki düymənin özü hər dəqiqə yenidən çəkilir.
+function fitLine(box,el,v,min){if(!box||!el||!box.clientWidth)return;box.style.setProperty(v,"1");
+  const need=Math.max(el.scrollWidth,el.getBoundingClientRect().width),have=box.clientWidth;
+  if(need>have)box.style.setProperty(v,Math.max(min,have/need*.97).toFixed(3))}
+function fitHead(){fitLine(document.querySelector(".nowline"),document.querySelector(".daybtn"),"--ds",.6);fitLine(document.querySelector(".regionrow"),$("regbtn"),"--rs",.6)}
+addEventListener("resize",()=>{fitHead();fitBoard()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHead();fitBoard()});
 tick();render();
 let lm=-1;setInterval(()=>{const n=bakuNow();if(n.getMinutes()!==lm){lm=n.getMinutes();tick();if(!st.open&&!st.full){st.keepScroll=true;render()}}},5000);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register(CFG.root+"sw.js").catch(()=>{});
