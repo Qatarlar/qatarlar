@@ -192,9 +192,9 @@ function render(){
   document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
   // 24.12.2026 (Fəxrəddin müəllimin istəyi): Ölkədaxili bölməsi ilə simmetrik — 2 sətir, hər sətirdə xəttin iki istiqaməti:
-  // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan | Xırdalan → Bakı" (BXS qatarları Sumqayıta getmir).
+  // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan → Sumqayıt | Sumqayıt → Xırdalan → Bakı".
   // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
-  const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan"]};
+  const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut nəzəri cəhətdən Sumqayıta qədərdir (qatarlar hazırda Xırdalanda bitir)
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
     return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}">${lab.map(esc).join("&nbsp;→ ")}</button>`}).join("")).join("");
   renderGrid(tb);renderInfo(tb);fitBoard();
