@@ -76,9 +76,12 @@ function dMerge(r,dir){const x=r[dir]||{},W=x.work,NW=x.nonwork,base=W||NW;if(!b
   return{s:base.s,tr:[...map.values()].map(o=>({tr:o.tr,days:r.days==="daily"||o.ty.size===2?"daily":[...o.ty][0]}))}}
 // 24.12.2026: sətirdəki iki düymə simmetrik qalsın — birinin yazısı digərindən çox sətrə bölünürsə (və ya 3 sətrə çatırsa),
 // hər ikisində hər stansiya ayrı sətirdə yazılır ("Bakı →" / "Xırdalan →" / "Sumqayıt"). Yazı kiçilmir.
+// Mərtəbə sayı bütün düymələr YAĞLI imiş kimi hesablanır (class "meas"): basılan düymə yağlı olub enlənəndə sətir tullanmır —
+// hansı düymə basılsa da, hər sətir eyni qalır (məs. ikisi də 2 mərtəbə və ya ikisi də 3 mərtəbə).
 function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];bs.forEach(b=>b.classList.remove("stack"));
-  const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;
-  for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3){bs[i].classList.add("stack");bs[i+1].classList.add("stack")}}}
+  g.classList.add("meas");const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;const st=[];
+  for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3)st.push(bs[i],bs[i+1])}
+  g.classList.remove("meas");st.forEach(b=>b.classList.add("stack"))}
 addEventListener("resize",()=>{eqRows($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{eqRows($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 function absT(ts){let add=0,prev=-1;return ts.map(x=>{if(!x)return null;let m=toMin(x)+add;if(m<prev){add+=1440;m+=1440}prev=m;return m})}

@@ -467,3 +467,10 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .dgrid .dbtn.stack .stp{display:block}
 /* 24.12.2026: passiv düymələr — "ABŞERON ⇄ ÖLKƏDAXİLİ"dəki passiv yazı kimi solğun boz (#8a8a8a, adi şrift) */
 .dgrid .dbtn[aria-pressed=false]{color:#8a8a8a;font-weight:400}
+/* 24.12.2026: passiv düymə — boz qutu YOX: ağ fon, nazik açıq çərçivə, yalnız yazı boz; kənar boşluq azaldıldı (telefonda 2 mərtəbəyə sığsın) */
+.dgrid .dbtn{padding-left:4px;padding-right:4px}
+.dgrid .dbtn[aria-pressed=false]{background:var(--card);border-color:var(--line)}
+.dgrid.meas .dbtn{font-weight:800!important}
+/* reklam zolağı: bozdan YAĞLI QARAYA və əksinə bərq vurur */
+button.adstrip{animation:adFade3 1.25s ease-in-out infinite alternate}
+@keyframes adFade3{0%{color:#8a8a8a}100%{color:var(--ink)}}
