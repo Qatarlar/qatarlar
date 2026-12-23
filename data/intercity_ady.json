@@ -1,5 +1,5 @@
 {
- "_qeyd": "ADY-nin rəsmi cədvəli (ticket.ady.az → Междугородние и международные → PDF), Fəxrəddin müəllimin 23–24.12.2026 yüklədiyi fayllardan. Hər marşrut: there = birinci stansiyadan, back = əks istiqamət; work = iş günləri, nonwork = istirahət günləri; null = hələ alınmayıb. tr: [qatar nömrəsi, hər stansiyada vaxt]. Vaxt əvvəlkindən kiçikdirsə, qatar gecəyarısını keçib (növbəti gün).",
+ "_qeyd": "ADY-nin rəsmi cədvəli (ticket.ady.az → Междугородние и международные → PDF), Fəxrəddin müəllimin 23–24.12.2026 yüklədiyi fayllardan. Hər marşrut: there = birinci stansiyadan, back = əks istiqamət; work = iş günləri, nonwork = istirahət günləri; null = hələ alınmayıb. tr: [qatar nömrəsi, hər stansiyada vaxt]. Vaxt əvvəlkindən kiçikdirsə, qatar gecəyarısını keçib (növbəti gün). days: \"daily\" — hər gün eyni cədvəl, \"nonwork\" — yalnız istirahət günləri, \"work\" — yalnız iş günləri; yoxdursa — hələ dəqiqləşdirilməyib.",
  "updated": "2026-12-24",
  "names": {
   "Bakı": {
@@ -292,7 +292,8 @@
       ]
      ]
     }
-   }
+   },
+   "days": "nonwork"
   },
   {
    "id": "gence-qebele",
@@ -302,7 +303,27 @@
     "en": "Ganja – Gabala"
    },
    "there": {
-    "work": null,
+    "work": {
+     "s": [
+      "Gəncə",
+      "Goran",
+      "Yevlax",
+      "Ləki",
+      "Ağdaş",
+      "Qəbələ"
+     ],
+     "tr": [
+      [
+       "27",
+       "10:10",
+       "10:38",
+       "10:57",
+       "11:14",
+       "11:32",
+       "12:03"
+      ]
+     ]
+    },
     "nonwork": {
      "s": [
       "Gəncə",
@@ -326,7 +347,27 @@
     }
    },
    "back": {
-    "work": null,
+    "work": {
+     "s": [
+      "Qəbələ",
+      "Ağdaş",
+      "Ləki",
+      "Yevlax",
+      "Goran",
+      "Gəncə"
+     ],
+     "tr": [
+      [
+       "28",
+       "18:00",
+       "18:31",
+       "18:50",
+       "19:06",
+       "19:21",
+       "19:53"
+      ]
+     ]
+    },
     "nonwork": {
      "s": [
       "Qəbələ",
@@ -348,7 +389,8 @@
       ]
      ]
     }
-   }
+   },
+   "days": "daily"
   },
   {
    "id": "balaken",
@@ -358,7 +400,45 @@
     "en": "Baku – Balakan"
    },
    "there": {
-    "work": null,
+    "work": {
+     "s": [
+      "Bakı",
+      "Dərnəgül",
+      "Biləcəri",
+      "Kürdəmir",
+      "Ucar",
+      "Ləki",
+      "Yevlax",
+      "Şəki",
+      "Göynük",
+      "Qax",
+      "Qorağan",
+      "Əliabad",
+      "Zaqatala",
+      "Göyəm",
+      "Balakən"
+     ],
+     "tr": [
+      [
+       "64",
+       "23:30",
+       "23:45",
+       "23:58",
+       "02:20",
+       "02:57",
+       "03:15",
+       "04:05",
+       "05:49",
+       "06:23",
+       "06:39",
+       "06:59",
+       "07:22",
+       "07:40",
+       "07:49",
+       "08:13"
+      ]
+     ]
+    },
     "nonwork": {
      "s": [
       "Bakı",
@@ -400,7 +480,45 @@
     }
    },
    "back": {
-    "work": null,
+    "work": {
+     "s": [
+      "Balakən",
+      "Göyəm",
+      "Zaqatala",
+      "Əliabad",
+      "Qorağan",
+      "Qax",
+      "Göynük",
+      "Şəki",
+      "Yevlax",
+      "Ləki",
+      "Ucar",
+      "Kürdəmir",
+      "Biləcəri",
+      "Dərnəgül",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "63",
+       "21:10",
+       "21:37",
+       "21:53",
+       "22:11",
+       "22:34",
+       "22:57",
+       "23:11",
+       "23:52",
+       "02:03",
+       "02:25",
+       "02:43",
+       "03:20",
+       "05:40",
+       "05:51",
+       "06:04"
+      ]
+     ]
+    },
     "nonwork": {
      "s": [
       "Balakən",
@@ -440,7 +558,8 @@
       ]
      ]
     }
-   }
+   },
+   "days": "daily"
   },
   {
    "id": "tbilisi",
@@ -451,7 +570,42 @@
    },
    "intl": true,
    "there": {
-    "work": null,
+    "work": {
+     "s": [
+      "Bakı",
+      "Biləcəri",
+      "Yevlax",
+      "Gəncə",
+      "Ağstafa",
+      "Böyük Kəsik",
+      "Qardabani",
+      "Tbilisi"
+     ],
+     "tr": [
+      [
+       "40",
+       "09:05",
+       "09:28",
+       "12:32",
+       "13:22",
+       "14:38",
+       "16:20",
+       "18:15",
+       "19:11"
+      ],
+      [
+       "38",
+       "23:05",
+       "23:28",
+       "02:32",
+       "03:22",
+       "04:38",
+       "06:20",
+       "07:45",
+       "08:41"
+      ]
+     ]
+    },
     "nonwork": {
      "s": [
       "Bakı",
@@ -490,7 +644,42 @@
     }
    },
    "back": {
-    "work": null,
+    "work": {
+     "s": [
+      "Tbilisi",
+      "Qardabani",
+      "Böyük Kəsik",
+      "Ağstafa",
+      "Gəncə",
+      "Yevlax",
+      "Biləcəri",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "37",
+       "11:00",
+       "12:55",
+       "14:20",
+       "15:06",
+       "16:22",
+       "17:13",
+       "20:11",
+       "20:30"
+      ],
+      [
+       "39",
+       "22:00",
+       "00:25",
+       "01:50",
+       "02:36",
+       "03:52",
+       "04:43",
+       "07:41",
+       "08:00"
+      ]
+     ]
+    },
     "nonwork": {
      "s": [
       "Tbilisi",
@@ -527,7 +716,8 @@
       ]
      ]
     }
-   }
+   },
+   "days": "daily"
   }
  ]
 }

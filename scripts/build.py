@@ -28,6 +28,47 @@ NAMES_EN.update({"Gəncə": "Ganja", "Qəbələ": "Gabala", "Goran": "Goran", "Y
                  "Ağdaş": "Agdash", "Tbilisi": "Tbilisi", "Ağstafa": "Aghstafa", "Böyük Kəsik": "Boyuk Kasik",
                  "Qardabani": "Gardabani", "Balakən": "Balakan", "Qazax": "Gazakh", "Ağdam": "Aghdam"})
 NAMES = {"ru": NAMES_RU, "en": NAMES_EN}
+ABS_ST = set(NAMES_EN) - {"Gəncə", "Qəbələ", "Goran", "Yevlax", "Ləki", "Ağdaş", "Tbilisi", "Ağstafa", "Böyük Kəsik", "Qardabani", "Balakən", "Qazax", "Ağdam"}
+
+
+def load_inter_ady(path):
+    """24.12.2026: ADY-nin rəsmi rayon/beynəlxalq cədvəli (data/intercity_ady.json).
+    Stansiya adları: Abşeron stansiyaları əvvəlki kimi qalır, qalanlarında ADY-nin öz yazılışı (ru/en)."""
+    d = json.loads(path.read_text("utf-8"))
+    for s, o in d.get("names", {}).items():
+        if s in ABS_ST:
+            continue
+        NAMES_RU[s] = o.get("ru", s)
+        NAMES_EN[s] = o.get("en", s)
+    return d
+
+
+def ady_to_cards(d):
+    """intercity_ady.json → köhnə kartlar quruluşu (JS olmayanda və axtarış sistemləri üçün statik səhifə)."""
+    def mins(t):
+        h, m = t.split(":")
+        return int(h) * 60 + int(m)
+    days_txt = {"daily": {"az": "hər gün", "ru": "ежедневно", "en": "daily"},
+                "nonwork": {"az": "istirahət günləri", "ru": "выходные и праздники", "en": "weekends and holidays"},
+                "work": {"az": "iş günləri", "ru": "будни", "en": "working days"}}
+    groups = [{"title": {"az": "Ölkədaxili", "ru": "По стране", "en": "Domestic"}, "routes": []},
+              {"title": {"az": "Beynəlxalq", "ru": "Международные", "en": "International"}, "routes": []}]
+    for r in d["routes"]:
+        trips = []
+        for k in ("there", "back"):
+            tb = r[k].get("work") or r[k].get("nonwork")
+            if not tb:
+                continue
+            for tr in tb["tr"]:
+                ts = tr[1:]
+                ix = [i for i, x in enumerate(ts) if x]
+                ms = [mins(ts[i]) for i in ix]
+                cross = any(b2 < a2 for a2, b2 in zip(ms, ms[1:]))
+                trips.append([tb["s"][ix[0]], ts[ix[0]], tb["s"][ix[-1]], ("+" if cross else "") + ts[ix[-1]]])
+        stops = (r["there"].get("work") or r["there"].get("nonwork"))["s"]
+        groups[1 if r.get("intl") else 0]["routes"].append(
+            {"name": r["name"]["az"], "days": days_txt.get(r.get("days"), {}), "kind": {}, "trips": trips, "stops": stops})
+    return {"updated": d["updated"], "groups": [g for g in groups if g["routes"]], "soon": []}
 LANGS = ("az", "ru", "en")
 SLUG = {"Bakı": "baki", "Keşlə": "kesle", "Koroğlu": "koroglu", "Bakıxanov": "bakixanov", "Sabunçu": "sabuncu",
         "Zabrat 1": "zabrat-1", "Zabrat 2": "zabrat-2", "Məmmədli": "memmedli", "Pirşağı": "pirsagi",
@@ -226,7 +267,8 @@ def page(sched, L, station, root, ver, updated, inter=None, dom=False):
     canon = BASE + "/" + path_for(L, station, dom)
     alt = {k: BASE + "/" + path_for(k, station, dom) for k in LANGS}
     cfg = json.dumps({"lang": L, "station": station, "root": root, "region": "dom" if dom else "abs"}, ensure_ascii=False)
-    domblock = f"<div class=\"dom\" id=\"dom\"{'' if dom else ' hidden'}>\n{dom_html(inter, L)}\n</div>" if inter else "<div class=\"dom\" id=\"dom\" hidden></div>"
+    domblock = (f"<div class=\"dom\" id=\"dom\"{'' if dom else ' hidden'}>\n<div class=\"domapp\" id=\"domapp\"></div><div id=\"domstatic\">{dom_html(inter, L)}</div>\n</div>"
+                if inter else "<div class=\"dom\" id=\"dom\" hidden></div>")
     return f"""<!DOCTYPE html>
 <html lang="{L}" translate="no">
 <head>
@@ -316,8 +358,10 @@ def main():
     OUT.mkdir()
     ads = json.loads((DATA / "ads.json").read_text("utf-8")) if (DATA / "ads.json").exists() else {"active": False}
     notice = json.loads((DATA / "notice.json").read_text("utf-8")) if (DATA / "notice.json").exists() else {"active": False}
+    inter_ady = load_inter_ady(DATA / "intercity_ady.json") if (DATA / "intercity_ady.json").exists() else None
     data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst NOTICE=" + json.dumps(notice, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
-               + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES, ensure_ascii=False) + ";\n")
+               + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES, ensure_ascii=False) + ";\n"
+               + ("const INTER=" + json.dumps(inter_ady, ensure_ascii=False, separators=(",", ":")) + ";\n" if inter_ady else ""))
     (OUT / "data.js").write_text(data_js, "utf-8")
     for f in ("app.js", "style.css"):
         shutil.copy(SRC / f, OUT / f)
@@ -336,9 +380,13 @@ def main():
     if (DATA / "ads").is_dir():  # reklam şəkilləri
         shutil.copytree(DATA / "ads", OUT / "ads")
     inter_txt = (DATA / "intercity.json").read_text("utf-8") if (DATA / "intercity.json").exists() else ""
+    if (DATA / "intercity_ady.json").exists():
+        inter_txt = (DATA / "intercity_ady.json").read_text("utf-8")
     ver = hashlib.md5((data_js + inter_txt + (SRC / "app.js").read_text("utf-8") + (SRC / "style.css").read_text("utf-8")).encode()).hexdigest()[:8]
 
     inter = json.loads((DATA / "intercity.json").read_text("utf-8")) if (DATA / "intercity.json").exists() else None
+    if inter_ady:
+        inter = ady_to_cards(inter_ady)
     stations = list(dict.fromkeys(sched["BPS_work_fromBaku"]["s"] + sched["BXS_work_fromBaku"]["s"]))
     urls = []
     for L in LANGS:
