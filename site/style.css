@@ -474,3 +474,7 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* reklam zolağı: bozdan YAĞLI QARAYA və əksinə bərq vurur */
 button.adstrip{animation:adFade3 1.25s ease-in-out infinite alternate}
 @keyframes adFade3{0%{color:#8a8a8a}100%{color:var(--ink)}}
+/* 24.12.2026: reklam zolağı — "mерцание": yağlı qaradan çox açıq boza və geri, bir tam dövr 2,5 saniyə */
+button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weight:700}
+@keyframes adFade4{0%{color:var(--ink)}100%{color:#cfcfcf}}
+@media(prefers-color-scheme:dark){@keyframes adFade4{0%{color:var(--ink)}100%{color:#555}}}
