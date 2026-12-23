@@ -169,7 +169,7 @@ function renderInfo(tb){
     // Yalnız qatar xəttin sonuna qədər getmirsə (məs. "Pirşağı-dək"), bu qısa qırmızı nişan saxlanılır — yoxsa adam səhv qatara minə bilər.
     const early=!arrM&&x.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(x.to)}))}</span>`:"";
     // 22.12.2026, 4-cü düzəliş: "Növbəti qatar | 18:19 26 dəq sonra" bir sətirdə, "Sonrakılar: | 18:39 → Sumqayıt" ilə eyni iki sütunda (g2 cədvəli)
-    b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd"><span class="arw" aria-hidden="true">→</span> ${left===0?T.now:f(T.in,{d:dur(left)})}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
+    b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd"><span class="arw" aria-hidden="true">→</span> ${left===0?T.now:f(T.in,{d:dur(left)}).replace(/\d+/g,m=>`<b class="num">${m}</b>`)}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<div class="span"><button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}</div>`}
     const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
@@ -259,7 +259,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.full){st.full=fa
 // Hər sətir bir xətdə qalır: əvvəl tam ölçü (--s=1) ilə enini ölçür, sığmırsa --s = mövcud en / lazım olan en.
 function fitBoard(){const g=document.querySelector("#info .g2");if(!g||!g.clientWidth)return;
   g.style.setProperty("--s","1");const need=g.scrollWidth,have=g.clientWidth;
-  if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3))}
+  if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3));
+  // 23.12.2026: "XX dəq sonra"dakı rəqəm sətirdə qalan boş yerin hamısını tutana qədər böyüyür (ən çox 2,5 dəfə).
+  // Qalan yazılar kiçilmir. Hər dəqiqə yenidən hesablanır, çünki mətn dəyişir ("2 saat 43 dəq" → "2 saat 42 dəq").
+  g.style.setProperty("--n","1");const cd=g.querySelector(".cd"),nums=[...g.querySelectorAll(".cd .num")];if(!cd||!nums.length)return;
+  const W=nums.reduce((t,x)=>t+x.getBoundingClientRect().width,0),free=g.getBoundingClientRect().right-cd.getBoundingClientRect().right-6;
+  let n=Math.min(2.5,1+Math.max(0,free)/W);g.style.setProperty("--n",n.toFixed(3));
+  for(let i=0;i<8&&g.scrollWidth>g.clientWidth&&n>1;i++){n=Math.max(1,n-.1);g.style.setProperty("--n",n.toFixed(3))}}
 // 23.12.2026: "İş günü (…) ⇄" sətri tarixin altından başlayır. Sığmasa (rus, ingilis dili, iri yazı), yazı KİÇİLMİR —
 // sətir sığana qədər sola sürüşür (ən çox ekranın sol kənarına qədər). Orada da sığmasa, alt sətrə keçir.
 function fitHead(){const n=document.querySelector(".nowline"),d=document.querySelector(".daybtn");if(!n||!d||!n.clientWidth)return;

@@ -413,3 +413,5 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* 23.12.2026: "qatarlar" sözü götürüldü — boşalan yer şriftə verildi: region düyməsi ilkin ölçüdə (16px) */
 .regbtn{font-size:16px}
 .regbtn span[data-r]{padding:6px 10px}
+/* 23.12.2026: "XX dəq sonra" — rəqəm sətrə sığdığı qədər iri (--n, app.js fitBoard hesablayır) */
+.g2 .cd .num{font-size:calc(var(--n,1)*1em);font-weight:800;line-height:1}
