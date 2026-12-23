@@ -233,7 +233,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
 // Səsli xəbər: düymə basılanda qalan dəqiqəni deyir; qatar stansiyaya daxil olanda (gedişdən ~45 san. əvvəl) xəbərdarlıq edir
 // Azərbaycan səhifəsində telefon səsi müvəqqəti söndürülüb: telefonların çoxunda Azərbaycan/türk səsi yoxdur və mətn rus/ingilis səsi ilə qarışıq oxunurdu.
 // Qadın səsi ilə hazır səs yazıları əlavə olunanda Azərbaycan səsi onlarla işləyəcək.
-const CAN_SPEAK=L!=="az"&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+// 23.12.2026: köhnə Windows-da (Windows 7/8 — Chrome 109 və köhnə brauzerlər) səs söndürülür: orada Chrome mətni Windows-un səs sistemi ilə
+// brauzerin öz prosesində oxuyur və stansiya seçiləndə BÜTÜN brauzer bağlanırdı (rus və ingilis səhifələri). Köhnə brauzeri light-dark()
+// CSS funksiyasını tanımamasından bilirik (Chrome 123-dən əvvəlki). Smartfonlar və yeni Windows brauzerləri dəyişmir.
+const OLD_WIN=/Windows/i.test(navigator.userAgent||"")&&!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)"));
+const CAN_SPEAK=L!=="az"&&!OLD_WIN&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 let VO=null,WL=null;
 // Azərbaycan dilində səs telefonlarda çox vaxt yoxdur, ona görə azərbaycanca mətn türk səsi ilə oxunur.
 // Türk səsi ə, x, q hərflərini tanımır: onları türk oxunuşuna yaxın hərflərlə əvəz edirik (qatar → gatar, Xırdalan → Hırdalan).
