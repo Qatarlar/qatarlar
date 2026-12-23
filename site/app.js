@@ -277,10 +277,17 @@ function fitBoard(){const g=document.querySelector("#info .g2");if(!g||!g.client
   for(const r of rows){const t=[...r.querySelectorAll(".tn")],end=Math.max(...[...r.children].map(c=>c.getBoundingClientRect().right));if(t.length)n2=Math.min(n2,1+Math.max(0,gr()-end-6)/wsum(t))}
   if(rows.length){n2=Math.max(1,Math.min(n2,.85*26*n/15));g.style.setProperty("--n2",n2.toFixed(3))}
   for(let i=0;i<10&&g.scrollWidth>g.clientWidth&&(n>1||n2>1);i++){if(n2>1){n2=Math.max(1,n2-.1);g.style.setProperty("--n2",n2.toFixed(3))}else{n=Math.max(1,n-.1);g.style.setProperty("--n",n.toFixed(3))}}
-  // 23.12.2026: "Zabrat 2 stansiyasına dək" — yazı 1,5 dəfə iri; bir sətrə sığmasa 1,25 dəfəyə qədər, yenə sığmasa alt sətrə keçir
-  g.querySelectorAll(".warn").forEach(w=>{w.style.setProperty("--w","1.5");w.style.whiteSpace="nowrap";
-    const need=w.scrollWidth,have=w.clientWidth;w.style.whiteSpace="";
-    if(need>have)w.style.setProperty("--w",Math.max(1.25,1.5*have/need*.98).toFixed(3))})}
+  // 23.12.2026: "Zabrat 2 stansiyasına dək" — HƏMİŞƏ BİR SƏTİRDƏ. Yazı 1,5 dəfə iri; sığmasa 1,25 dəfəyə qədər kiçilir;
+  // yenə sığmasa (iri yazılı telefon) — sola, "Sonrakılar:" yazısının altındakı boş yerə çəkilir; orada da sığmasa — sığana qədər kiçilir
+  const gl=Math.min(...[...g.children].map(c=>c.offsetLeft));
+  g.querySelectorAll(".warn").forEach(w=>{w.style.marginLeft="";w.style.minWidth="";w.style.whiteSpace="nowrap";w.style.setProperty("--w","1.5");
+    // ölçü-yoxla dövrü: telefonun iri yazı ayarı ölçünü dəqiq proporsional dəyişməyə bilər, ona görə hər addımdan sonra yenidən ölçülür
+    const room=w.classList.contains("w2")?Math.max(0,w.offsetLeft-gl):0;let k=1.5,x=0;
+    for(let i=0;i<10;i++){const cw=w.clientWidth,sw=w.scrollWidth;if(sw<=cw)break;
+      if(k>1.25)k=Math.max(1.25,k*cw/sw*.98);
+      else if(x<room){x=Math.min(room,x+Math.ceil(sw-cw)+2);w.style.marginLeft=-x+"px";w.style.minWidth=`calc(100% + ${x}px)`;continue}
+      else k=k*cw/sw*.98;
+      w.style.setProperty("--w",k.toFixed(3))}})}
 // 23.12.2026: "İş günü (…) ⇄" sətri tarixin altından başlayır. Sığmasa (rus, ingilis dili, iri yazı), yazı KİÇİLMİR —
 // sətir sığana qədər sola sürüşür (ən çox ekranın sol kənarına qədər). Orada da sığmasa, alt sətrə keçir.
 function fitHead(){const n=document.querySelector(".nowline"),d=document.querySelector(".daybtn");if(!n||!d||!n.clientWidth)return;
