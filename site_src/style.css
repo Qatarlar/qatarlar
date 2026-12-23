@@ -406,3 +406,7 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
    region düyməsi isə rus dilində qısa yazılır ("По АБШЕРОНУ ⇄ ПО СТРАНЕ"); yenə sığmasa, alt sətrə keçir */
 .daybtn{font-size:clamp(17px,5.1vw,21px)}
 .regbtn{font-size:clamp(12px,3.4vw,16px);flex-wrap:wrap}
+/* 23.12.2026: region düyməsi bir sətirdə; sığmasa "qatarlar" sözləri gizlənir (app.js fitRegion), yenə sığmasa alt sətrə keçir */
+.regbtn{flex-wrap:nowrap}
+.regbtn.short .opt{display:none}
+.regbtn.wrap{flex-wrap:wrap}

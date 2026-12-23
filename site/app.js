@@ -113,6 +113,7 @@ function trainsAt(tb,si){const S=tb.s;
 
 function render(){
   document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
+  fitRegion();  // aktiv ad yağlı olur, en dəyişir — yenidən ölç
   // Ölkədaxili bölmə: qatar kartları səhifənin özündədir (build.py yığır), burada yalnız göstərilir və gizlənir
   const dom=st.region==="dom";$("dom").hidden=!dom;
   for(const el of [document.querySelector(".lines"),document.querySelector(".ctl"),$("gridwrap"),$("info"),document.querySelector("section.tt")])if(el)el.hidden=dom;
@@ -268,8 +269,13 @@ function fitHead(){const n=document.querySelector(".nowline"),d=document.querySe
   const b=document.querySelector(".top>.brand"),room=Math.max(0,n.offsetLeft-(b?b.offsetLeft:n.offsetLeft));
   n.style.marginLeft=-Math.min(room,Math.ceil(need-have)+2)+"px";
   if(need>have+room)d.style.whiteSpace="normal"}
-addEventListener("resize",()=>{fitHead();fitBoard()});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHead();fitBoard()});
+// 23.12.2026: ABŞERON ⇄ ÖLKƏDAXİLİ düyməsi — yazı kiçilmir. Tam ad bir sətrə sığmasa, "qatarlar"/"trains" sözləri gizlənir.
+function fitRegion(){const r=document.querySelector(".regionrow"),g=$("regbtn");if(!r||!g||!r.clientWidth)return;
+  g.classList.remove("short","wrap");if(g.scrollWidth<=r.clientWidth)return;
+  g.classList.add("short");if(g.scrollWidth>r.clientWidth)g.classList.add("wrap")}
+addEventListener("resize",()=>{fitHead();fitRegion();fitBoard()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitHead();fitRegion();fitBoard()});
+fitRegion();
 tick();render();
 let lm=-1;setInterval(()=>{const n=bakuNow();if(n.getMinutes()!==lm){lm=n.getMinutes();tick();if(!st.open&&!st.full){st.keepScroll=true;render()}}},5000);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register(CFG.root+"sw.js").catch(()=>{});
