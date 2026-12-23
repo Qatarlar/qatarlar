@@ -421,3 +421,7 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* 23.12.2026: Sonrakılar — yazı 26px ("Növbəti qatar" ilə eyni); "→ XX dəq sonra"da rəqəmlər yağlı qara, sığdığı qədər iri (--n2, ən çox 2 dəfə) */
 .g2 .thl{font-size:calc(26px*var(--s))}
 .g2 .thcd .tn{font-size:calc(var(--n2,1)*1em);font-weight:800;color:var(--ink);line-height:1}
+/* 23.12.2026: erkən bitən qatar xəbərdarlığı — aid olduğu qatarın altında ayrıca sətir, iri yağlı qırmızı.
+   "Bu günün son qatarı" xəbərdarlığı ilə eyni üslubda. width:0;min-width:100% — uzun cümlə kartı genişləndirmir, alt sətrə keçir */
+.g2 .warn,.g2 .lastw{grid-column:1/-1;color:var(--red);font-weight:800;font-size:calc(19px*var(--s));line-height:1.2;margin:0;width:0;min-width:100%;white-space:normal}
+.g2 .warn.w2{grid-column:2}
