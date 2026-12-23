@@ -233,16 +233,25 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
 // Səsli xəbər: düymə basılanda qalan dəqiqəni deyir; qatar stansiyaya daxil olanda (gedişdən ~45 san. əvvəl) xəbərdarlıq edir
 // Azərbaycan səhifəsində telefon səsi müvəqqəti söndürülüb: telefonların çoxunda Azərbaycan/türk səsi yoxdur və mətn rus/ingilis səsi ilə qarışıq oxunurdu.
 // Qadın səsi ilə hazır səs yazıları əlavə olunanda Azərbaycan səsi onlarla işləyəcək.
-// 23.12.2026: köhnə Windows-da (Windows 7/8 — Chrome 109 və köhnə brauzerlər) səs söndürülür: orada Chrome mətni Windows-un səs sistemi ilə
-// brauzerin öz prosesində oxuyur və stansiya seçiləndə BÜTÜN brauzer bağlanırdı (rus və ingilis səhifələri). Köhnə brauzeri light-dark()
-// CSS funksiyasını tanımamasından bilirik (Chrome 123-dən əvvəlki). Smartfonlar və yeni Windows brauzerləri dəyişmir.
-const OLD_WIN=/Windows/i.test(navigator.userAgent||"")&&!(window.CSS&&CSS.supports&&CSS.supports("color","light-dark(#000,#fff)"));
-const CAN_SPEAK=L!=="az"&&!OLD_WIN&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+// 23.12.2026: Windows 10-dan köhnə Windows-da (7, 8, 8.1) səs söndürülür. Orada brauzer (köhnə Chrome 109 də, yeni Supermium da) mətni
+// Windows-un səs sistemi ilə öz ana prosesində oxuyur və stansiya seçiləndə BÜTÜN brauzer bağlanırdı (rus və ingilis səhifələri).
+// Brauzerin yaşına yox, Windows-un versiyasına baxırıq: Windows-da səs yalnız Windows 10/11 təsdiqlənəndə açılır
+// (brauzerin verdiyi platformVersion: Windows 7/8/8.1 = 0.x, Windows 10 = 1–10, Windows 11 = 13+). Smartfonlar dəyişmir.
+const IS_WIN=/Windows/i.test(navigator.userAgent||"");
+let CAN_SPEAK=L!=="az"&&!IS_WIN&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+if(L!=="az"&&IS_WIN&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window){
+  const uad=navigator.userAgentData,on=()=>{CAN_SPEAK=true;initVoices();try{render()}catch(e){}};
+  // Əlavə qoruyucu: Supermium (Windows 7 üçün brauzer) özünü Windows 10 kimi göstərsə belə, onda səs açılmır
+  const sup=b=>(b||[]).some(x=>/supermium/i.test(x.brand||""));
+  if(/supermium/i.test(navigator.userAgent)||sup(uad&&uad.brands)){}
+  else if(uad&&uad.getHighEntropyValues)uad.getHighEntropyValues(["platformVersion","fullVersionList"]).then(h=>{if(parseInt(h.platformVersion,10)>=1&&!sup(h.brands)&&!sup(h.fullVersionList))on()}).catch(()=>{});
+  else if(/Windows NT 1\d/.test(navigator.userAgent))CAN_SPEAK=true}  // userAgentData olmayan brauzer (Firefox) Windows versiyasını düz yazır
 let VO=null,WL=null;
 // Azərbaycan dilində səs telefonlarda çox vaxt yoxdur, ona görə azərbaycanca mətn türk səsi ilə oxunur.
 // Türk səsi ə, x, q hərflərini tanımır: onları türk oxunuşuna yaxın hərflərlə əvəz edirik (qatar → gatar, Xırdalan → Hırdalan).
 const trSay=s=>s.replace(/ə/g,"e").replace(/Ə/g,"E").replace(/x/g,"h").replace(/X/g,"H").replace(/q/g,"g").replace(/Q/g,"G");
-if(CAN_SPEAK)try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}  // səslərin siyahısını əvvəlcədən yüklət
+function initVoices(){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}}  // səslərin siyahısını əvvəlcədən yüklət
+if(CAN_SPEAK)initVoices();
 function pickVoice(){const vs=speechSynthesis.getVoices(),by=p=>vs.find(v=>v.lang&&v.lang.toLowerCase().replace("_","-").startsWith(p));
   return L==="az"?(by("tr")||by("az")):by(L)}
 function say(text){if(!CAN_SPEAK)return;try{speechSynthesis.cancel();const v=pickVoice(),u=new SpeechSynthesisUtterance(L==="az"?trSay(text):text);
