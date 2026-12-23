@@ -42,7 +42,7 @@ TX = {
    st_title="{s}: elektrik qatarı cədvəli ({d}) | Qatarlar",
    st_desc="{s} stansiyasından elektrik qatarlarının cədvəli: {d} istiqamətləri, iş və qeyri-iş günləri. Növbəti qatar və neçə dəqiqə qaldığı.",
    h_st="{s} stansiyası: qatar cədvəli", dir_h="{a} → {b} istiqaməti", work="İş günləri (bazar ertəsi – cümə)",
-   non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər", r_abs="<b>ABŞERON</b> üzrə<span class=\"opt\"> qatarlar</span>", r_dom="<b>ÖLKƏDAXİLİ</b><span class=\"opt\"> qatarlar</span>", region_h="Bölgə",
+   non="Qeyri-iş günləri (şənbə, bazar, bayramlar)", stations="Stansiyalar", lines_h="Xətlər", r_abs="<b>ABŞERON</b> üzrə", r_dom="<b>ÖLKƏDAXİLİ</b>", region_h="Bölgə",
    intro="Bakı ətrafı elektrik qatarlarının tam cədvəli. Stansiyanızı seçin: növbəti qatarı və neçə dəqiqə qaldığını görəcəksiniz.",
    bps="Bakı–Pirşağı–Sumqayıt", bxs="Bakı–Xırdalan", bps_s="Pirşağı xətti", bxs_s="Xırdalan xətti", other="Lang", langname="Русский",
    foot="Bu, Azərbaycan Dəmir Yollarının (ADY) rəsmi saytı deyil. Məlumat mənbəyi: <a href=\"https://ticket.ady.az/\">ticket.ady.az</a>. Cədvəl sonuncu dəfə {d} tarixində yenilənib. Bayram və istirahət günlərində qeyri-iş günü cədvəli tətbiq olunur. Dəqiq məlumat üçün ADY: 1822.",

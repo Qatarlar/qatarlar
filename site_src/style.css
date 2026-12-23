@@ -410,3 +410,6 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .regbtn{flex-wrap:nowrap}
 .regbtn.short .opt{display:none}
 .regbtn.wrap{flex-wrap:wrap}
+/* 23.12.2026: "qatarlar" sözü götürüldü — boşalan yer şriftə verildi: region düyməsi ilkin ölçüdə (16px) */
+.regbtn{font-size:16px}
+.regbtn span[data-r]{padding:6px 10px}
