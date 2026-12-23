@@ -446,3 +446,10 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .domapp .info{margin-top:6px}
 .domapp .tt2{min-width:100%}
 .domapp .tt2 thead .c0{display:table-cell;vertical-align:bottom}
+/* 24.12.2026: ölkədaxili qatarlar — 5 sətir, hər sətirdə marşrutun iki istiqaməti. Basılan: qara, yağlı; qalanlar: boz */
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dgrid .dbtn{min-height:46px;padding:4px 8px;border-radius:12px;border:2px solid transparent;background:var(--pas);color:var(--pasink);
+  font:600 clamp(15px,4.6vw,19px)/1.15 "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+.dgrid .dbtn[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--ink);font-weight:800}
+/* yer çatmasa yazı kiçilmir — oxdan sonra ikinci sətrə keçir */
+.dgrid .dbtn{white-space:normal;overflow:visible;text-overflow:clip}

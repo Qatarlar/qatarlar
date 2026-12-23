@@ -84,10 +84,10 @@ function renderDom(){
   const r=dR(),tb=dMerge(r,dst.dir);if(!tb){box.innerHTML="";return}
   const S=tb.s,now=bakuNow(),nm=now.getHours()*60+now.getMinutes(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const si=S.indexOf(store.get("dom_my_"+r.id,null)),ends=s=>[s[0],s[s.length-1]];
-  const rb=INTER.routes.map(x=>{const t=x.there.work||x.there.nonwork,[a,z]=ends(t.s);
-    return`<button class="pill line" type="button" data-iroute="${esc(x.id)}" aria-pressed="${x.id===r.id}"><small>${esc(N(a))} –</small><b>${esc(N(z))}</b></button>`}).join("");
-  const db=["there","back"].map(d=>{const t=dMerge(r,d);if(!t)return"";const[a,z]=ends(t.s);
-    return`<button class="pill dir" type="button" data-idir="${d}" aria-pressed="${dst.dir===d}" aria-label="${esc(N(a)+" → "+N(z))}"><span>${esc(N(a))} →</span><span>${esc(N(z))}</span></button>`}).join("");
+  // 24.12.2026 (Fəxrəddin müəllimin istəyi): 5 sətir — hər sətirdə bir marşrutun iki istiqaməti ("Bakı → Qazax | Qazax → Bakı").
+  // Basılan düymə qara, yağlı; qalanların hamısı boz. Cədvəl basılan düyməyə görə görünür.
+  const rb=INTER.routes.map(x=>["there","back"].map(d=>{const t=dMerge(x,d);if(!t)return"<span></span>";const[a,z]=ends(t.s),on=x.id===r.id&&d===dst.dir;
+    return`<button class="pill dbtn" type="button" data-ir="${esc(x.id)}|${d}" aria-pressed="${on}">${esc(N(a))}&nbsp;→ ${esc(N(z))}</button>`}).join("")).join("");
   const cols=tb.tr.map(o=>{const ts=o.tr.slice(1),A=absT(ts),ix=ts.map((v,i)=>v?i:-1).filter(i=>i>=0);
     return{no:o.tr[0],days:o.days,ts,A,dep:A[ix[0]],arr:A[ix[ix.length-1]],lastI:ix[ix.length-1],today:dRuns(o.days,today)}}).sort((p,q)=>p.dep-q.dep);
   // Bütün qatarlar eyni günlərdə gedirsə — bir ümumi qeyd; qarışıqdırsa — hər qatarın nömrəsinin altında öz günləri
@@ -114,15 +114,14 @@ function renderDom(){
       if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b>${when(m)} <span class="thcd">→ ${f(T.in,{d:ddur(m.m-nm)}).replace(/\d+/g,q=>`<b class="tn">${q}</b>`)}</span></span>`).join("")}</div>`;
       info=hd+`<section class="board" aria-live="polite">${b}</div></section>`}}
   const [y,mo,dd]=(INTER.updated||"").split("-");
-  box.innerHTML=`<div class="ctl dctl"><div class="row lines dlines" role="group">${rb}</div><div class="row dirs" role="group">${db}</div></div>`
+  box.innerHTML=`<div class="dgrid" role="group">${rb}</div>`
     +(days?`<p class="ddays">${esc(days)}</p>`:"")+`<div class="gridwrap"><div class="gscroll"><table class="tt2"><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`
     +(nd?`<p class="dnote">${esc(T.dNd)}</p>`:"")+`<section class="info" id="dinfo">${info}</section>`
     +`<p class="dsrc">${esc(f(T.dSrc,{d:dd+"."+mo+"."+y}))} <a href="https://ticket.ady.az/" target="_blank" rel="noopener">ticket.ady.az</a></p>`;
   fitBoard("#dinfo");
 }
 document.addEventListener("click",e=>{const t=e.target.closest("#domapp button");if(!t)return;const d=t.dataset;
-  if(d.iroute){dst.route=d.iroute;store.set("dom_route",d.iroute)}
-  else if(d.idir){dst.dir=d.idir;store.set("dom_dir",d.idir)}
+  if(d.ir){const[rt,dr]=d.ir.split("|");dst.route=rt;dst.dir=dr;store.set("dom_route",rt);store.set("dom_dir",dr)}
   else if(d.ist){store.set("dom_my_"+dst.route,d.ist);setTimeout(()=>{try{$("dinfo").scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60)}
   else return;renderDom()});
 
