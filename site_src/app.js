@@ -74,6 +74,13 @@ function dMerge(r,dir){const x=r[dir]||{},W=x.work,NW=x.nonwork,base=W||NW;if(!b
   const add=(tb,ty)=>{if(tb)tb.tr.forEach(t=>{const k=t.join("|"),o=map.get(k);if(o)o.ty.add(ty);else map.set(k,{tr:t,ty:new Set([ty])})})};
   add(W,"work");add(NW,"nonwork");
   return{s:base.s,tr:[...map.values()].map(o=>({tr:o.tr,days:r.days==="daily"||o.ty.size===2?"daily":[...o.ty][0]}))}}
+// 24.12.2026: sətirdəki iki düymə simmetrik qalsın — birinin yazısı digərindən çox sətrə bölünürsə (və ya 3 sətrə çatırsa),
+// hər ikisində hər stansiya ayrı sətirdə yazılır ("Bakı →" / "Xırdalan →" / "Sumqayıt"). Yazı kiçilmir.
+function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];bs.forEach(b=>b.classList.remove("stack"));
+  const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;
+  for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3){bs[i].classList.add("stack");bs[i+1].classList.add("stack")}}}
+addEventListener("resize",()=>{eqRows($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{eqRows($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 function absT(ts){let add=0,prev=-1;return ts.map(x=>{if(!x)return null;let m=toMin(x)+add;if(m<prev){add+=1440;m+=1440}prev=m;return m})}
 const dRuns=(days,date)=>days==="daily"||autoType(date)===days;
 const dAdd=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
@@ -87,7 +94,7 @@ function renderDom(){
   // 24.12.2026 (Fəxrəddin müəllimin istəyi): 5 sətir — hər sətirdə bir marşrutun iki istiqaməti ("Bakı → Qazax | Qazax → Bakı").
   // Basılan düymə qara, yağlı; qalanların hamısı boz. Cədvəl basılan düyməyə görə görünür.
   const rb=INTER.routes.map(x=>["there","back"].map(d=>{const t=dMerge(x,d);if(!t)return"<span></span>";const[a,z]=ends(t.s),on=x.id===r.id&&d===dst.dir;
-    return`<button class="pill dbtn" type="button" data-ir="${esc(x.id)}|${d}" aria-pressed="${on}">${esc(N(a))}&nbsp;→ ${esc(N(z))}</button>`}).join("")).join("");
+    return`<button class="pill dbtn" type="button" data-ir="${esc(x.id)}|${d}" aria-pressed="${on}"><span class="lbl"><span class="stp">${esc(N(a))}&nbsp;→</span> <span class="stp">${esc(N(z))}</span></span></button>`}).join("")).join("");
   const cols=tb.tr.map(o=>{const ts=o.tr.slice(1),A=absT(ts),ix=ts.map((v,i)=>v?i:-1).filter(i=>i>=0);
     return{no:o.tr[0],days:o.days,ts,A,dep:A[ix[0]],arr:A[ix[ix.length-1]],lastI:ix[ix.length-1],today:dRuns(o.days,today)}}).sort((p,q)=>p.dep-q.dep);
   // Bütün qatarlar eyni günlərdə gedirsə — bir ümumi qeyd; qarışıqdırsa — hər qatarın nömrəsinin altında öz günləri
@@ -119,7 +126,7 @@ function renderDom(){
     +(nd?`<p class="dnote">${esc(T.dNd)}</p>`:"")+`<section class="info" id="dinfo">${info}</section>`
     +`<p class="dsrc">${esc(f(T.dSrc,{d:dd+"."+mo+"."+y}))} <a href="https://ticket.ady.az/" target="_blank" rel="noopener">ticket.ady.az</a></p>`;
   if(ad){ad.classList.remove("out");const g=box.querySelector(".gridwrap");if(g)g.after(ad)}
-  fitBoard("#dinfo");
+  eqRows(box.querySelector(".dgrid"));fitBoard("#dinfo");
 }
 document.addEventListener("click",e=>{const t=e.target.closest("#domapp button");if(!t)return;const d=t.dataset;
   if(d.ir){const[rt,dr]=d.ir.split("|");dst.route=rt;dst.dir=dr;store.set("dom_route",rt);store.set("dom_dir",dr)}
@@ -198,7 +205,8 @@ function render(){
   // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
   const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut nəzəri cəhətdən Sumqayıta qədərdir (qatarlar hazırda Xırdalanda bitir)
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
-    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}">${lab.map(esc).join("&nbsp;→ ")}</button>`}).join("")).join("");
+    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
+  eqRows($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
 

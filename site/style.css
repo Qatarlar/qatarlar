@@ -459,3 +459,9 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .domapp .adstrip{margin-top:12px}
 /* 24.12.2026: "ABŞERON üzrə ⇄ ÖLKƏDAXİLİ" — seçilmiş bölmə də yağlı YAŞIL (bütün aktiv düymələr eyni yaşıl rəngdə) */
 .regbtn span.on{color:#1d7a3a}
+/* 24.12.2026: cütdə simmetriya — lazım olanda hər stansiya ayrı sətirdə (app.js eqRows) */
+.dgrid .dbtn.stack .stp{display:block}
+.dgrid .dbtn{display:flex;align-items:center;justify-content:center;text-align:center}
+.dgrid .dbtn .lbl{display:block;min-width:0}
+.dgrid .dbtn .stp{display:inline}
+.dgrid .dbtn.stack .stp{display:block}
