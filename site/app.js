@@ -113,11 +113,12 @@ function renderDom(){
       const more=occ.slice(1).filter(o=>o.m<nm+1440).slice(0,2);  // sonrakılar — yalnız növbəti 24 saat
       if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b>${when(m)} <span class="thcd">→ ${f(T.in,{d:ddur(m.m-nm)}).replace(/\d+/g,q=>`<b class="tn">${q}</b>`)}</span></span>`).join("")}</div>`;
       info=hd+`<section class="board" aria-live="polite">${b}</div></section>`}}
-  const [y,mo,dd]=(INTER.updated||"").split("-");
+  const [y,mo,dd]=(INTER.updated||"").split("-"),ad=$("adstrip");if(ad)ad.remove();  // reklam zolağı yenidən çəkilməsin deyə əvvəlcə çıxarılır
   box.innerHTML=`<div class="dgrid" role="group">${rb}</div>`
     +(days?`<p class="ddays">${esc(days)}</p>`:"")+`<div class="gridwrap"><div class="gscroll"><table class="tt2"><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`
     +(nd?`<p class="dnote">${esc(T.dNd)}</p>`:"")+`<section class="info" id="dinfo">${info}</section>`
     +`<p class="dsrc">${esc(f(T.dSrc,{d:dd+"."+mo+"."+y}))} <a href="https://ticket.ady.az/" target="_blank" rel="noopener">ticket.ady.az</a></p>`;
+  if(ad){ad.classList.remove("out");const g=box.querySelector(".gridwrap");if(g)g.after(ad)}
   fitBoard("#dinfo");
 }
 document.addEventListener("click",e=>{const t=e.target.closest("#domapp button");if(!t)return;const d=t.dataset;
@@ -187,7 +188,8 @@ function render(){
   $("notice").hidden=dom||!$("notice").textContent;
   // Reklam zolağı hər iki bölmədə görünür: Abşeronda istiqamətlərin altında, ölkədaxilidə kartların üstündə
   // 22.12.2026: Abşeron bölməsində reklam zolağı cədvəlin dərhal altındadır (yuxarıdakı düymələr blokunu pozmasın), ölkədaxilidə — kartların üstündə
-  const ad=$("adstrip");if(ad){if(dom)$("dom").before(ad);else $("gridwrap").after(ad);ad.classList.add("out")}
+  // 24.12.2026: ölkədaxilidə də reklam zolağı cədvəlin dərhal altındadır — onu renderDom() yerləşdirir
+  const ad=$("adstrip");if(ad&&!dom){$("gridwrap").after(ad);ad.classList.add("out")}
   if(dom){renderDom();return}
   document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
