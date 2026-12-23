@@ -1,5 +1,5 @@
 // Qatarlar service worker
-const C='qatarlar-3f17c6bc';
+const C='qatarlar-c4d511ea';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const put=(r,res)=>{if(res&&res.ok){const c=res.clone();caches.open(C).then(x=>x.put(r,c))}return res};
