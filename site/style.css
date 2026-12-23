@@ -418,3 +418,6 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 /* 23.12.2026: Sonrakılar — "→ XX dəq sonra" boz (əsas diqqət növbəti qatarda qalsın) */
 .g2 .thcd{color:var(--mute)}
 .g2 .thi .tag.r{font-size:calc(12px*var(--s))}
+/* 23.12.2026: Sonrakılar — yazı 26px ("Növbəti qatar" ilə eyni); "→ XX dəq sonra"da rəqəmlər yağlı qara, sığdığı qədər iri (--n2, ən çox 2 dəfə) */
+.g2 .thl{font-size:calc(26px*var(--s))}
+.g2 .thcd .tn{font-size:calc(var(--n2,1)*1em);font-weight:800;color:var(--ink);line-height:1}

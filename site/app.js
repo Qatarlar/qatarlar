@@ -173,7 +173,7 @@ function renderInfo(tb){
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<div class="span"><button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}</div>`}
     // 23.12.2026: Sonrakılar-da son məntəqə əvəzinə "→ XX dəq sonra" (yuxarıdakı kimi). Qatar xəttin sonuna qədər getmirsə — qırmızı "Pirşağı-dək" nişanı.
-    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> <span class="thcd">→ ${m.m-nm<=0?T.now:f(T.in,{d:dur(m.m-nm)})}</span>${!arrM&&m.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(m.to)}))}</span>`:""}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
+    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> <span class="thcd">→ ${m.m-nm<=0?T.now:f(T.in,{d:dur(m.m-nm)}).replace(/\d+/g,q=>`<b class="tn">${q}</b>`)}</span>${!arrM&&m.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(m.to)}))}</span>`:""}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
     b+=`</div>`}
   else if(live){const tm=new Date(now);tm.setDate(tm.getDate()+1);const ty=autoType(tm),tl=TA(DATA[st.line+"_"+ty+"_"+st.dir],si);
     overSay=f(arrM?T.sNoMoreArr:T.sNoMore,{s:N(st.station)})+(tl[0]?f(arrM?T.sTmrArr:T.sTmr,{t:tl[0].t}):"");
@@ -263,10 +263,15 @@ function fitBoard(){const g=document.querySelector("#info .g2");if(!g||!g.client
   if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3));
   // 23.12.2026: "XX dəq sonra"dakı rəqəm sətirdə qalan boş yerin hamısını tutana qədər böyüyür (ən çox 2,5 dəfə).
   // Qalan yazılar kiçilmir. Hər dəqiqə yenidən hesablanır, çünki mətn dəyişir ("2 saat 43 dəq" → "2 saat 42 dəq").
-  g.style.setProperty("--n","1");const cd=g.querySelector(".cd"),nums=[...g.querySelectorAll(".cd .num")];if(!cd||!nums.length)return;
-  const W=nums.reduce((t,x)=>t+x.getBoundingClientRect().width,0),free=g.getBoundingClientRect().right-cd.getBoundingClientRect().right-6;
-  let n=Math.min(2.5,1+Math.max(0,free)/W);g.style.setProperty("--n",n.toFixed(3));
-  for(let i=0;i<8&&g.scrollWidth>g.clientWidth&&n>1;i++){n=Math.max(1,n-.1);g.style.setProperty("--n",n.toFixed(3))}}
+  g.style.setProperty("--n","1");g.style.setProperty("--n2","1");
+  const gr=()=>g.getBoundingClientRect().right,wsum=a=>a.reduce((t,x)=>t+x.getBoundingClientRect().width,0);
+  const cd=g.querySelector(".cd"),nums=[...g.querySelectorAll(".cd .num")];let n=1;
+  if(cd&&nums.length){n=Math.min(2.5,1+Math.max(0,gr()-cd.getBoundingClientRect().right-6)/wsum(nums));g.style.setProperty("--n",n.toFixed(3))}
+  // 23.12.2026: Sonrakılar-dakı rəqəmlər də boş yer qədər böyüyür — ən çox 2 dəfə və qırmızı rəqəmdən həmişə kiçik qalır
+  const rows=[...g.querySelectorAll(".thi")];let n2=2;
+  for(const r of rows){const t=[...r.querySelectorAll(".tn")],end=Math.max(...[...r.children].map(c=>c.getBoundingClientRect().right));if(t.length)n2=Math.min(n2,1+Math.max(0,gr()-end-6)/wsum(t))}
+  if(rows.length){n2=Math.max(1,Math.min(n2,.85*26*n/15));g.style.setProperty("--n2",n2.toFixed(3))}
+  for(let i=0;i<10&&g.scrollWidth>g.clientWidth&&(n>1||n2>1);i++){if(n2>1){n2=Math.max(1,n2-.1);g.style.setProperty("--n2",n2.toFixed(3))}else{n=Math.max(1,n-.1);g.style.setProperty("--n",n.toFixed(3))}}}
 // 23.12.2026: "İş günü (…) ⇄" sətri tarixin altından başlayır. Sığmasa (rus, ingilis dili, iri yazı), yazı KİÇİLMİR —
 // sətir sığana qədər sola sürüşür (ən çox ekranın sol kənarına qədər). Orada da sığmasa, alt sətrə keçir.
 function fitHead(){const n=document.querySelector(".nowline"),d=document.querySelector(".daybtn");if(!n||!d||!n.clientWidth)return;
