@@ -1,0 +1,533 @@
+{
+ "_qeyd": "ADY-nin rəsmi cədvəli (ticket.ady.az → Междугородние и международные → PDF), Fəxrəddin müəllimin 23–24.12.2026 yüklədiyi fayllardan. Hər marşrut: there = birinci stansiyadan, back = əks istiqamət; work = iş günləri, nonwork = istirahət günləri; null = hələ alınmayıb. tr: [qatar nömrəsi, hər stansiyada vaxt]. Vaxt əvvəlkindən kiçikdirsə, qatar gecəyarısını keçib (növbəti gün).",
+ "updated": "2026-12-24",
+ "names": {
+  "Bakı": {
+   "ru": "Баку",
+   "en": "Baku"
+  },
+  "Dərnəgül": {
+   "ru": "Дарнагюль",
+   "en": "Darnagul"
+  },
+  "Biləcəri": {
+   "ru": "Баладжары",
+   "en": "Bilajari"
+  },
+  "Kürdəmir": {
+   "ru": "Кюрдамир",
+   "en": "Kurdamir"
+  },
+  "Ucar": {
+   "ru": "Уджар",
+   "en": "Ujar"
+  },
+  "Ləki": {
+   "ru": "Ляки",
+   "en": "Laki"
+  },
+  "Yevlax": {
+   "ru": "Евлах",
+   "en": "Yevlakh"
+  },
+  "Goran": {
+   "ru": "Гёран",
+   "en": "Goran"
+  },
+  "Gəncə": {
+   "ru": "Гянджа",
+   "en": "Ganja"
+  },
+  "Dəllər": {
+   "ru": "Далляр",
+   "en": "Dallar"
+  },
+  "Qovlar": {
+   "ru": "Говлар",
+   "en": "Govlar"
+  },
+  "Tovuz": {
+   "ru": "Товуз",
+   "en": "Tovuz"
+  },
+  "Ağstafa": {
+   "ru": "Агстафа",
+   "en": "Aghstafa"
+  },
+  "Qazax": {
+   "ru": "Газах",
+   "en": "Gazakh"
+  },
+  "Ağdaş": {
+   "ru": "Агдаш",
+   "en": "Aghdash"
+  },
+  "Qəbələ": {
+   "ru": "Габала",
+   "en": "Gabala"
+  },
+  "Şəki": {
+   "ru": "Шеки",
+   "en": "Shaki"
+  },
+  "Göynük": {
+   "ru": "Гёйнюк",
+   "en": "Goynuk"
+  },
+  "Qax": {
+   "ru": "Гах",
+   "en": "Gakh"
+  },
+  "Qorağan": {
+   "ru": "Пл. Гораган",
+   "en": "Goragan"
+  },
+  "Əliabad": {
+   "ru": "Пл. Алиабад",
+   "en": "Aliabad"
+  },
+  "Zaqatala": {
+   "ru": "Закатала",
+   "en": "Zagatala"
+  },
+  "Göyəm": {
+   "ru": "Пл. Гёйам",
+   "en": "Goyam"
+  },
+  "Balakən": {
+   "ru": "Балакен",
+   "en": "Balakan"
+  },
+  "Böyük Kəsik": {
+   "ru": "Бёюк Кясик",
+   "en": "Boyuk Kasik"
+  },
+  "Qardabani": {
+   "ru": "Гардабани",
+   "en": "Gardabani"
+  },
+  "Tbilisi": {
+   "ru": "Тбилиси",
+   "en": "Tbilisi"
+  }
+ },
+ "routes": [
+  {
+   "id": "qazax",
+   "name": {
+    "az": "Bakı – Qazax",
+    "ru": "Баку – Газах",
+    "en": "Baku – Gazakh"
+   },
+   "there": {
+    "work": {
+     "s": [
+      "Bakı",
+      "Dərnəgül",
+      "Biləcəri",
+      "Kürdəmir",
+      "Ucar",
+      "Ləki",
+      "Yevlax",
+      "Goran",
+      "Gəncə",
+      "Dəllər",
+      "Qovlar",
+      "Tovuz",
+      "Ağstafa",
+      "Qazax"
+     ],
+     "tr": [
+      [
+       "732",
+       "08:00",
+       "08:11",
+       "08:21",
+       "10:15",
+       "10:43",
+       "10:57",
+       "11:13",
+       "11:30",
+       "12:00",
+       "12:24",
+       "12:44",
+       "12:59",
+       "13:20",
+       "13:37"
+      ],
+      [
+       "734",
+       "18:00",
+       "18:11",
+       "18:21",
+       "20:15",
+       "20:43",
+       "20:57",
+       "21:13",
+       "21:30",
+       "22:00",
+       "22:24",
+       "22:44",
+       "22:59",
+       "23:20",
+       "23:37"
+      ]
+     ]
+    },
+    "nonwork": null
+   },
+   "back": {
+    "work": {
+     "s": [
+      "Qazax",
+      "Ağstafa",
+      "Tovuz",
+      "Qovlar",
+      "Dəllər",
+      "Gəncə",
+      "Goran",
+      "Yevlax",
+      "Ləki",
+      "Ucar",
+      "Kürdəmir",
+      "Biləcəri",
+      "Dərnəgül",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "733",
+       "07:57",
+       "08:20",
+       "08:40",
+       "08:53",
+       "09:13",
+       "09:43",
+       "10:11",
+       "10:26",
+       "10:42",
+       "10:56",
+       "11:23",
+       "13:20",
+       "13:28",
+       "13:38"
+      ],
+      [
+       "731",
+       "16:17",
+       "16:40",
+       "17:00",
+       "17:13",
+       "17:33",
+       "18:03",
+       "18:31",
+       "18:46",
+       "19:02",
+       "19:16",
+       "19:43",
+       "21:40",
+       "21:48",
+       "21:58"
+      ]
+     ]
+    },
+    "nonwork": null
+   }
+  },
+  {
+   "id": "qebele",
+   "name": {
+    "az": "Bakı – Qəbələ",
+    "ru": "Баку – Габала",
+    "en": "Baku – Gabala"
+   },
+   "there": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Bakı",
+      "Dərnəgül",
+      "Biləcəri",
+      "Kürdəmir",
+      "Ucar",
+      "Ağdaş",
+      "Qəbələ"
+     ],
+     "tr": [
+      [
+       "710",
+       "07:30",
+       "07:41",
+       "07:51",
+       "09:45",
+       "10:13",
+       "10:41",
+       "11:12"
+      ]
+     ]
+    }
+   },
+   "back": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Qəbələ",
+      "Ağdaş",
+      "Ucar",
+      "Kürdəmir",
+      "Biləcəri",
+      "Dərnəgül",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "709",
+       "19:00",
+       "19:31",
+       "19:57",
+       "20:24",
+       "22:21",
+       "22:29",
+       "22:39"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "gence-qebele",
+   "name": {
+    "az": "Gəncə – Qəbələ",
+    "ru": "Гянджа – Габала",
+    "en": "Ganja – Gabala"
+   },
+   "there": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Gəncə",
+      "Goran",
+      "Yevlax",
+      "Ləki",
+      "Ağdaş",
+      "Qəbələ"
+     ],
+     "tr": [
+      [
+       "27",
+       "10:10",
+       "10:38",
+       "10:57",
+       "11:14",
+       "11:32",
+       "12:03"
+      ]
+     ]
+    }
+   },
+   "back": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Qəbələ",
+      "Ağdaş",
+      "Ləki",
+      "Yevlax",
+      "Goran",
+      "Gəncə"
+     ],
+     "tr": [
+      [
+       "28",
+       "18:00",
+       "18:31",
+       "18:50",
+       "19:06",
+       "19:21",
+       "19:53"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "balaken",
+   "name": {
+    "az": "Bakı – Balakən",
+    "ru": "Баку – Балакен",
+    "en": "Baku – Balakan"
+   },
+   "there": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Bakı",
+      "Dərnəgül",
+      "Biləcəri",
+      "Kürdəmir",
+      "Ucar",
+      "Ləki",
+      "Yevlax",
+      "Şəki",
+      "Göynük",
+      "Qax",
+      "Qorağan",
+      "Əliabad",
+      "Zaqatala",
+      "Göyəm",
+      "Balakən"
+     ],
+     "tr": [
+      [
+       "64",
+       "23:30",
+       "23:45",
+       "23:58",
+       "02:20",
+       "02:57",
+       "03:15",
+       "04:05",
+       "05:49",
+       "06:23",
+       "06:39",
+       "06:59",
+       "07:22",
+       "07:40",
+       "07:49",
+       "08:13"
+      ]
+     ]
+    }
+   },
+   "back": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Balakən",
+      "Göyəm",
+      "Zaqatala",
+      "Əliabad",
+      "Qorağan",
+      "Qax",
+      "Göynük",
+      "Şəki",
+      "Yevlax",
+      "Ləki",
+      "Ucar",
+      "Kürdəmir",
+      "Biləcəri",
+      "Dərnəgül",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "63",
+       "21:10",
+       "21:37",
+       "21:53",
+       "22:11",
+       "22:34",
+       "22:57",
+       "23:11",
+       "23:52",
+       "02:03",
+       "02:25",
+       "02:43",
+       "03:20",
+       "05:40",
+       "05:51",
+       "06:04"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "tbilisi",
+   "name": {
+    "az": "Bakı – Tbilisi",
+    "ru": "Баку – Тбилиси",
+    "en": "Baku – Tbilisi"
+   },
+   "intl": true,
+   "there": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Bakı",
+      "Biləcəri",
+      "Yevlax",
+      "Gəncə",
+      "Ağstafa",
+      "Böyük Kəsik",
+      "Qardabani",
+      "Tbilisi"
+     ],
+     "tr": [
+      [
+       "40",
+       "09:05",
+       "09:28",
+       "12:32",
+       "13:22",
+       "14:38",
+       "16:20",
+       "18:15",
+       "19:11"
+      ],
+      [
+       "38",
+       "23:05",
+       "23:28",
+       "02:32",
+       "03:22",
+       "04:38",
+       "06:20",
+       "07:45",
+       "08:41"
+      ]
+     ]
+    }
+   },
+   "back": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Tbilisi",
+      "Qardabani",
+      "Böyük Kəsik",
+      "Ağstafa",
+      "Gəncə",
+      "Yevlax",
+      "Biləcəri",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "37",
+       "11:00",
+       "12:55",
+       "14:20",
+       "15:06",
+       "16:22",
+       "17:13",
+       "20:11",
+       "20:30"
+      ],
+      [
+       "39",
+       "22:00",
+       "00:25",
+       "01:50",
+       "02:36",
+       "03:52",
+       "04:43",
+       "07:41",
+       "08:00"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}
