@@ -237,67 +237,6 @@
    "_qeyd": "ADY: Bakı–Qazax reysləri gündəlikdir (APA, 09.12.2026). İstirahət günləri PDF-i gələndə yoxlanılacaq."
   },
   {
-   "id": "qebele",
-   "name": {
-    "az": "Bakı – Qəbələ",
-    "ru": "Баку – Габала",
-    "en": "Baku – Gabala"
-   },
-   "there": {
-    "work": null,
-    "nonwork": {
-     "s": [
-      "Bakı",
-      "Dərnəgül",
-      "Biləcəri",
-      "Kürdəmir",
-      "Ucar",
-      "Ağdaş",
-      "Qəbələ"
-     ],
-     "tr": [
-      [
-       "710",
-       "07:30",
-       "07:41",
-       "07:51",
-       "09:45",
-       "10:13",
-       "10:41",
-       "11:12"
-      ]
-     ]
-    }
-   },
-   "back": {
-    "work": null,
-    "nonwork": {
-     "s": [
-      "Qəbələ",
-      "Ağdaş",
-      "Ucar",
-      "Kürdəmir",
-      "Biləcəri",
-      "Dərnəgül",
-      "Bakı"
-     ],
-     "tr": [
-      [
-       "709",
-       "19:00",
-       "19:31",
-       "19:57",
-       "20:24",
-       "22:21",
-       "22:29",
-       "22:39"
-      ]
-     ]
-    }
-   },
-   "days": "nonwork"
-  },
-  {
    "id": "balaken",
    "name": {
     "az": "Bakı – Balakən",
@@ -465,6 +404,67 @@
     }
    },
    "days": "daily"
+  },
+  {
+   "id": "qebele",
+   "name": {
+    "az": "Bakı – Qəbələ",
+    "ru": "Баку – Габала",
+    "en": "Baku – Gabala"
+   },
+   "there": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Bakı",
+      "Dərnəgül",
+      "Biləcəri",
+      "Kürdəmir",
+      "Ucar",
+      "Ağdaş",
+      "Qəbələ"
+     ],
+     "tr": [
+      [
+       "710",
+       "07:30",
+       "07:41",
+       "07:51",
+       "09:45",
+       "10:13",
+       "10:41",
+       "11:12"
+      ]
+     ]
+    }
+   },
+   "back": {
+    "work": null,
+    "nonwork": {
+     "s": [
+      "Qəbələ",
+      "Ağdaş",
+      "Ucar",
+      "Kürdəmir",
+      "Biləcəri",
+      "Dərnəgül",
+      "Bakı"
+     ],
+     "tr": [
+      [
+       "709",
+       "19:00",
+       "19:31",
+       "19:57",
+       "20:24",
+       "22:21",
+       "22:29",
+       "22:39"
+      ]
+     ]
+    }
+   },
+   "days": "nonwork"
   },
   {
    "id": "tbilisi",
