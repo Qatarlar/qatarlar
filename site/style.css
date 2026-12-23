@@ -465,3 +465,5 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .dgrid .dbtn .lbl{display:block;min-width:0}
 .dgrid .dbtn .stp{display:inline}
 .dgrid .dbtn.stack .stp{display:block}
+/* 24.12.2026: passiv düymələr — "ABŞERON ⇄ ÖLKƏDAXİLİ"dəki passiv yazı kimi solğun boz (#8a8a8a, adi şrift) */
+.dgrid .dbtn[aria-pressed=false]{color:#8a8a8a;font-weight:400}
