@@ -27,6 +27,12 @@
 --line:light-dark(#e3e3e0,#2d2d2d);--soft:light-dark(#ececea,#262626);--pas:light-dark(#e4e4e1,#2b2b2b);--pasink:light-dark(#555,#bdbdbd);
 --head:light-dark(#2e2e2e,#2e2e2e);--red:#d6332b;--grn:#1d7a3a;--gold:#f3c64f;--goldsoft:#fbe7a6;--sel:light-dark(#eef1f5,#24272c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 23.12.2026: köhnə brauzerlər (Windows 7-dəki Chrome 109 və s.) light-dark() funksiyasını tanımır — rənglər itirdi.
+   Yalnız onlar üçün eyni rənglər sadə yazılışla. Yeni brauzerlər (smartfon) bu bloku oxumur. */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#fff;--card:#fff;--ink:#222;--mute:#555;--line:#e3e3e0;--soft:#ececea;--pas:#e4e4e1;--pasink:#555;--head:#2e2e2e;--sel:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111;--card:#1b1b1b;--ink:#eee;--mute:#bdbdbd;--line:#2d2d2d;--soft:#262626;--pas:#2b2b2b;--pasink:#bdbdbd;--head:#2e2e2e;--sel:#24272c}}
+:root[data-theme=dark]{--bg:#111;--card:#1b1b1b;--ink:#eee;--mute:#bdbdbd;--line:#2d2d2d;--soft:#262626;--pas:#2b2b2b;--pasink:#bdbdbd;--head:#2e2e2e;--sel:#24272c}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 body.noscroll{overflow:hidden}
