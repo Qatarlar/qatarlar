@@ -172,7 +172,8 @@ function renderInfo(tb){
     b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd"><span class="arw" aria-hidden="true">→</span> ${left===0?T.now:f(T.in,{d:dur(left)}).replace(/\d+/g,m=>`<b class="num">${m}</b>`)}</span>${early}</div>${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<div class="span"><button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}</div>`}
-    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> ${arrM?`· № ${esc(m.no)}`:`→ ${esc(N(m.to))}`}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
+    // 23.12.2026: Sonrakılar-da son məntəqə əvəzinə "→ XX dəq sonra" (yuxarıdakı kimi). Qatar xəttin sonuna qədər getmirsə — qırmızı "Pirşağı-dək" nişanı.
+    const more=list.slice(nextI+1,nextI+3);if(more.length)b+=`<div class="sep"></div><div class="then"><span class="thl">${T.then}</span>${more.map(m=>`<span class="thi"><b>${m.t}</b> <span class="thcd">→ ${m.m-nm<=0?T.now:f(T.in,{d:dur(m.m-nm)})}</span>${!arrM&&m.to!==tail?` <span class="tag r">${esc(f(T.till,{s:N(m.to)}))}</span>`:""}${m===list[list.length-1]?` <small class="lastm">${T.lastSh}</small>`:""}</span>`).join("")}</div>`;
     b+=`</div>`}
   else if(live){const tm=new Date(now);tm.setDate(tm.getDate()+1);const ty=autoType(tm),tl=TA(DATA[st.line+"_"+ty+"_"+st.dir],si);
     overSay=f(arrM?T.sNoMoreArr:T.sNoMore,{s:N(st.station)})+(tl[0]?f(arrM?T.sTmrArr:T.sTmr,{t:tl[0].t}):"");

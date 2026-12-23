@@ -415,3 +415,6 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .regbtn span[data-r]{padding:6px 10px}
 /* 23.12.2026: "XX dəq sonra" — rəqəm sətrə sığdığı qədər iri (--n, app.js fitBoard hesablayır) */
 .g2 .cd .num{font-size:calc(var(--n,1)*1em);font-weight:800;line-height:1}
+/* 23.12.2026: Sonrakılar — "→ XX dəq sonra" boz (əsas diqqət növbəti qatarda qalsın) */
+.g2 .thcd{color:var(--mute)}
+.g2 .thi .tag.r{font-size:calc(12px*var(--s))}
