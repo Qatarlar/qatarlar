@@ -457,3 +457,5 @@ button.adstrip{animation:adFade2 1.25s ease-in-out infinite alternate}
 .dgrid .dbtn[aria-pressed=true]{color:#1d7a3a;border-color:#1d7a3a}
 .g2 .k.nx{color:var(--red)}
 .domapp .adstrip{margin-top:12px}
+/* 24.12.2026: "ABŞERON üzrə ⇄ ÖLKƏDAXİLİ" — seçilmiş bölmə də yağlı YAŞIL (bütün aktiv düymələr eyni yaşıl rəngdə) */
+.regbtn span.on{color:#1d7a3a}
