@@ -3,12 +3,12 @@
 // GET  ?k=AÇAR           — nəticə səhifəsi (yalnız açarı bilən görür; burada açarın özü yox, SHA-256 izi saxlanılır).
 // Demo saytın cavabları "demo:" ilə ayrıca yazılır və əsl nəticəyə qarışmır.
 const KEY_HASH = "976b14672297952af49ac6d17d321e31884a76e3bfd8612c51a666f072ba8643";
-const N = [4, 3, 3, 3]; // hər sualda cavab sayı (data/survey.json ilə eyni olmalıdır)
+const N = [5, 3, 3, 4]; // hər sualda cavab sayı (data/survey.json ilə eyni olmalıdır)
 const Q = [
-  ["Hansı stansiyadan minirsiniz?", ["Bakı", "Keşlə", "Koroğlu", "Başqa"]],
+  ["Hansı stansiyadan minirsiniz?", ["Bakı", "Keşlə", "Koroğlu", "Sumqayıt", "Başqa"]],
   ["Oturmağa yer tapırsınız?", ["Həmişə", "Bəzən", "Çox vaxt yox"]],
   ["10 qəpiyə yerinizi qabaqcadan alardınızmı?", ["Hər dəfə", "Bəzən", "Yox"]],
-  ["Daimi yer (5–6 / 10 manat) alardınızmı?", ["Hə", "Bəlkə", "Yox"]],
+  ["Daimi yer alardınızmı?", ["İki tərəfə (10 manat)", "Bir tərəfə (5–6 manat)", "Bəlkə", "Yox"]],
 ];
 const LIVE = ["qatarlar.com", "www.qatarlar.com", "qatarlar.pages.dev"];
 const prefix = (host, id) => (LIVE.includes(host) ? "live:" : "demo:") + id + ":";

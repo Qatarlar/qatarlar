@@ -22,6 +22,7 @@
      "Bakı",
      "Keşlə",
      "Koroğlu",
+     "Sumqayıt",
      "Başqa"
     ]
    ],
@@ -42,9 +43,10 @@
     ]
    ],
    [
-    "Daimi getdiyiniz qatarda daimi yer bir tərəfə ayda 5–6 manat, hər iki tərəfə 10 manat olsa, alardınızmı?",
+    "Daimi getdiyiniz qatarda daimi yer bir tərəfə ayda 5⁠–⁠6 manat, hər iki tərəfə 10 manat olsa, alardınızmı?",
     [
-     "Hə",
+     "Hə, hər iki tərəfə",
+     "Hə, bir tərəfə",
      "Bəlkə",
      "Yox"
     ]
@@ -69,6 +71,7 @@
      "Баку",
      "Кешля",
      "Кёроглу",
+     "Сумгайыт",
      "Другая"
     ]
    ],
@@ -89,9 +92,10 @@
     ]
    ],
    [
-    "Если бы постоянное место в вашем обычном поезде стоило 5–6 манатов в месяц в одну сторону и 10 манатов в обе стороны, вы бы купили?",
+    "Если бы постоянное место в вашем обычном поезде стоило 5⁠–⁠6 манатов в месяц в одну сторону и 10 манатов в обе стороны, вы бы купили?",
     [
-     "Да",
+     "Да, в обе стороны",
+     "Да, в одну сторону",
      "Возможно",
      "Нет"
     ]
@@ -116,6 +120,7 @@
      "Baku",
      "Keshla",
      "Koroghlu",
+     "Sumgait",
      "Other"
     ]
    ],
@@ -136,9 +141,10 @@
     ]
    ],
    [
-    "If a permanent seat on your usual train cost 5–6 manat a month one way, or 10 manat both ways, would you buy it?",
+    "If a permanent seat on your usual train cost 5⁠–⁠6 manat a month one way, or 10 manat both ways, would you buy it?",
     [
-     "Yes",
+     "Yes, both ways",
+     "Yes, one way",
      "Maybe",
      "No"
     ]
