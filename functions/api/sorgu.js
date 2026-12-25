@@ -8,7 +8,7 @@ const Q = [
   ["Hansı stansiyadan minirsiniz?", ["Bakı", "Keşlə", "Koroğlu", "Sumqayıt", "Başqa"]],
   ["Oturmağa yer tapırsınız?", ["Həmişə", "Bəzən", "Çox vaxt yox"]],
   ["10 qəpiyə yerinizi qabaqcadan alardınızmı?", ["Hər dəfə", "Bəzən", "Yox"]],
-  ["Daimi yer alardınızmı?", ["İki tərəfə (10 manat)", "Bir tərəfə (5–6 manat)", "Bəlkə", "Yox"]],
+  ["Daimi yer alardınızmı?", ["İki tərəfə (8 manat)", "Bir tərəfə (5 manat)", "Bəlkə", "Yox"]],
 ];
 const LIVE = ["qatarlar.com", "www.qatarlar.com", "qatarlar.pages.dev"];
 const prefix = (host, id) => (LIVE.includes(host) ? "live:" : "demo:") + id + ":";
