@@ -355,8 +355,10 @@ def main():
     OUT.mkdir()
     ads = json.loads((DATA / "ads.json").read_text("utf-8")) if (DATA / "ads.json").exists() else {"active": False}
     notice = json.loads((DATA / "notice.json").read_text("utf-8")) if (DATA / "notice.json").exists() else {"active": False}
+    survey = json.loads((DATA / "survey.json").read_text("utf-8")) if (DATA / "survey.json").exists() else {"active": False}  # sorğu (reklam zolağında)
+    survey.pop("_qeyd", None)
     inter_ady = load_inter_ady(DATA / "intercity_ady.json") if (DATA / "intercity_ady.json").exists() else None
-    data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst NOTICE=" + json.dumps(notice, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
+    data_js = ("const ADS=" + json.dumps(ads, ensure_ascii=False) + ";\nconst SURVEY=" + json.dumps(survey, ensure_ascii=False) + ";\nconst NOTICE=" + json.dumps(notice, ensure_ascii=False) + ";\nconst DATA=" + json.dumps(sched, ensure_ascii=False, separators=(",", ":")) + ";\nconst HOLIDAYS="
                + json.dumps(hol) + ";\nconst NAMES=" + json.dumps(NAMES, ensure_ascii=False) + ";\n"
                + ("const INTER=" + json.dumps(inter_ady, ensure_ascii=False, separators=(",", ":")) + ";\n" if inter_ady else ""))
     (OUT / "data.js").write_text(data_js, "utf-8")
@@ -409,7 +411,7 @@ def main():
         "self.addEventListener('install',e=>self.skipWaiting());\n"
         "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));\n"
         "const put=(r,res)=>{if(res&&res.ok){const c=res.clone();caches.open(C).then(x=>x.put(r,c))}return res};\n"
-        "self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;\n"
+        "self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;\n"
         " if(u.search.includes('v=')||/\\/(fonts|ads)\\/|icon/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>put(r,res))));return}\n"
         " if(r.mode==='navigate'){e.respondWith(new Promise(ok=>{let done=false;const fin=x=>{if(!done&&x){done=true;ok(x)}};\n"
         "  const t=setTimeout(()=>caches.match(r).then(fin),3000);\n"

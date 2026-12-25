@@ -1,0 +1,148 @@
+{
+ "_qeyd": "SORĞU (reklam zolağında). active: false olsa, sorğu görünmür və zolaqda adi reklam gedir. from/to: başlanğıc və son tarix (İL-AY-GÜN). id: yeni sorğu üçün dəyişin — onda əvvəl cavab verənlər də yenidən görəcək. Cavablar functions/api/sorgu.js ilə Cloudflare KV-də (SORGU) saxlanılır: ad, telefon və IP yazılmır. Sualların və cavabların SAYINI dəyişsəniz, functions/api/sorgu.js-də N və başlıqları da dəyişin.",
+ "active": true,
+ "id": "yer1",
+ "from": "2026-12-25",
+ "to": "2027-01-17",
+ "az": {
+  "lbl": "Sorğu",
+  "strip": "Qatarda əyləşməyə yer tapırsınız?",
+  "note": "Ad və telefon soruşulmur. Bu, ADY-nin sorğusu deyil.",
+  "back": "Geri",
+  "thanks": "Təşəkkür edirik!",
+  "thanks2": "Cavabınız qeydə alındı.",
+  "err": "Cavab göndərilmədi. İnterneti yoxlayın və yenidən cəhd edin.",
+  "retry": "Yenidən göndər",
+  "close": "Cədvələ qayıt",
+  "demo": "Demo: cavab hələ saxlanılmır.",
+  "q": [
+   [
+    "Hansı stansiyadan minirsiniz?",
+    [
+     "Bakı",
+     "Keşlə",
+     "Koroğlu",
+     "Başqa"
+    ]
+   ],
+   [
+    "Oturmağa yer tapırsınız?",
+    [
+     "Həmişə",
+     "Bəzən",
+     "Çox vaxt yox"
+    ]
+   ],
+   [
+    "10 qəpik əlavə ödəyib yerinizi qabaqcadan seçmək olsa, alardınızmı? Ayaqüstü pulsuz qalır.",
+    [
+     "Hər dəfə",
+     "Bəzən",
+     "Yox"
+    ]
+   ],
+   [
+    "Daimi getdiyiniz qatarda daimi yer bir tərəfə ayda 5–6 manat, hər iki tərəfə 10 manat olsa, alardınızmı?",
+    [
+     "Hə",
+     "Bəlkə",
+     "Yox"
+    ]
+   ]
+  ]
+ },
+ "ru": {
+  "lbl": "Опрос",
+  "strip": "Находите место, чтобы сесть в поезде?",
+  "note": "Имя и телефон не спрашиваем. Это не опрос ADY.",
+  "back": "Назад",
+  "thanks": "Спасибо!",
+  "thanks2": "Ваш ответ записан.",
+  "err": "Ответ не отправлен. Проверьте интернет и попробуйте ещё раз.",
+  "retry": "Отправить ещё раз",
+  "close": "Вернуться к расписанию",
+  "demo": "Демо: ответ пока не сохраняется.",
+  "q": [
+   [
+    "На какой станции вы садитесь?",
+    [
+     "Баку",
+     "Кешля",
+     "Кёроглу",
+     "Другая"
+    ]
+   ],
+   [
+    "Удаётся ли вам сесть?",
+    [
+     "Всегда",
+     "Иногда",
+     "Чаще нет"
+    ]
+   ],
+   [
+    "Если бы за 10 гяпиков можно было заранее выбрать место, вы бы покупали его? С тех, кто едет стоя, доплата не берётся.",
+    [
+     "Каждый раз",
+     "Иногда",
+     "Нет"
+    ]
+   ],
+   [
+    "Если бы постоянное место в вашем обычном поезде стоило 5–6 манатов в месяц в одну сторону и 10 манатов в обе стороны, вы бы купили?",
+    [
+     "Да",
+     "Возможно",
+     "Нет"
+    ]
+   ]
+  ]
+ },
+ "en": {
+  "lbl": "Survey",
+  "strip": "Do you find a seat on the train?",
+  "note": "We do not ask for your name or phone. This is not an ADY survey.",
+  "back": "Back",
+  "thanks": "Thank you!",
+  "thanks2": "Your answer has been saved.",
+  "err": "Your answer was not sent. Check your connection and try again.",
+  "retry": "Send again",
+  "close": "Back to the timetable",
+  "demo": "Demo: answers are not saved yet.",
+  "q": [
+   [
+    "Which station do you board at?",
+    [
+     "Baku",
+     "Keshla",
+     "Koroghlu",
+     "Other"
+    ]
+   ],
+   [
+    "Do you find a seat?",
+    [
+     "Always",
+     "Sometimes",
+     "Mostly not"
+    ]
+   ],
+   [
+    "If you could choose your seat in advance for an extra 10 gapik, would you buy it? Standing passengers pay nothing extra.",
+    [
+     "Every time",
+     "Sometimes",
+     "No"
+    ]
+   ],
+   [
+    "If a permanent seat on your usual train cost 5–6 manat a month one way, or 10 manat both ways, would you buy it?",
+    [
+     "Yes",
+     "Maybe",
+     "No"
+    ]
+   ]
+  ]
+ }
+}

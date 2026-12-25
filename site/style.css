@@ -478,3 +478,16 @@ button.adstrip{animation:adFade3 1.25s ease-in-out infinite alternate}
 button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weight:700}
 @keyframes adFade4{0%{color:var(--ink)}100%{color:#cfcfcf}}
 @media(prefers-color-scheme:dark){@keyframes adFade4{0%{color:var(--ink)}100%{color:#555}}}
+
+/* Sorğu pəncərəsi (data/survey.json) */
+.svbox{padding:20px 20px 24px}
+.svs{font:700 17px Inter,sans-serif;color:var(--mute)}
+.adbox h3.svq{font-size:25px;line-height:1.25;margin:8px 44px 18px 0;outline:none}
+.svl{display:grid;gap:12px}
+.svo{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;min-height:60px;padding:14px 18px;border-radius:14px;background:var(--soft);color:var(--ink);font:700 22px/1.3 Inter,sans-serif;text-align:center}
+.svo[aria-pressed=true],.svo:active{background:#1d7a3a;color:#fff}
+@media(hover:hover){.svo:hover{background:#1d7a3a;color:#fff}}
+.svo:focus-visible,.svb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.svf{margin-top:18px}
+.svb{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:10px 14px 10px 0;font:700 18px Inter,sans-serif;color:var(--ink)}
+.adbox p.svn{font-size:17px;margin:6px 0 14px;color:var(--mute)}

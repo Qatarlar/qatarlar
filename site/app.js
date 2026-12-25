@@ -136,6 +136,36 @@ document.addEventListener("click",e=>{const t=e.target.closest("#domapp button")
   else if(d.ist){store.set("dom_my_"+dst.route,d.ist);setTimeout(()=>{try{$("dinfo").scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60)}
   else return;renderDom()});
 
+// Sorğu pəncərəsi: hər sual bir toxunuşla cavablanır, sonda /api/sorgu ünvanına göndərilir (functions/api/sorgu.js → Cloudflare KV).
+// Göndərilən yalnız cavabların nömrələri və dildir; ad, telefon soruşulmur. "Cavab verilib" qeydi telefonun özündə saxlanılır.
+function survey(s,today){
+ const V=typeof SURVEY!=="undefined"?SURVEY:null;
+ if(!V||!V.active||(V.from&&today<V.from)||(V.to&&today>V.to)||store.get("sv_"+V.id,"")==="1")return;
+ const Q=V[L]||V.az,adHtml=s.innerHTML,ans=[];let i=0,sending=false;
+ s.dataset.sv="1";s.innerHTML=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
+ const p=document.createElement("div");p.className="adpanel svpanel";p.hidden=true;p.setAttribute("role","dialog");p.setAttribute("aria-label",Q.lbl);
+ p.innerHTML=`<div class="adbox svbox"><button class="adx" type="button" data-x aria-label="${T.close}">✕</button><div id="svb"></div></div>`;document.body.append(p);
+ const b=p.querySelector("#svb"),shut=()=>{p.hidden=true;try{s.focus({preventScroll:true})}catch(e){}};
+ const done=()=>{store.set("sv_"+V.id,"1");delete s.dataset.sv;s.innerHTML=adHtml};
+ const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
+ const draw=()=>{const q=Q.q[i];
+  b.innerHTML=`<div class="svs">${i+1} / ${Q.q.length}</div><h3 class="svq" tabindex="-1">${esc(q[0])}</h3><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-k="${k}"${ans[i]===k?' aria-pressed="true"':""}>${esc(o)}</button>`).join("")}</div>`
+   +`<div class="svf">${i?`<button class="svb" type="button" data-b>‹ ${esc(Q.back)}</button>`:""}<p class="svn">${esc(Q.note)}</p></div>`;p.querySelector(".adbox").scrollTop=0};
+ const send=()=>{if(sending)return;sending=true;b.innerHTML=`<p class="svn" role="status">…</p>`;
+  fetch("/api/sorgu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:V.id,l:L,a:ans})})
+   .then(r=>{if(r.ok){done();end(Q.thanks,Q.thanks2,["data-x",Q.close])}
+     else if(r.status===503&&/(^|\.)demo\.|^localhost$|^127\./.test(location.hostname))end(Q.thanks,Q.demo,["data-x",Q.close]);
+     else throw 0})
+   .catch(()=>end("⚠",Q.err,["data-s",Q.retry])).then(()=>{sending=false})};
+ s.addEventListener("click",()=>{if(!s.dataset.sv)return;i=0;ans.length=0;draw();p.hidden=false});
+ p.addEventListener("click",e=>{const t=e.target.closest("button");
+  if(e.target===p||(t&&"x"in t.dataset)){shut();return}
+  if(!t)return;
+  if("s"in t.dataset)send();else if("b"in t.dataset){i=Math.max(0,i-1);draw()}
+  else if(t.dataset.k!==undefined){ans[i]=+t.dataset.k;if(++i<Q.q.length)draw();else send()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden)shut()});
+}
+
 // Reklam zolağı və pəncərəsi.
 // ADS.ads: reklamlar (vaxtı keçməmiş və active olanlar, hamısı növbə ilə göstərilir; pullu reklamlar siyahıda birincidir).
 // "own": true — sahibin öz malı. Yalnız öz mallar gedəndə "Reklamınız burada" (ADS.house) da növbəyə qoşulur.
@@ -168,7 +198,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("#domapp button")
   if(img)addEventListener("load",()=>setTimeout(()=>{const pre=new Image();pre.src=CFG.root+img},1500));
   const sec=ADS.seconds||10;document.documentElement.style.setProperty("--adsec",sec+"s");
   let tm=null;const close=()=>{pn.hidden=true;clearTimeout(tm)};
-  s.addEventListener("click",()=>{pn.hidden=false;const bar=$("adbar");bar.parentNode.classList.remove("held");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,sec*1000)});
+  // Sorğu (data/survey.json): aktivdirsə və bu telefondan cavab verilməyibsə, zolaqda reklamın yerinə sorğu görünür; cavabdan sonra adi reklam qayıdır
+  survey(s,today);
+  s.addEventListener("click",()=>{if(s.dataset.sv)return;pn.hidden=false;const bar=$("adbar");bar.parentNode.classList.remove("held");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";clearTimeout(tm);tm=setTimeout(close,sec*1000)});
   pn.addEventListener("click",e=>{if(e.target===pn||e.target.id==="adx")close()});
   // İstifadəçi pəncərəyə toxunanda, sürüşdürəndə və ya üstünə gələndə avtomatik bağlanma dayanır — o özü bağlayana qədər açıq qalır
   const hold=()=>{if(!tm)return;clearTimeout(tm);tm=null;const bar=$("adbar");if(bar)bar.parentNode.classList.add("held")};
