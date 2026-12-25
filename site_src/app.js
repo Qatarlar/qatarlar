@@ -138,15 +138,19 @@ document.addEventListener("click",e=>{const t=e.target.closest("#domapp button")
 
 // Sorğu pəncərəsi: hər sual bir toxunuşla cavablanır, sonda /api/sorgu ünvanına göndərilir (functions/api/sorgu.js → Cloudflare KV).
 // Göndərilən yalnız cavabların nömrələri və dildir; ad, telefon soruşulmur. "Cavab verilib" qeydi telefonun özündə saxlanılır.
+// Sorğu yalnız Abşeron (şəhərətrafı) bölməsindədir: ölkədaxili qatarlarda yer onsuz da biletdə yazılır, orada adi reklam qalır (svFace, render() çağırır).
+var svFace=null;
 function survey(s,today){
  const V=typeof SURVEY!=="undefined"?SURVEY:null;
  if(!V||!V.active||(V.from&&today<V.from)||(V.to&&today>V.to)||store.get("sv_"+V.id,"")==="1")return;
  const Q=V[L]||V.az,adHtml=s.innerHTML,ans=[];let i=0,sending=false,shown=0;
- s.dataset.sv="1";s.innerHTML=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
+ const svHtml=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
+ svFace=dom=>{if(dom===!s.dataset.sv)return;if(dom){delete s.dataset.sv;s.innerHTML=adHtml}else{s.dataset.sv="1";s.innerHTML=svHtml}};
+ svFace(st.region==="dom");
  const p=document.createElement("div");p.className="adpanel svpanel";p.hidden=true;p.setAttribute("role","dialog");p.setAttribute("aria-label",Q.lbl);
  p.innerHTML=`<div class="adbox svbox"><button class="adx" type="button" data-x aria-label="${T.close}">✕</button><div id="svb"></div></div>`;document.body.append(p);
  const b=p.querySelector("#svb"),shut=()=>{p.hidden=true;try{s.focus({preventScroll:true})}catch(e){}};
- const done=()=>{store.set("sv_"+V.id,"1");delete s.dataset.sv;s.innerHTML=adHtml};
+ const done=()=>{store.set("sv_"+V.id,"1");svFace=null;delete s.dataset.sv;s.innerHTML=adHtml};
  const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
  const draw=()=>{const q=Q.q[i];
   b.innerHTML=`<div class="svs">${i+1} / ${Q.q.length}</div><h3 class="svq" tabindex="-1">${esc(q[0])}</h3><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-k="${k}"${ans[i]===k?' aria-pressed="true"':""}>${esc(o)}</button>`).join("")}</div>`
@@ -226,7 +230,7 @@ function render(){
   document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
   fitRegion();  // aktiv ad yağlı olur, en dəyişir — yenidən ölç
   // Ölkədaxili bölmə: qatar kartları səhifənin özündədir (build.py yığır), burada yalnız göstərilir və gizlənir
-  const dom=st.region==="dom";$("dom").hidden=!dom;
+  const dom=st.region==="dom";$("dom").hidden=!dom;if(svFace)svFace(dom);
   for(const el of [document.querySelector(".lines"),document.querySelector(".ctl"),$("gridwrap"),$("info"),document.querySelector("section.tt")])if(el)el.hidden=dom;
   $("notice").hidden=dom||!$("notice").textContent;
   // Reklam zolağı hər iki bölmədə görünür: Abşeronda istiqamətlərin altında, ölkədaxilidə kartların üstündə
