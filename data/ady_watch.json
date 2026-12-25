@@ -1,19 +1,22 @@
 {
  "_qeyd": "Gecə yoxlamasının qeydləri",
- "pending": [],
- "izlenir": [
+ "pending": [
   {
-   "_qeyd": "Hələ tarixi və cədvəli olmayan ADY niyyəti. Dəqiq tarix və ya cədvəl elan olunanda pending-ə keçirilsin və banner yandırılsın.",
-   "found": "2026-12-24",
-   "announced": "2026-11-26, 2026-12-14",
-   "lines": "BXS",
-   "what": "ADY: Xırdalan–Sumqayıt sərnişin qatarları Xırdalan–Biləcəri körpüsünün təmirindən sonra ilin sonuna qədər bərpa olunacaq. Dəqiq tarix və yeni cədvəl açıqlanmayıb. Bərpa olunsa, BXS cədvəllərinə Xırdalandan sonrakı stansiyalar əlavə olunmalı ola bilər.",
+   "found": "2026-12-26",
+   "effective_from": "2026-12-28",
+   "lines": "BXS/BPS",
+   "what": "ADY: 28.12-dən Xırdalan–Sumqayıt sahəsində sərnişin qatarları bərpa olunur; iş günləri Bakı–Xırdalan–Sumqayıt–Bakı reysləri 32-dən 47-yə, Abşeron dairəvi üzrə cəmi 102-dən 116-ya qalxır; Bakı–Pirşağı–Sumqayıt–Bakı cədvəli də 'optimallaşdırılıb'. Mətbuatda yalnız bəzi vaxtlar var (məs. səhər Sumqayıt–Xırdalan–Bakı 06:55, 07:30, 08:35, 10:02; axşam Bakı–Xırdalan–Sumqayıt 16:00, 17:00, 18:25, 18:35, 19:30, 20:20, 20:55), qatar nömrələri və stansiya-stansiya tam cədvəl yoxdur. BXS cədvəllərinə Xırdalandan sonra Sumqayıta qədər stansiyalar əlavə olunmalı ola bilər; BPS vaxtları da dəyişir. Tam cədvəl: ADY saytı / ADY Mobile.",
    "sources": [
-    "https://axar.az/news/toplum/1152817.html",
-    "https://report.az/ru/infrastruktura/azhd-poezda-po-marshrutu-sumgajyt-hyrdalan-baku-zapustyat-do-konca-goda",
-    "https://caliber.az/post/vozobnovlyayut-rabotu-poezda-baku-hyrdalan-sumgajyt-kak-predotvratyat-perepolnennost-vagonov"
-   ]
+    "https://report.az/infrastruktur/xirdalan-sumqayit-xetti-uzre-qatarlarin-hereketi-berpa-olunur-reyslerin-sayi-47-faiz-artirilir",
+    "https://en.apa.az/infrastructure/ady-resumes-train-services-on-suburban-line-with-a-more-daily-operations-photo-544405",
+    "https://news.day.az/azerinews/1883900.html",
+    "https://axar.az/news/toplum/1161798.html",
+    "https://1news.az/en/news/20261225113508303-Train-service-between-Khirdalan-and-Sumgayit-resumes-PHOTO",
+    "https://tezadlar.az/dekabrin-28-den-qatarlar-yeni-qrafikle-isleyecek/"
+   ],
+   "applied": false
   }
  ],
- "last_check": "2026-12-24"
+ "izlenir": [],
+ "last_check": "2026-12-26"
 }

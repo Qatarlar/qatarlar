@@ -1,7 +1,7 @@
 {
  "_qeyd": "Elan zolağı. active: true olsa, cədvəlin üstündə görünür. Məsələn: BXS xətti müvəqqəti dayandırılıb.",
- "active": false,
- "az": "",
- "ru": "",
- "en": ""
+ "active": true,
+ "az": "ADY 28.12-dən Abşeron qatarlarının hərəkət cədvəlini dəyişir: Xırdalan–Sumqayıt qatarları bərpa olunur, Pirşağı xəttinin vaxtları da yenilənir. Saytda vaxtlar yenilənənə qədər ADY-də yoxlayın: ticket.ady.az",
+ "ru": "С 28 декабря АЖД меняет расписание абшеронских поездов: возобновляются поезда Хырдалан–Сумгайыт, меняется время на линии Пиршаги. Пока время на сайте не обновлено, проверяйте на ticket.ady.az",
+ "en": "From 28 December, ADY changes the Absheron train timetable: Khirdalan–Sumgayit trains resume and Pirshagi line times change. Until times here are updated, check ticket.ady.az"
 }
