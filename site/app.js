@@ -141,7 +141,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("#domapp button")
 function survey(s,today){
  const V=typeof SURVEY!=="undefined"?SURVEY:null;
  if(!V||!V.active||(V.from&&today<V.from)||(V.to&&today>V.to)||store.get("sv_"+V.id,"")==="1")return;
- const Q=V[L]||V.az,adHtml=s.innerHTML,ans=[];let i=0,sending=false;
+ const Q=V[L]||V.az,adHtml=s.innerHTML,ans=[];let i=0,sending=false,shown=0;
  s.dataset.sv="1";s.innerHTML=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
  const p=document.createElement("div");p.className="adpanel svpanel";p.hidden=true;p.setAttribute("role","dialog");p.setAttribute("aria-label",Q.lbl);
  p.innerHTML=`<div class="adbox svbox"><button class="adx" type="button" data-x aria-label="${T.close}">✕</button><div id="svb"></div></div>`;document.body.append(p);
@@ -150,7 +150,7 @@ function survey(s,today){
  const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
  const draw=()=>{const q=Q.q[i];
   b.innerHTML=`<div class="svs">${i+1} / ${Q.q.length}</div><h3 class="svq" tabindex="-1">${esc(q[0])}</h3><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-k="${k}"${ans[i]===k?' aria-pressed="true"':""}>${esc(o)}</button>`).join("")}</div>`
-   +`<div class="svf">${i?`<button class="svb" type="button" data-b>‹ ${esc(Q.back)}</button>`:""}<p class="svn">${esc(Q.note)}</p></div>`;p.querySelector(".adbox").scrollTop=0};
+   +`<div class="svf">${i?`<button class="svb" type="button" data-b>‹ ${esc(Q.back)}</button>`:""}<p class="svn">${esc(Q.note)}</p></div>`;p.querySelector(".adbox").scrollTop=0;shown=Date.now()};
  const send=()=>{if(sending)return;sending=true;b.innerHTML=`<p class="svn" role="status">…</p>`;
   fetch("/api/sorgu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:V.id,l:L,a:ans})})
    .then(r=>{if(r.ok){done();end(Q.thanks,Q.thanks2,["data-x",Q.close])}
@@ -162,7 +162,8 @@ function survey(s,today){
   if(e.target===p||(t&&"x"in t.dataset)){shut();return}
   if(!t)return;
   if("s"in t.dataset)send();else if("b"in t.dataset){i=Math.max(0,i-1);draw()}
-  else if(t.dataset.k!==undefined){ans[i]=+t.dataset.k;if(++i<Q.q.length)draw();else send()}});
+  else if(t.dataset.k!==undefined){if(Date.now()-shown<350)return; // iki dəfə tez toxunanda növbəti sual səhvən cavablanmasın
+   ans[i]=+t.dataset.k;if(++i<Q.q.length)draw();else send()}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden)shut()});
 }
 
