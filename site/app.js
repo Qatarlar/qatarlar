@@ -35,7 +35,8 @@ const T={
 }[L];
 const f=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const N=s=>(NAMES[L]&&NAMES[L][s])||s;
-const FAR={BPS:"Sumqayıt",BXS:"Xırdalan"};
+// 28.12.2026: ADY Xırdalan–Sumqayıt qatarlarını bərpa edir — BXS xəttinin sonu cədvəldən götürülür (Xırdalan və ya Sumqayıt)
+const FAR={BPS:"Sumqayıt",BXS:(s=>s[s.length-1])(DATA.BXS_work_fromBaku.s)};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -206,7 +207,7 @@ function render(){
   // 24.12.2026 (Fəxrəddin müəllimin istəyi): Ölkədaxili bölməsi ilə simmetrik — 2 sətir, hər sətirdə xəttin iki istiqaməti:
   // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan → Sumqayıt | Sumqayıt → Xırdalan → Bakı".
   // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
-  const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut nəzəri cəhətdən Sumqayıta qədərdir (qatarlar hazırda Xırdalanda bitir)
+  const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut Sumqayıta qədərdir (ADY 28.12.2026-dən Xırdalan–Sumqayıt qatarlarını bərpa edir)
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
     return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
   eqRows($("dirs"));
