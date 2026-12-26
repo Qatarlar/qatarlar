@@ -75,6 +75,21 @@ SLUG = {"Bakı": "baki", "Keşlə": "kesle", "Koroğlu": "koroglu", "Bakıxanov"
         "Görədil": "goredil", "Novxanı": "novxani", "Sumqayıt": "sumqayit", "Dərnəgül": "dernegul",
         "Biləcəri": "bileceri", "Xırdalan": "xirdalan"}
 FAR = {"BPS": "Sumqayıt", "BXS": "Xırdalan"}
+VIA = {"BPS": "Pirşağı", "BXS": "Xırdalan"}
+
+
+def set_bxs_end(sched):
+    """28.12.2026: ADY Xırdalan–Sumqayıt qatarlarını bərpa edir (Fəxrəddin müəllimin istəyi: xəttin adı "Bakı–Xırdalan–Sumqayıt").
+    Xəttin sonu və adı cədvəldən götürülür: BXS cədvəli Xırdalanda bitirsə — "Bakı–Xırdalan", Sumqayıtda bitirsə — "Bakı–Xırdalan–Sumqayıt".
+    Belə ki, data/schedule.json dəyişəndə ad da özü dəyişir."""
+    far = sched["BXS_work_fromBaku"]["s"][-1]
+    FAR["BXS"] = far
+    if far == "Xırdalan":
+        return
+    for L in LANGS:
+        b, x, f = N("Bakı", L), N("Xırdalan", L), N(far, L)
+        TX[L]["bxs"] = f"{b}–{x}–{f}"
+        TX[L]["home_desc"] = TX[L]["home_desc"].replace(f"{b} – {x}.", f"{b} – {x} – {f}.")
 
 TX = {
  "az": dict(site="Qatarlar", tag="Elektrik qatarlarının hərəkət cədvəli",
@@ -225,7 +240,11 @@ def timetable(sched, s, L):
             S = sched[f"{ln}_work_{d}"]["s"]
             if s == S[-1]:
                 continue
-            a, b = (N("Bakı", L), N(FAR[ln], L)) if d == "fromBaku" else (N(FAR[ln], L), N("Bakı", L))
+            p = ["Bakı", FAR[ln]] if d == "fromBaku" else [FAR[ln], "Bakı"]
+            # Hər iki xətt Sumqayıtda bitəndə (Bakı, Sumqayıt səhifələri) istiqamətlər eyni adlanmasın: "Bakı → Xırdalan → Sumqayıt"
+            if FAR["BPS"] == FAR["BXS"] and len(lines_of(sched, s)) > 1:
+                p.insert(1, VIA[ln])
+            a, b = " → ".join(N(x, L) for x in p[:-1]), N(p[-1], L)
             h.append(f"<h3>{e(X['dir_h'].format(a=a, b=b))}</h3>")
             for dt, lab in (("work", X["work"]), ("nonwork", X["non"])):
                 tl = times_list(sched[f"{ln}_{dt}_{d}"], s, L)
@@ -256,7 +275,10 @@ def page(sched, L, station, root, ver, updated, inter=None, dom=False):
         title, desc = X["dom_title"].format(r=rr), X["dom_desc"].format(r=rr)
         body = f"<h2>{X['stations']}</h2><p>{e(X['intro'])}</p>\n{station_links(sched, root, L)}"
     elif station:
-        dirs = sorted({x for ln in lines_of(sched, station) for x in ("Bakı", FAR[ln]) if x != station}, key=lambda x: x != "Bakı")
+        dirs = {x for ln in lines_of(sched, station) for x in ("Bakı", FAR[ln]) if x != station}
+        if station == "Bakı":  # Bakı səhifəsinin başlığında Xırdalan qalsın (BXS Sumqayıtda bitəndə də)
+            dirs.add("Xırdalan")
+        dirs = sorted(dirs, key=lambda x: (x != "Bakı", x != "Sumqayıt", x))  # sabit sıra (əvvəl set sırası hər qurulmada dəyişə bilirdi)
         d = f" {X['and_']} ".join(N(x, L) for x in dirs)
         title, desc = X["st_title"].format(s=N(station, L), d=d), X["st_desc"].format(s=N(station, L), d=d)
         h2 = X["h_st"].format(s=N(station, L))
@@ -344,7 +366,8 @@ def icons():
 
 def main():
     sched = json.loads((DATA / "schedule.json").read_text("utf-8"))
-    hol = json.loads((DATA / "holidays.json").read_text("utf-8"))["days"]
+    set_bxs_end(sched)
+    hol =json.loads((DATA / "holidays.json").read_text("utf-8"))["days"]
     status = json.loads((DATA / "status.json").read_text("utf-8")) if (DATA / "status.json").exists() else {}
     upd = status.get("changed_at") or status.get("checked_at") or datetime.date.today().isoformat()
     y, m, d = upd[:10].split("-")

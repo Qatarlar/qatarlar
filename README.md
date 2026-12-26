@@ -1,6 +1,6 @@
 # Qatarlar.az
 
-Abşeron elektrik qatarlarının hərəkət cədvəli: BPS (Bakı – Pirşağı – Sumqayıt) və BXS (Bakı – Xırdalan).
+Abşeron elektrik qatarlarının hərəkət cədvəli: BPS (Bakı – Pirşağı – Sumqayıt) və BXS (Bakı – Xırdalan – Sumqayıt; 28.12.2026-dən Sumqayıta qədər, ondan əvvəl Xırdalanda bitir).
 Sayt Azərbaycan, rus və ingilis dillərindədir, telefonda proqram kimi işləyir. Bu, ADY-nin rəsmi saytı deyil.
 
 ## Qovluqlar
