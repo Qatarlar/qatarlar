@@ -83,8 +83,19 @@ function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll
   g.classList.add("meas");const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;const st=[];
   for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3)st.push(bs[i],bs[i+1])}
   g.classList.remove("meas");st.forEach(b=>b.classList.add("stack"))}
-addEventListener("resize",()=>{eqRows($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{eqRows($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
+// 28.12.2026 (Fəxrəddin müəllim): Abşeron istiqamət düymələri 3 sətir OLMASIN — ən çoxu 2 sətir.
+// Yazı sözlərin arasından təbii bölünür ("Bakı → PİRŞAĞI →" / "Sumqayıt" və ya "Sumqayıt →" / "PİRŞAĞI → Bakı").
+// Hansısa düymə 3 sətrə düşürsə, 4 düymənin bütün yazısı EYNİ nisbətdə kiçilir (PİRŞAĞI, XIRDALAN yenə 1/4 iri qalır).
+// Cütdə biri 1, o biri 2 sətirdirsə, 1 sətirlik düymə də birinci stansiyadan sonra bölünür (class "brk") — cüt simmetrik qalır.
+// Ölçü yağlı yazı ilə götürülür (class "meas"), ona görə hansı düymə basılsa da, ölçü dəyişmir.
+function fitDirs(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];
+  bs.forEach(b=>b.classList.remove("brk"));g.style.setProperty("--k","1");g.classList.add("meas");
+  const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;let k=1;
+  while(k>0.5&&bs.some(b=>lines(b)>2)){k=Math.round((k-0.02)*100)/100;g.style.setProperty("--k",String(k))}
+  g.classList.remove("meas");  // cütün simmetriyası əsl görünüşə görə (basılmış düymə yağlı, qonşusu adi)
+  const n=bs.map(lines);for(let i=0;i+1<bs.length;i+=2)if(n[i]!==n[i+1])bs[n[i]<n[i+1]?i:i+1].classList.add("brk")}
+addEventListener("resize",()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 function absT(ts){let add=0,prev=-1;return ts.map(x=>{if(!x)return null;let m=toMin(x)+add;if(m<prev){add+=1440;m+=1440}prev=m;return m})}
 const dRuns=(days,date)=>days==="daily"||autoType(date)===days;
 const dAdd=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
@@ -208,9 +219,12 @@ function render(){
   // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan → Sumqayıt | Sumqayıt → Xırdalan → Bakı".
   // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
   const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut Sumqayıta qədərdir (ADY 28.12.2026-dən Xırdalan–Sumqayıt qatarlarını bərpa edir)
+  // 28.12.2026 (Fəxrəddin müəllimin istəyi): aradakı stansiya (PİRŞAĞI, XIRDALAN) nəzərə çarpsın — BÖYÜK hərflərlə və 1/4 iri (.vn).
+  // Azərbaycan dilində i → İ (JS-in adi toUpperCase-i "PIRŞAĞI" yazardı).
+  const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
-    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
-  eqRows($("dirs"));
+    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${i===1?`<span class="vn">${esc(UP(x))}</span>`:esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
+  fitDirs($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
 
