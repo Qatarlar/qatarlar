@@ -15,7 +15,7 @@
     "https://1news.az/en/news/20261225113508303-Train-service-between-Khirdalan-and-Sumgayit-resumes-PHOTO",
     "https://tezadlar.az/dekabrin-28-den-qatarlar-yeni-qrafikle-isleyecek/"
    ],
-   "applied": false,
+   "applied": true,
    "tables_ready": true,
    "_qeyd": "26.12: Fəxrəddin müəllim ADY-nin rəsmi PDF-inin 6 səhifəsinin ekran şəklini göndərdi. Cədvəllər oradan köçürülüb və yoxlanılıb (qatar sayı PDF başlıqları ilə eyni, vaxtlar artır, stansiyalararası müddətlər ardıcıl). 28.12-də (əvvəl yox) 'new_tables' data/schedule.json-a olduğu kimi yazılsın (açar sırası eyni, indent=1), applied=true, banner söndürülsün.",
    "new_tables": {
@@ -2190,5 +2190,5 @@
   }
  ],
  "izlenir": [],
- "last_check": "2026-12-26"
+ "last_check": "2026-12-28"
 }
