@@ -85,7 +85,7 @@ function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll
   g.classList.remove("meas");st.forEach(b=>b.classList.add("stack"))}
 // 28.12.2026 (Fəxrəddin müəllim): Abşeron istiqamət düymələri 3 sətir OLMASIN — ən çoxu 2 sətir.
 // Yazı sözlərin arasından təbii bölünür ("Bakı → PİRŞAĞI →" / "Sumqayıt" və ya "Sumqayıt →" / "PİRŞAĞI → Bakı").
-// Hansısa düymə 3 sətrə düşürsə, 4 düymənin bütün yazısı EYNİ nisbətdə kiçilir (PİRŞAĞI, XIRDALAN yenə 1/4 iri qalır).
+// Hansısa düymə 3 sətrə düşürsə, 4 düymənin bütün yazısı EYNİ nisbətdə kiçilir.
 // Cütdə biri 1, o biri 2 sətirdirsə, 1 sətirlik düymə də birinci stansiyadan sonra bölünür (class "brk") — cüt simmetrik qalır.
 // Ölçü yağlı yazı ilə götürülür (class "meas"), ona görə hansı düymə basılsa da, ölçü dəyişmir.
 function fitDirs(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];
@@ -256,7 +256,7 @@ function render(){
   // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan → Sumqayıt | Sumqayıt → Xırdalan → Bakı".
   // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
   const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut Sumqayıta qədərdir (ADY 28.12.2026-dən Xırdalan–Sumqayıt qatarlarını bərpa edir)
-  // 28.12.2026 (Fəxrəddin müəllimin istəyi): aradakı stansiya (PİRŞAĞI, XIRDALAN) nəzərə çarpsın — BÖYÜK hərflərlə və 1/4 iri (.vn).
+  // 28.12.2026 (Fəxrəddin müəllimin istəyi): aradakı stansiya (PİRŞAĞI, XIRDALAN) nəzərə çarpsın — BÖYÜK hərflərlə (.vn); 1/4 iriləşdirmə sınandı və götürüldü.
   // Azərbaycan dilində i → İ (JS-in adi toUpperCase-i "PIRŞAĞI" yazardı).
   const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
