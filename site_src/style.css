@@ -478,3 +478,9 @@ button.adstrip{animation:adFade3 1.25s ease-in-out infinite alternate}
 button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weight:700}
 @keyframes adFade4{0%{color:var(--ink)}100%{color:#cfcfcf}}
 @media(prefers-color-scheme:dark){@keyframes adFade4{0%{color:var(--ink)}100%{color:#555}}}
+/* 28.12.2026 (Fəxrəddin müəllimin istəyi): istiqamət düymələrində aradakı stansiya — PİRŞAĞI, XIRDALAN — böyük hərflərlə və 1/4 iri
+   (sərnişinlərin çoxu azərbaycandillidir; 1/8 və iriləşdirməsiz variantlar da sınandı). 2 sətrə sığmasa, bütün yazı nisbətlə kiçilir (fitDirs) */
+.dgrid .dbtn .vn{font-size:1.25em;line-height:1}
+/* 28.12.2026: Abşeron istiqamət düymələri ən çoxu 2 sətir — sığmasa, yazı nisbətlə kiçilir (app.js fitDirs, --k) */
+#dirs .dbtn .lbl{font-size:calc(var(--k,1)*1em)}
+#dirs .dbtn.brk .stp:first-child{display:block}
