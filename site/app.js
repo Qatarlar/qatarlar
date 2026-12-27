@@ -245,8 +245,11 @@ function render(){
   // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan → Sumqayıt | Sumqayıt → Xırdalan → Bakı".
   // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
   const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut Sumqayıta qədərdir (ADY 28.12.2026-dən Xırdalan–Sumqayıt qatarlarını bərpa edir)
+  // 28.12.2026 (Fəxrəddin müəllimin istəyi): aradakı stansiya (PİRŞAĞI, XIRDALAN) nəzərə çarpsın — BÖYÜK hərflərlə və 1/4 iri (.vn).
+  // Azərbaycan dilində i → İ (JS-in adi toUpperCase-i "PIRŞAĞI" yazardı).
+  const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
-    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
+    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${i===1?`<span class="vn">${esc(UP(x))}</span>`:esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
   eqRows($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
