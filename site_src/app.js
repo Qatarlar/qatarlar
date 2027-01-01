@@ -42,7 +42,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const bakuNow=()=>new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Baku"}));
+// 01.01.2027 (iPhone): Bakı vaxtı mətn kimi yazılıb yenidən oxunmur — Safari-nin bəzi versiyaları "1/1/2027, 12:10:00 PM" mətnini
+// oxuya bilmir ("Invalid Date") və saat, növbəti qatar, geri sayım işləmir. İndi vaxt hissə-hissə rəqəmlərlə yığılır (hər brauzerdə eyni).
+const BAKU_FMT=(()=>{try{return new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Baku",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric",hourCycle:"h23"})}catch(e){return null}})();
+const bakuNow=()=>{const n=new Date();
+  if(BAKU_FMT)try{const p={};for(const x of BAKU_FMT.formatToParts(n))p[x.type]=+x.value;
+    const d=new Date(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second);if(!isNaN(d))return d}catch(e){}
+  return new Date(n.getTime()+n.getTimezoneOffset()*60000+4*3600000)};  // ehtiyat: Bakı = UTC+4, yay vaxtı yoxdur
 const autoType=d=>{const w=d.getDay();return(w===0||w===6||HOLIDAYS.includes(ymd(d)))?"nonwork":"work"};
 const toMin=t=>{const[h,m]=t.split(":");return +h*60+ +m};
 const dur=m=>m<60?m+" "+T.min:Math.floor(m/60)+" "+T.hr+(m%60?" "+(m%60)+" "+T.min:"");
