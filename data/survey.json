@@ -45,8 +45,8 @@
    [
     "Daimi getdiyiniz qatarda daimi yer bir tərəfə ayda 5 manat, hər iki tərəfə 8 manat olsa, alardınızmı?",
     [
-     "hə, hər iki tərəfə",
-     "hə, bir tərəfə",
+     "hər iki tərəfə",
+     "bir tərəfə",
      "yox"
     ]
    ]
@@ -93,8 +93,8 @@
    [
     "Если бы постоянное место в вашем обычном поезде стоило 5 манатов в месяц в одну сторону и 8 манатов в обе стороны, вы бы купили?",
     [
-     "да, в обе стороны",
-     "да, в одну сторону",
+     "в обе стороны",
+     "в одну",
      "нет"
     ]
    ]
@@ -141,8 +141,8 @@
    [
     "If a permanent seat on your usual train cost 5 manat a month one way, or 8 manat both ways, would you buy it?",
     [
-     "yes, both ways",
-     "yes, one way",
+     "both ways",
+     "one way",
      "no"
     ]
    ]
