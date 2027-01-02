@@ -539,3 +539,5 @@ button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weigh
 #info .ar{font-size:14.5px}
 @media(max-width:370px){html:not([lang=az]) #info .tr>button{gap:8px}html:not([lang=az]) #info .info2{font-size:14px}html:not([lang=az]) #info .ar{font-size:13.5px}}
 @media(max-width:340px){#info .tr>button{padding:6px 10px;gap:8px}#info .info2{font-size:14px}#info .ar{font-size:13px}html:not([lang=az]) #info .info2{font-size:13px}html:not([lang=az]) #info .ar{font-size:12.5px}}
+/* 02.01.2027: reklam söndürülüb, zolaqda yalnız sorğu — ölkədaxili bölmədə gizlənir */
+.adstrip[hidden]{display:none}

@@ -157,18 +157,19 @@ document.addEventListener("click",e=>{const t=e.target.closest("#domapp button")
 // Sorğu pəncərəsi: hər sual bir toxunuşla cavablanır, sonda /api/sorgu ünvanına göndərilir (functions/api/sorgu.js → Cloudflare KV).
 // Göndərilən yalnız cavabların nömrələri və dildir; ad, telefon soruşulmur. "Cavab verilib" qeydi telefonun özündə saxlanılır.
 // Sorğu yalnız Abşeron (şəhərətrafı) bölməsindədir: ölkədaxili qatarlarda yer onsuz da biletdə yazılır, orada adi reklam qalır (svFace, render() çağırır).
+// 02.01.2027: reklam söndürülübsə (data/ads.json "active": false), zolaq yalnız sorğu üçün çəkilir (only): ölkədaxilidə gizlənir, cavab veriləndən sonra yığışdırılır.
 var svFace=null;
+const svLive=today=>{const V=typeof SURVEY!=="undefined"?SURVEY:null;return!!V&&!!V.active&&!(V.from&&today<V.from)&&!(V.to&&today>V.to)&&store.get("sv_"+V.id,"")!=="1"};
 function survey(s,today){
- const V=typeof SURVEY!=="undefined"?SURVEY:null;
- if(!V||!V.active||(V.from&&today<V.from)||(V.to&&today>V.to)||store.get("sv_"+V.id,"")==="1")return;
- const Q=V[L]||V.az,adHtml=s.innerHTML,ans=[];let i=0,sending=false,shown=0;
+ if(!svLive(today))return;const V=SURVEY;
+ const Q=V[L]||V.az,adHtml=s.innerHTML,only=!adHtml,ans=[];let i=0,sending=false,shown=0;
  const svHtml=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
- svFace=dom=>{if(dom===!s.dataset.sv)return;if(dom){delete s.dataset.sv;s.innerHTML=adHtml}else{s.dataset.sv="1";s.innerHTML=svHtml}};
+ svFace=dom=>{if(only){s.hidden=dom;s.dataset.sv="1";if(!s.innerHTML)s.innerHTML=svHtml;return}if(dom===!s.dataset.sv)return;if(dom){delete s.dataset.sv;s.innerHTML=adHtml}else{s.dataset.sv="1";s.innerHTML=svHtml}};
  svFace(st.region==="dom");
  const p=document.createElement("div");p.className="adpanel svpanel";p.hidden=true;p.setAttribute("role","dialog");p.setAttribute("aria-label",Q.lbl);
  p.innerHTML=`<div class="adbox svbox"><button class="adx" type="button" data-x aria-label="${T.close}">✕</button><div id="svb"></div></div>`;document.body.append(p);
  const b=p.querySelector("#svb"),shut=()=>{p.hidden=true;try{s.focus({preventScroll:true})}catch(e){}};
- const done=()=>{store.set("sv_"+V.id,"1");svFace=null;delete s.dataset.sv;s.innerHTML=adHtml};
+ const done=()=>{store.set("sv_"+V.id,"1");svFace=null;if(only){s.remove();return}delete s.dataset.sv;s.innerHTML=adHtml};
  const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
  const draw=()=>{const q=Q.q[i];
   b.innerHTML=`<div class="svs">${i+1} / ${Q.q.length}</div><h3 class="svq" tabindex="-1">${esc(q[0])}</h3><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-k="${k}"${ans[i]===k?' aria-pressed="true"':""}>${esc(o)}</button>`).join("")}</div>`
@@ -229,6 +230,7 @@ function survey(s,today){
   const hold=()=>{if(!tm)return;clearTimeout(tm);tm=null;const bar=$("adbar");if(bar)bar.parentNode.classList.add("held")};
   const box=pn.querySelector(".adbox");["pointerdown","touchstart","wheel","scroll","focusin","mouseenter"].forEach(ev=>box.addEventListener(ev,hold,{passive:true}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")close()})}
+ else if(svLive(today)){const s=document.createElement("button");s.className="adstrip";s.id="adstrip";s.type="button";$("dirs").after(s);survey(s,today)}
  const nt=(typeof NOTICE!=="undefined"&&NOTICE.active)?(NOTICE[L]||NOTICE.az):"";
  if(nt){$("notice").textContent=nt;$("notice").hidden=false}}
 
