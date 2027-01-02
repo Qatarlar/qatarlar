@@ -496,15 +496,18 @@ button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weigh
 #dirs{row-gap:6px;margin-bottom:8px}
 #dirs .dln{all:unset;cursor:pointer;box-sizing:border-box;grid-column:1/-1;min-width:0;text-align:center;white-space:nowrap;color:#8a8a8a;
   font:400 16px/1.2 "Inter Tight",sans-serif;--f:clamp(18px,5.9vw,25px)}
-#dirs .dbtn+.dln{margin-top:10px}
+#dirs .drow+.dln{margin-top:10px}
+#dirs .drow{grid-column:1/-1;display:flex;gap:8px;min-width:0}
 #dirs .dln[aria-pressed=true]{color:#1d7a3a;font-weight:800}
 #dirs.meas .dln{font-weight:800}
 #dirs .dln .vn{font-size:1.18em}
 #dirs .dln:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
-#dirs .dbtn{min-height:46px;white-space:nowrap;--f:clamp(18px,5.8vw,25px)}
+/* Çərçivə nazik (2px → 1px, "ABŞERON ⇄ ÖLKƏDAXİLİ" çərçivəsi kimi); seçilmiş istiqamət — yağlı QIRMIZI (xəttin adı yaşıl qalır), eni sözə görə */
+#dirs .dbtn{flex:1 0 auto;min-width:0;min-height:50px;padding:0;border-width:1px;white-space:nowrap;--f:clamp(20px,6.9vw,27px)}
+#dirs .dbtn[aria-pressed=true]{color:var(--red);border-color:var(--red)}
 #dirs .lbl{display:inline-block;flex:none;font-size:calc(var(--f)*var(--k,1));line-height:1.15}  /* flex:none — yazı sıxılmasın, fitDirs əsl enini ölçsün */
-/* 02.01.2027: seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür (hər dəfə 1 saniyə), sonra sabit yaşıl qalır (class "blink" — app.js, render()).
-   Yaşıl çərçivə sabitdir ki, yazı solanda da hansının seçildiyi görünsün. Telefonda "animasiyaları azalt" açıqdırsa, yanıb-sönmür */
+/* 02.01.2027: seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür (hər dəfə 1 saniyə), sonra sabit qalır (class "blink" — app.js, render()).
+   Çərçivə sabitdir ki, yazı solanda da hansının seçildiyi görünsün. Telefonda "animasiyaları azalt" açıqdırsa, yanıb-sönmür */
 #dirs .dbtn.blink .lbl{animation:dirBlink .5s ease-in-out 6 alternate}
 @keyframes dirBlink{0%{opacity:1}100%{opacity:.2}}
 @media(prefers-reduced-motion:reduce){#dirs .dbtn.blink .lbl{animation:none}}

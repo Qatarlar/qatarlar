@@ -89,12 +89,15 @@ function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll
   g.classList.add("meas");const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;const st=[];
   for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3)st.push(bs[i],bs[i+1])}
   g.classList.remove("meas");st.forEach(b=>b.classList.add("stack"))}
-// 02.01.2027: Abşeron — xəttin adı da, istiqamət düyməsi də həmişə BİR sətirdir. Dar ekranda sığmasa, iki ad öz aralarında,
-// dörd düymə öz aralarında EYNİ nisbətdə kiçilir (--k). Ölçü yağlı yazı ilə götürülür (class "meas") — basılanda yazı tullanmır.
-function fitDirs(g){if(!g||!g.offsetParent)return;g.classList.add("meas");
-  for(const [sel,pad] of [[".dln",4],[".dbtn",16]]){const bs=[...g.querySelectorAll(sel)],set=k=>bs.forEach(b=>b.style.setProperty("--k",String(k)));let k=1;set(k);
-    while(k>0.5&&bs.some(b=>b.querySelector(".lbl").offsetWidth>b.clientWidth-pad)){k=Math.round((k-0.02)*100)/100;set(k)}}
-  g.classList.remove("meas")}
+// 02.01.2027: Abşeron — xəttin adı da, istiqamət düyməsi də həmişə BİR sətirdir. Düymənin eni sözün uzunluğuna görədir ("Bakıdan" dar, "Sumqayıtdan" enli) —
+// yazı daha iri yerləşir. Dar ekranda sığmasa, iki ad öz aralarında, dörd düymə öz aralarında EYNİ nisbətdə kiçilir (--k).
+// Ölçü yağlı yazı ilə götürülür (class "meas") — basılanda nə yazı, nə də düymənin eni tullanır.
+function fitDirs(g){if(!g||!g.offsetParent)return;const PAD=9,w=b=>b.querySelector(".lbl").getBoundingClientRect().width;
+  const fit=(bs,big)=>{const set=k=>bs.forEach(b=>b.style.setProperty("--k",String(k)));let k=1;set(k);while(k>0.5&&big()){k=Math.round((k-0.01)*100)/100;set(k)}};
+  const nm=[...g.querySelectorAll(".dln")],rows=[...g.querySelectorAll(".drow")],bt=[...g.querySelectorAll(".dbtn")];g.classList.add("meas");
+  fit(nm,()=>nm.some(b=>w(b)>b.clientWidth-4));
+  fit(bt,()=>rows.some(r=>[...r.children].reduce((t,b)=>t+w(b)+2*PAD+2,8)>r.clientWidth));
+  bt.forEach(b=>b.style.flexBasis=Math.ceil(w(b)+2*PAD+2)+"px");g.classList.remove("meas")}
 addEventListener("resize",()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 function absT(ts){let add=0,prev=-1;return ts.map(x=>{if(!x)return null;let m=toMin(x)+add;if(m<prev){add+=1440;m+=1440}prev=m;return m})}
@@ -239,7 +242,7 @@ function trainsAt(tb,si){const S=tb.s;
     return{no:r[0],t,m:toMin(t),times,from:S[first],to:S[last],end:times[last],firstI:first,lastI:last,skips:idx.length<last-first+1}
   }).filter(x=>x&&x.lastI>si).sort((a,b)=>a.m-b.m)}
 
-// 02.01.2027 (Fəxrəddin müəllim): seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür, sonra sabit yaşıl qalır — səhifə açılanda və xətt və ya istiqamət basılanda.
+// 02.01.2027 (Fəxrəddin müəllim): seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür, sonra sabit qalır — səhifə açılanda və xətt və ya istiqamət basılanda.
 // Başqa səbəbdən yenidən çəkiləndə (dəqiqə dəyişəndə, stansiya seçiləndə) yanıb-sönmür.
 var dirBlink=true;
 function render(){
@@ -262,8 +265,8 @@ function render(){
   const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
   $("dirs").innerHTML=[["BPS","Pirşağı"],["BXS","Xırdalan"]].map(([l,s])=>{const full=[N("Bakı"),N(s),N("Sumqayıt")].join(" – ");
     return`<button class="dln" type="button" data-line="${l}" aria-pressed="${st.line===l}" aria-label="${esc(full)}"><span class="lbl">${esc(N("Bakı"))} – <span class="vn">${esc(UP(N(s)))}</span> – ${esc(N("Sumqayıt"))}</span></button>`
-     +[["fromBaku",T.fromB],["toBaku",T.fromS]].map(([v,w])=>{const on=st.line===l&&st.dir===v;
-      return`<button class="pill dbtn${on&&dirBlink?" blink":""}" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${on}" aria-label="${esc(w+" ("+full+")")}"><span class="lbl">${esc(w)}&nbsp;→</span></button>`}).join("")}).join("");
+     +`<div class="drow">`+[["fromBaku",T.fromB],["toBaku",T.fromS]].map(([v,w])=>{const on=st.line===l&&st.dir===v;
+      return`<button class="pill dbtn${on&&dirBlink?" blink":""}" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${on}" aria-label="${esc(w+" ("+full+")")}"><span class="lbl">${esc(w)}&nbsp;→</span></button>`}).join("")+"</div>"}).join("");
   dirBlink=false;fitDirs($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
