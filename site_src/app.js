@@ -89,12 +89,11 @@ function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll
   g.classList.add("meas");const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;const st=[];
   for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3)st.push(bs[i],bs[i+1])}
   g.classList.remove("meas");st.forEach(b=>b.classList.add("stack"))}
-// 02.01.2027 (Fəxrəddin müəllim): Abşeron düymələrində hər düymə BİR sətirdir ("PİRŞAĞI", "Bakıdan →").
-// Dar ekranda sığmasa, həmin sətirdəki iki düymənin yazısı EYNİ nisbətdə kiçilir (--k) — cüt simmetrik qalır.
-// Ölçü yağlı yazı ilə götürülür (class "meas"), ona görə hansı düymə basılsa da, ölçü dəyişmir.
-function fitDirs(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];g.classList.add("meas");
-  for(let i=0;i+1<bs.length;i+=2){const two=[bs[i],bs[i+1]],set=k=>two.forEach(b=>b.style.setProperty("--k",String(k)));let k=1;set(k);
-    while(k>0.5&&two.some(b=>b.querySelector(".lbl").offsetWidth>b.clientWidth-16)){k=Math.round((k-0.02)*100)/100;set(k)}}
+// 02.01.2027: Abşeron — xəttin adı da, istiqamət düyməsi də həmişə BİR sətirdir. Dar ekranda sığmasa, iki ad öz aralarında,
+// dörd düymə öz aralarında EYNİ nisbətdə kiçilir (--k). Ölçü yağlı yazı ilə götürülür (class "meas") — basılanda yazı tullanmır.
+function fitDirs(g){if(!g||!g.offsetParent)return;g.classList.add("meas");
+  for(const [sel,pad] of [[".dln",4],[".dbtn",16]]){const bs=[...g.querySelectorAll(sel)],set=k=>bs.forEach(b=>b.style.setProperty("--k",String(k)));let k=1;set(k);
+    while(k>0.5&&bs.some(b=>b.querySelector(".lbl").offsetWidth>b.clientWidth-pad)){k=Math.round((k-0.02)*100)/100;set(k)}}
   g.classList.remove("meas")}
 addEventListener("resize",()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
@@ -240,9 +239,9 @@ function trainsAt(tb,si){const S=tb.s;
     return{no:r[0],t,m:toMin(t),times,from:S[first],to:S[last],end:times[last],firstI:first,lastI:last,skips:idx.length<last-first+1}
   }).filter(x=>x&&x.lastI>si).sort((a,b)=>a.m-b.m)}
 
-// 02.01.2027 (Fəxrəddin müəllim): seçilmiş söz 3 dəfə yanıb-sönür, sonra sabit yaşıl qalır — səhifə açılanda ikisi də (qatar və istiqamət), sonra yalnız basılan.
+// 02.01.2027 (Fəxrəddin müəllim): seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür, sonra sabit yaşıl qalır — səhifə açılanda və xətt və ya istiqamət basılanda.
 // Başqa səbəbdən yenidən çəkiləndə (dəqiqə dəyişəndə, stansiya seçiləndə) yanıb-sönmür.
-var dirBlink={line:true,dir:true};
+var dirBlink=true;
 function render(){
   document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
   fitRegion();  // aktiv ad yağlı olur, en dəyişir — yenidən ölç
@@ -257,15 +256,15 @@ function render(){
   if(dom){renderDom();return}
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
   // 24.12.2026 (Fəxrəddin müəllimin istəyi): Ölkədaxili bölməsi ilə simmetrik — 2 sətir, hər sətirdə xəttin iki istiqaməti:
-  // 02.01.2027 (Fəxrəddin müəllimin qərarı): iki sətir, hər düymədə bir söz — yuxarıda qatarın adı (PİRŞAĞI | XIRDALAN),
-  // aşağıda istiqamət (Bakıdan → | Sumqayıtdan →). Əvvəl 4 düymənin hər birində bütün yol yazılırdı ("Bakı → PİRŞAĞI → Sumqayıt").
+  // 02.01.2027 (Fəxrəddin müəllimin seçimi, 1-ci variant): hər xəttin TAM adı ayrıca sətirdə, iri ("Bakı – PİRŞAĞI – Sumqayıt" — şəhərə yeni gələn
+  // və ya xarici vətəndaş da başa düşsün), altında iki istiqamət düyməsi: "Bakıdan →" | "Sumqayıtdan →". Xətt və istiqamət bir toxunuşla seçilir.
   // Azərbaycan dilində i → İ (JS-in adi toUpperCase-i "PIRŞAĞI" yazardı).
   const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
-  const db=(at,on,bl,cls,t)=>`<button class="pill dbtn ${cls}${on&&bl?" blink":""}" type="button" ${at} aria-pressed="${on}"><span class="lbl">${t}</span></button>`;
-  const ar='<span aria-hidden="true">&nbsp;→</span>';
-  $("dirs").innerHTML=[["BPS","Pirşağı"],["BXS","Xırdalan"]].map(([l,s])=>db(`data-line="${l}"`,st.line===l,dirBlink.line,"ln",esc(UP(N(s))))).join("")
-    +[["fromBaku",T.fromB],["toBaku",T.fromS]].map(([v,s])=>db(`data-dir="${v}"`,st.dir===v,dirBlink.dir,"dr",esc(s)+ar)).join("");
-  dirBlink={};fitDirs($("dirs"));
+  $("dirs").innerHTML=[["BPS","Pirşağı"],["BXS","Xırdalan"]].map(([l,s])=>{const full=[N("Bakı"),N(s),N("Sumqayıt")].join(" – ");
+    return`<button class="dln" type="button" data-line="${l}" aria-pressed="${st.line===l}" aria-label="${esc(full)}"><span class="lbl">${esc(N("Bakı"))} – <span class="vn">${esc(UP(N(s)))}</span> – ${esc(N("Sumqayıt"))}</span></button>`
+     +[["fromBaku",T.fromB],["toBaku",T.fromS]].map(([v,w])=>{const on=st.line===l&&st.dir===v;
+      return`<button class="pill dbtn${on&&dirBlink?" blink":""}" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${on}" aria-label="${esc(w+" ("+full+")")}"><span class="lbl">${esc(w)}&nbsp;→</span></button>`}).join("")}).join("");
+  dirBlink=false;fitDirs($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
 
@@ -353,8 +352,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   const d=t.dataset;let scrollTo=null;
   if(d.region)st.region=d.region;
   else if(d.swap==="region"){const sp=e.target.closest("[data-r]");st.region=sp?sp.dataset.r:(st.region==="abs"?"dom":"abs")}
-  else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false;dirBlink={line:true}}
-  else if(d.dir){st.dir=d.dir;store.set("dir",st.dir);st.open=null;dirBlink={dir:true}}
+  else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false;dirBlink=true}
+  else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null;dirBlink=true}
   else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va,d.vl)}
   else if(d.sayover){const bd=$("info").querySelector(".board[data-say]");if(bd)say(bd.dataset.say);return}
   else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
