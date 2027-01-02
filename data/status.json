@@ -2,9 +2,15 @@
  "checked_at": "2026-12-05T13:49:12+00:00",
  "checked_day": "2026-12-05",
  "errors": [],
- "changed_at": "2026-12-05T13:49:12+00:00",
+ "changed_at": "2026-12-28T00:03:00+04:00",
  "changed": [
+  "BPS_work_fromBaku",
+  "BPS_work_toBaku",
   "BPS_nonwork_fromBaku",
-  "BPS_nonwork_toBaku"
+  "BPS_nonwork_toBaku",
+  "BXS_work_fromBaku",
+  "BXS_work_toBaku",
+  "BXS_nonwork_fromBaku",
+  "BXS_nonwork_toBaku"
  ]
 }
