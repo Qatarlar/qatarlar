@@ -5,12 +5,13 @@
 const KEY_HASH = "976b14672297952af49ac6d17d321e31884a76e3bfd8612c51a666f072ba8643";
 // Hər sorğunun öz sualları var (id — data/survey.json-dakı "id"). Cavab nömrə ilə yazılır, ona görə köhnə sorğunun sırasını DƏYİŞMƏYİN, yeni id əlavə edin.
 const Q2 = ["Oturmağa yer tapırsınız?", ["Həmişə", "Bəzən", "Çox vaxt yox"]];
-const Q4 = ["Daimi yer alardınızmı?", ["İki tərəfə (8 manat)", "Bir tərəfə (5 manat)", "Bəlkə", "Yox"]];
+const Q4 = ["Daimi yer alardınızmı?", ["İki tərəfə (8 manat)", "Bir tərəfə (5 manat)", "Yox"]];
 const SURV = {
   yer2: [["Hansı stansiyadan minirsiniz?", ["Bakı", "Keşlə", "Koroğlu", "Sumqayıt", "Novxanı", "Başqa"]], Q2,
     ["Oturmaq haqqı üçün 10 qəpik əlavə ödənişə razı olardınızmı?", ["Hə", "Yox", "Bilmirəm"]], Q4],
   yer1: [["Hansı stansiyadan minirsiniz?", ["Bakı", "Keşlə", "Koroğlu", "Sumqayıt", "Başqa"]], Q2,
-    ["10 qəpiyə yerinizi qabaqcadan alardınızmı?", ["Hər dəfə", "Bəzən", "Yox"]], Q4],
+    ["10 qəpiyə yerinizi qabaqcadan alardınızmı?", ["Hər dəfə", "Bəzən", "Yox"]],
+    ["Daimi yer alardınızmı?", ["İki tərəfə (8 manat)", "Bir tərəfə (5 manat)", "Bəlkə", "Yox"]]],
 };
 const NOW = "yer2", OLD = "yer1"; // nəticə səhifəsi: əvvəl indiki sorğu, altında köhnənin cavabları
 const LIVE = ["qatarlar.com", "www.qatarlar.com", "qatarlar.pages.dev"];
