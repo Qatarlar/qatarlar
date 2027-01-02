@@ -1,7 +1,7 @@
 {
- "_qeyd": "SORĞU (reklam zolağında). active: false olsa, sorğu görünmür və zolaqda adi reklam gedir. from/to: başlanğıc və son tarix (İL-AY-GÜN). id: yeni sorğu üçün dəyişin — onda əvvəl cavab verənlər də yenidən görəcək. Cavablar functions/api/sorgu.js ilə Cloudflare KV-də (SORGU) saxlanılır: ad, telefon və IP yazılmır. Sualların və cavabların SAYINI dəyişsəniz, functions/api/sorgu.js-də N və başlıqları da dəyişin.",
+ "_qeyd": "SORĞU (reklam zolağında). active: false olsa, sorğu görünmür və zolaqda adi reklam gedir. from/to: başlanğıc və son tarix (İL-AY-GÜN). id: yeni sorğu üçün dəyişin — onda əvvəl cavab verənlər də yenidən görəcək. Cavablar functions/api/sorgu.js ilə Cloudflare KV-də (SORGU) saxlanılır: ad, telefon və IP yazılmır. Sualların və cavabların SAYINI dəyişsəniz, ya da sırasını dəyişsəniz, yeni id verin və həmin id-ni functions/api/sorgu.js-də SURV siyahısına əlavə edin (köhnəni silməyin — onun cavabları orada qalır). yer1: 25.12.2026–02.01.2027; yer2: Novxanı əlavə olundu, 3-cü sual və cavabları dəyişdi (Fəxrəddin müəllim, 02.01.2027).",
  "active": true,
- "id": "yer1",
+ "id": "yer2",
  "from": "2026-12-25",
  "to": "2027-01-17",
  "az": {
@@ -25,6 +25,7 @@
      "Keşlə",
      "Koroğlu",
      "Sumqayıt",
+     "Novxanı",
      "Başqa"
     ]
    ],
@@ -37,11 +38,11 @@
     ]
    ],
    [
-    "10 qəpik əlavə ödəyib yerinizi qabaqcadan seçmək olsa, alardınızmı? Ayaqüstü gedəndən əlavə pul alınmır.",
+    "Oturmaq haqqı əldə etmək üçün 10 qəpik əlavə ödənişə razı olardınızmı? Ayaqüstü gedəndən əlavə pul alınmır.",
     [
-     "Hər dəfə",
-     "Bəzən",
-     "Yox"
+     "Hə",
+     "Yox",
+     "Bilmirəm"
     ]
    ],
    [
@@ -76,6 +77,7 @@
      "Кешля",
      "Кёроглу",
      "Сумгайыт",
+     "Новханы",
      "Другая"
     ]
    ],
@@ -88,11 +90,11 @@
     ]
    ],
    [
-    "Если бы за 10 гяпиков можно было заранее выбрать место, вы бы покупали его? С тех, кто едет стоя, доплата не берётся.",
+    "Согласились бы вы доплатить 10 гяпиков за право на сидячее место? С тех, кто едет стоя, доплата не берётся.",
     [
-     "Каждый раз",
-     "Иногда",
-     "Нет"
+     "Да",
+     "Нет",
+     "Не знаю"
     ]
    ],
    [
@@ -127,6 +129,7 @@
      "Keshla",
      "Koroghlu",
      "Sumgait",
+     "Novkhani",
      "Other"
     ]
    ],
@@ -139,11 +142,11 @@
     ]
    ],
    [
-    "If you could choose your seat in advance for an extra 10 gapik, would you buy it? Standing passengers pay nothing extra.",
+    "Would you agree to pay an extra 10 gapik for the right to a seat? Standing passengers pay nothing extra.",
     [
-     "Every time",
-     "Sometimes",
-     "No"
+     "Yes",
+     "No",
+     "Not sure"
     ]
    ],
    [

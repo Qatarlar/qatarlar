@@ -162,7 +162,7 @@ var svFace=null;
 const svLive=today=>{const V=typeof SURVEY!=="undefined"?SURVEY:null;return!!V&&!!V.active&&!(V.from&&today<V.from)&&!(V.to&&today>V.to)&&store.get("sv_"+V.id,"")!=="1"};
 function survey(s,today){
  if(!svLive(today))return;const V=SURVEY;
- const Q=V[L]||V.az,adHtml=s.innerHTML,only=!adHtml,ans=[],AB=L==="ru"?"абвгд":"abcde";let sending=false;
+ const Q=V[L]||V.az,adHtml=s.innerHTML,only=!adHtml,ans=[],AB=L==="ru"?"абвгде":"abcdef";let sending=false;
  const svHtml=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
  svFace=dom=>{if(only){s.hidden=dom;s.dataset.sv="1";if(!s.innerHTML)s.innerHTML=svHtml;return}if(dom===!s.dataset.sv)return;if(dom){delete s.dataset.sv;s.innerHTML=adHtml}else{s.dataset.sv="1";s.innerHTML=svHtml}};
  svFace(st.region==="dom");
@@ -173,10 +173,10 @@ function survey(s,today){
  const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
  const draw=()=>{
   b.innerHTML=`<div class="svh">${esc(Q.lbl)}<small>${esc(Q.sub)}</small></div>`
-   +Q.q.map((q,n)=>`<div class="svq1" role="group" aria-labelledby="svt${n}"><p class="svt" id="svt${n}">${n+1}. ${esc(q[0])}</p><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-q="${n}" data-k="${k}" aria-pressed="${ans[n]===k}"><i>${AB[k]})</i> ${esc(o)}</button>`).join("")}</div></div>`).join("")
+   +Q.q.map((q,n)=>`<div class="svq1" role="group" aria-labelledby="svt${n}"><p class="svt" id="svt${n}">${n+1}. ${esc(q[0])}</p><div class="svl${q[1].length===6?" g3":""}">${q[1].map((o,k)=>`<button class="svo" type="button" data-q="${n}" data-k="${k}" aria-pressed="${ans[n]===k}"><i>${AB[k]})</i> ${esc(o)}</button>`).join("")}</div></div>`).join("")
    +`<p class="svmiss" role="alert"></p><button class="svsend" type="button" data-s>${esc(Q.send)}</button><p class="svn">${esc(Q.note)}</p>`;fitSv()};
  // Bütün sorğu bir ekrana sığsın: sığmasa, yazı və düymələr eyni nisbətdə kiçilir (--z, ən azı 0,72); yenə sığmasa — sürüşdürülür
- const fitSv=()=>{const x=p.querySelector(".svbox");if(p.hidden||!b.querySelector(".svsend"))return;let z=1;x.style.setProperty("--z","1");while(z>.72&&x.scrollHeight>x.clientHeight+1){z=Math.round((z-.02)*100)/100;x.style.setProperty("--z",String(z))}};
+ const fitSv=()=>{const x=p.querySelector(".svbox");if(p.hidden||!b.querySelector(".svsend"))return;let z=1;x.style.setProperty("--z","1");while(z>.72&&(x.scrollHeight>x.clientHeight+1||[...b.querySelectorAll(".svl")].some(l=>l.scrollWidth>l.clientWidth+1))){z=Math.round((z-.02)*100)/100;x.style.setProperty("--z",String(z))}};
  addEventListener("resize",fitSv);
  const send=()=>{if(sending)return;sending=true;b.innerHTML=`<p class="svn" role="status">…</p>`;
   fetch("/api/sorgu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:V.id,l:L,a:ans})})
