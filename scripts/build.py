@@ -369,6 +369,13 @@ def main():
     set_bxs_end(sched)
     hol =json.loads((DATA / "holidays.json").read_text("utf-8"))["days"]
     status = json.loads((DATA / "status.json").read_text("utf-8")) if (DATA / "status.json").exists() else {}
+    # 02.01.2027: "Cədvəl sonuncu dəfə … yenilənib" tarixi özü dəyişir — schedule.json-un içi dəyişəndə (kim dəyişsə də: gecə yoxlaması, PDF, əl ilə)
+    sig = hashlib.md5(json.dumps(json.loads((DATA / "schedule.json").read_text("utf-8")), ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    if status.get("schedule_sig") != sig:
+        if status.get("schedule_sig"):
+            status["changed_at"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4))).isoformat(timespec="seconds")
+        status["schedule_sig"] = sig
+        (DATA / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), "utf-8")
     upd = status.get("changed_at") or status.get("checked_at") or datetime.date.today().isoformat()
     y, m, d = upd[:10].split("-")
     updated = f"{d}.{m}.{y}"
