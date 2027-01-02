@@ -154,7 +154,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("#domapp button")
   else if(d.ist){store.set("dom_my_"+dst.route,d.ist);setTimeout(()=>{try{$("dinfo").scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60)}
   else return;renderDom()});
 
-// Sorğu pəncərəsi: hər sual bir toxunuşla cavablanır, sonda /api/sorgu ünvanına göndərilir (functions/api/sorgu.js → Cloudflare KV).
+// Sorğu pəncərəsi (02.01.2027, Fəxrəddin müəllim): 4 sualın hamısı və "Göndər" BİR səhifədə, cavablar a), b), c) ilə işarələnir; sonda /api/sorgu ünvanına göndərilir (functions/api/sorgu.js → Cloudflare KV).
 // Göndərilən yalnız cavabların nömrələri və dildir; ad, telefon soruşulmur. "Cavab verilib" qeydi telefonun özündə saxlanılır.
 // Sorğu yalnız Abşeron (şəhərətrafı) bölməsindədir: ölkədaxili qatarlarda yer onsuz da biletdə yazılır, orada adi reklam qalır (svFace, render() çağırır).
 // 02.01.2027: reklam söndürülübsə (data/ads.json "active": false), zolaq yalnız sorğu üçün çəkilir (only): ölkədaxilidə gizlənir, cavab veriləndən sonra yığışdırılır.
@@ -162,7 +162,7 @@ var svFace=null;
 const svLive=today=>{const V=typeof SURVEY!=="undefined"?SURVEY:null;return!!V&&!!V.active&&!(V.from&&today<V.from)&&!(V.to&&today>V.to)&&store.get("sv_"+V.id,"")!=="1"};
 function survey(s,today){
  if(!svLive(today))return;const V=SURVEY;
- const Q=V[L]||V.az,adHtml=s.innerHTML,only=!adHtml,ans=[];let i=0,sending=false,shown=0;
+ const Q=V[L]||V.az,adHtml=s.innerHTML,only=!adHtml,ans=[],AB=L==="ru"?"абвгд":"abcde";let sending=false;
  const svHtml=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
  svFace=dom=>{if(only){s.hidden=dom;s.dataset.sv="1";if(!s.innerHTML)s.innerHTML=svHtml;return}if(dom===!s.dataset.sv)return;if(dom){delete s.dataset.sv;s.innerHTML=adHtml}else{s.dataset.sv="1";s.innerHTML=svHtml}};
  svFace(st.region==="dom");
@@ -171,22 +171,27 @@ function survey(s,today){
  const b=p.querySelector("#svb"),shut=()=>{p.hidden=true;try{s.focus({preventScroll:true})}catch(e){}};
  const done=()=>{store.set("sv_"+V.id,"1");svFace=null;if(only){s.remove();return}delete s.dataset.sv;s.innerHTML=adHtml};
  const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
- const draw=()=>{const q=Q.q[i];
-  b.innerHTML=`<div class="svs">${i+1} / ${Q.q.length}</div><h3 class="svq" tabindex="-1">${esc(q[0])}</h3><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-k="${k}"${ans[i]===k?' aria-pressed="true"':""}>${esc(o)}</button>`).join("")}</div>`
-   +`<div class="svf">${i?`<button class="svb" type="button" data-b>‹ ${esc(Q.back)}</button>`:""}<p class="svn">${esc(Q.note)}</p></div>`;p.querySelector(".adbox").scrollTop=0;shown=Date.now()};
+ const draw=()=>{
+  b.innerHTML=`<div class="svh">${esc(Q.lbl)}<small>${esc(Q.sub)}</small></div>`
+   +Q.q.map((q,n)=>`<div class="svq1" role="group" aria-labelledby="svt${n}"><p class="svt" id="svt${n}">${n+1}. ${esc(q[0])}</p><div class="svl">${q[1].map((o,k)=>`<button class="svo" type="button" data-q="${n}" data-k="${k}" aria-pressed="${ans[n]===k}"><i>${AB[k]})</i> ${esc(o)}</button>`).join("")}</div></div>`).join("")
+   +`<p class="svmiss" role="alert"></p><button class="svsend" type="button" data-s>${esc(Q.send)}</button><p class="svn">${esc(Q.note)}</p>`;fitSv()};
+ // Bütün sorğu bir ekrana sığsın: sığmasa, yazı və düymələr eyni nisbətdə kiçilir (--z, ən azı 0,72); yenə sığmasa — sürüşdürülür
+ const fitSv=()=>{const x=p.querySelector(".svbox");if(p.hidden||!b.querySelector(".svsend"))return;let z=1;x.style.setProperty("--z","1");while(z>.72&&x.scrollHeight>x.clientHeight+1){z=Math.round((z-.02)*100)/100;x.style.setProperty("--z",String(z))}};
+ addEventListener("resize",fitSv);
  const send=()=>{if(sending)return;sending=true;b.innerHTML=`<p class="svn" role="status">…</p>`;
   fetch("/api/sorgu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:V.id,l:L,a:ans})})
    .then(r=>{if(r.ok){done();end(Q.thanks,Q.thanks2,["data-x",Q.close])}
      else if(r.status===503&&/(^|\.)demo\.|^localhost$|^127\./.test(location.hostname))end(Q.thanks,Q.demo,["data-x",Q.close]);
      else throw 0})
    .catch(()=>end("⚠",Q.err,["data-s",Q.retry])).then(()=>{sending=false})};
- s.addEventListener("click",()=>{if(!s.dataset.sv)return;i=0;ans.length=0;draw();p.hidden=false});
+ s.addEventListener("click",()=>{if(!s.dataset.sv)return;p.hidden=false;draw();p.querySelector(".adbox").scrollTop=0});
  p.addEventListener("click",e=>{const t=e.target.closest("button");
   if(e.target===p||(t&&"x"in t.dataset)){shut();return}
   if(!t)return;
-  if("s"in t.dataset)send();else if("b"in t.dataset){i=Math.max(0,i-1);draw()}
-  else if(t.dataset.k!==undefined){if(Date.now()-shown<350)return; // iki dəfə tez toxunanda növbəti sual səhvən cavablanmasın
-   ans[i]=+t.dataset.k;if(++i<Q.q.length)draw();else send()}});
+  if("s"in t.dataset){const g=[...b.querySelectorAll(".svq1")],m=g.filter((x,n)=>{const no=ans[n]===undefined;x.classList.toggle("miss",no);return no});
+   if(m.length){b.querySelector(".svmiss").textContent=Q.miss;fitSv();m[0].scrollIntoView({block:"nearest"});return}send()}
+  else if(t.dataset.q!==undefined){const n=+t.dataset.q;ans[n]=+t.dataset.k;const g=t.closest(".svq1");g.classList.remove("miss");g.querySelectorAll(".svo").forEach(x=>x.setAttribute("aria-pressed",x===t));
+   if(!b.querySelector(".miss"))b.querySelector(".svmiss").textContent=""}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden)shut()});
 }
 
