@@ -508,6 +508,34 @@ button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weigh
 #dirs .lbl{display:inline-block;flex:none;font-size:calc(var(--f)*var(--k,1));line-height:1.15}  /* flex:none — yazı sıxılmasın, fitDirs əsl enini ölçsün */
 /* 02.01.2027: seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür (hər dəfə 1 saniyə), sonra sabit qalır (class "blink" — app.js, render()).
    Çərçivə sabitdir ki, yazı solanda da hansının seçildiyi görünsün. Telefonda "animasiyaları azalt" açıqdırsa, yanıb-sönmür */
-#dirs .dbtn.blink .lbl{animation:dirBlink .5s ease-in-out 6 alternate}
+#dirs .dbtn.blink .lbl,.domapp .dbtn.blink .lbl{animation:dirBlink .5s ease-in-out 6 alternate}
 @keyframes dirBlink{0%{opacity:1}100%{opacity:.2}}
-@media(prefers-reduced-motion:reduce){#dirs .dbtn.blink .lbl{animation:none}}
+@media(prefers-reduced-motion:reduce){#dirs .dbtn.blink .lbl,.domapp .dbtn.blink .lbl{animation:none}}
+/* 02.01.2027 (Fəxrəddin müəllim): ölçülər yer dəyişdi — Abşeronda "Növbəti qatar" və "Sonrakılar" iri (sərnişinə ən vacibi), altdakı siyahı kiçik.
+   Ölkədaxili lövhə (#dinfo) əvvəlki kimidir. Dar ekranda sığışdırma: app.js fitBig */
+.g2.lg{display:block}
+.g2.lg .k.nx{font-size:calc(22px*var(--a,1));line-height:1.2;width:max-content}
+.g2.lg .nxv{display:flex;flex-wrap:nowrap;align-items:baseline;column-gap:14px}
+.g2.lg .nxv .t{flex:none;font-size:clamp(36px,11.7vw,46px);line-height:1.1;letter-spacing:-.01em}
+.g2.lg .cd{flex:none;font-size:calc(25px*var(--c,1));line-height:1.15}
+.g2.lg .cd .num{font-size:1.15em}
+.g2.lg .cd .arw{display:none}
+.g2.lg .nxv.wrap{display:block}.g2.lg .nxv.wrap .t{display:block}.g2.lg .nxv.wrap .cd{display:inline-block}
+.g2.lg .sep{margin:12px 0 10px}
+.g2.lg .then{display:block;border:0;margin:0;padding:0;overflow:visible}
+.g2.lg .thl{display:block;font-size:20px;line-height:1.2}
+.g2.lg .thi{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;margin-top:4px;font-size:calc(18px*var(--b,1))}
+.g2.lg .then .thi>b{font-size:calc(29px*var(--b,1));line-height:1.15}
+.g2.lg .thcd{color:var(--ink)}
+.g2.lg .thcd .tn{font-size:1.15em}
+.g2.lg .lastm{flex-basis:100%;font-size:15px}
+.g2.lg .warn,.g2.lg .warn.w2{display:block;width:max-content;min-width:0;white-space:nowrap;font-size:calc(22px*var(--w,1))}
+.g2.lg .lastw{width:auto;min-width:0;margin-top:4px}
+#info .big .t{font-size:clamp(36px,11.7vw,46px)}
+#info .tr>button{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;min-height:44px;padding:6px 14px}
+#info .tr>button.morebtn{font-size:15px}
+#info .tm{font-size:17px}
+#info .info2{font-size:15px}#info .info2 .no{white-space:nowrap}
+#info .ar{font-size:14.5px}
+@media(max-width:370px){html:not([lang=az]) #info .tr>button{gap:8px}html:not([lang=az]) #info .info2{font-size:14px}html:not([lang=az]) #info .ar{font-size:13.5px}}
+@media(max-width:340px){#info .tr>button{padding:6px 10px;gap:8px}#info .info2{font-size:14px}#info .ar{font-size:13px}html:not([lang=az]) #info .info2{font-size:13px}html:not([lang=az]) #info .ar{font-size:12.5px}}

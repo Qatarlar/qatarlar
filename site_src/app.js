@@ -12,7 +12,7 @@ const T={
   my:"Mənim stansiyam",back:"↑ Cədvələ qayıt",print:"A4 çap et",full:"Tam ekran",close:"Bağla",
   ad:"Reklam",adMore:"Digər elanlar: {n}",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
   sat:"şənbə",sun:"bazar",hol:"bayram",dayW:"gün",wn:"{w} – {r} gün",fromB:"Bakıdan",fromS:"Sumqayıtdan",sw:"Digər cədvələ keç",dDaily:"Hər gün gedir",dOnlyN:"Yalnız istirahət günləri gedir (şənbə, bazar, bayram)",dOnlyW:"Yalnız iş günləri gedir",dNd:"+1 — ertəsi gün (qatar gecəyarısını keçir)",dTmr:"sabah",dPick:"Stansiyanızın adına cədvəldə toxunun: növbəti qatarın vaxtı burada görünəcək.",dSrc:"Mənbə: ADY-nin rəsmi cədvəli, {d}. Bilet:",dNW:"şənbə, bazar, bayram",dW:"iş günləri",dOnlyNW:"Yalnız şənbə, bazar və bayram günləri gedir",dDH:"{d} gün {h} saat",dD:"{d} gün"},
- ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",nextArr:"Ближайший поезд прибывает",overArr:"Сегодня на станцию {s} поездов больше нет",noteArr:"{s} — конечная станция: сюда прибывает {n} поездов. Нажмите на поезд, чтобы увидеть все остановки.",printArr:"Поезда, прибывающие на станцию {s}",dep:"отпр.",sInArr:"До прибытия поезда на станцию {s} осталось {m}.",sNoMore:"Сегодня со станции {s} поездов больше нет.",sNoMoreArr:"Сегодня на станцию {s} поездов больше нет.",sTmr:" Первый поезд завтра в {t}.",sTmrArr:" Завтра первый поезд прибывает в {t}.",sLast:" Внимание! Это последний поезд сегодня.",lastTr:"Последний поезд сегодня",lastSh:"последний",listen:"Прослушать",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",onlyTo:"До станции {s}",onlyToT:"До станции {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
+ ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",nextArr:"Ближайший поезд прибывает",overArr:"Сегодня на станцию {s} поездов больше нет",noteArr:"{s} — конечная станция: сюда прибывает {n} поездов. Нажмите на поезд, чтобы увидеть все остановки.",printArr:"Поезда, прибывающие на станцию {s}",dep:"отпр.",sInArr:"До прибытия поезда на станцию {s} осталось {m}.",sNoMore:"Сегодня со станции {s} поездов больше нет.",sNoMoreArr:"Сегодня на станцию {s} поездов больше нет.",sTmr:" Первый поезд завтра в {t}.",sTmrArr:" Завтра первый поезд прибывает в {t}.",sLast:" Внимание! Это последний поезд сегодня.",lastTr:"Последний поезд сегодня",lastSh:"последний",listen:"Прослушать",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"приб.",till:"до ст. {s}",onlyTo:"До станции {s}",onlyToT:"До станции {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
   work:"Будни",non:"Выходные",workl:"будний день",nonl:"выходной",
   none:"С этой станции в этом направлении поездов нет",terminal:"{s} — конечная в этом направлении. Выберите обратное направление вверху.",
   over:"Сегодня со станции {s} поездов больше нет",tmr:"первый поезд завтра",tmrNote:"Завтра: {t}",first:"первый поезд",last:"Последний",total:"всего {n}",
@@ -22,7 +22,7 @@ const T={
   my:"Моя станция",back:"↑ К таблице",print:"Печать A4",full:"Во весь экран",close:"Закрыть",
   ad:"Реклама",adMore:"Другие объявления: {n}",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
   sat:"суббота",sun:"воскресенье",hol:"праздник",dayW:"день",wn:"{w} – {r} день",fromB:"Из Баку",fromS:"Из Сумгайыта",sw:"Другое расписание",dDaily:"Ежедневно",dOnlyN:"Только в выходные и праздники",dOnlyW:"Только по будням",dNd:"+1 — на следующий день (поезд идёт через полночь)",dTmr:"завтра",dPick:"Нажмите на название своей станции в таблице: здесь появится время ближайшего поезда.",dSrc:"Источник: официальное расписание ADY, {d}. Билеты:",dNW:"сб, вс, праздники",dW:"по будням",dOnlyNW:"Только по субботам, воскресеньям и праздникам",dDH:"{d} дн. {h} ч",dD:"{d} дн."},
- en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",nextArr:"Next train arrives",overArr:"No more trains arrive at {s} today",noteArr:"{s} is the last stop: {n} trains arrive here. Tap a train to see all its stops.",printArr:"Trains arriving at {s}",dep:"departs",sInArr:"The train arrives at {s} in {m}.",sNoMore:"No more trains from {s} today.",sNoMoreArr:"No more trains arrive at {s} today.",sTmr:" The first train tomorrow is at {t}.",sTmrArr:" Tomorrow the first train arrives at {t}.",sLast:" Attention! This is the last train today.",lastTr:"Last train today",lastSh:"last",listen:"Listen",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",onlyTo:"Only to {s}",onlyToT:"Only to {s}",here:"Starts here",exp:"Express",then:"Then:",
+ en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",nextArr:"Next train arrives",overArr:"No more trains arrive at {s} today",noteArr:"{s} is the last stop: {n} trains arrive here. Tap a train to see all its stops.",printArr:"Trains arriving at {s}",dep:"dep.",sInArr:"The train arrives at {s} in {m}.",sNoMore:"No more trains from {s} today.",sNoMoreArr:"No more trains arrive at {s} today.",sTmr:" The first train tomorrow is at {t}.",sTmrArr:" Tomorrow the first train arrives at {t}.",sLast:" Attention! This is the last train today.",lastTr:"Last train today",lastSh:"last",listen:"Listen",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arr.",till:"to {s}",onlyTo:"Only to {s}",onlyToT:"Only to {s}",here:"Starts here",exp:"Express",then:"Then:",
   work:"Weekday",non:"Weekend",workl:"working day",nonl:"day off",
   none:"No trains from this station in this direction",terminal:"{s} is the last stop in this direction. Choose the opposite direction above.",
   over:"No more trains from {s} today",tmr:"first train tomorrow",tmrNote:"Tomorrow: {t} timetable",first:"first train",last:"Last train",total:"{n} trains in total",
@@ -105,6 +105,8 @@ const dRuns=(days,date)=>days==="daily"||autoType(date)===days;
 const dAdd=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+k);return x};
 // 24 saatdan uzaq gözləmə: "2 gün 3 saat"
 const ddur=m=>{if(m<1440)return dur(m);const d=Math.floor(m/1440),h=Math.floor(m%1440/60);return f(h?T.dDH:T.dD,{d,h})};
+// 02.01.2027 (Fəxrəddin müəllim): düzülüş əvvəlki kimi qalır; seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür (bölmə açılanda və düymə basılanda), sonra sabit qalır
+var domBlink=true;
 function renderDom(){
   const box=$("domapp");if(!box||!HAS_IN)return;const sb=$("domstatic");if(sb)sb.hidden=true;
   const r=dR(),tb=dMerge(r,dst.dir);if(!tb){box.innerHTML="";return}
@@ -113,7 +115,7 @@ function renderDom(){
   // 24.12.2026 (Fəxrəddin müəllimin istəyi): 5 sətir — hər sətirdə bir marşrutun iki istiqaməti ("Bakı → Qazax | Qazax → Bakı").
   // Basılan düymə qara, yağlı; qalanların hamısı boz. Cədvəl basılan düyməyə görə görünür.
   const rb=INTER.routes.map(x=>["there","back"].map(d=>{const t=dMerge(x,d);if(!t)return"<span></span>";const[a,z]=ends(t.s),on=x.id===r.id&&d===dst.dir;
-    return`<button class="pill dbtn" type="button" data-ir="${esc(x.id)}|${d}" aria-pressed="${on}"><span class="lbl"><span class="stp">${esc(N(a))}&nbsp;→</span> <span class="stp">${esc(N(z))}</span></span></button>`}).join("")).join("");
+    return`<button class="pill dbtn${on&&domBlink?" blink":""}" type="button" data-ir="${esc(x.id)}|${d}" aria-pressed="${on}"><span class="lbl"><span class="stp">${esc(N(a))}&nbsp;→</span> <span class="stp">${esc(N(z))}</span></span></button>`}).join("")).join("");
   const cols=tb.tr.map(o=>{const ts=o.tr.slice(1),A=absT(ts),ix=ts.map((v,i)=>v?i:-1).filter(i=>i>=0);
     return{no:o.tr[0],days:o.days,ts,A,dep:A[ix[0]],arr:A[ix[ix.length-1]],lastI:ix[ix.length-1],today:dRuns(o.days,today)}}).sort((p,q)=>p.dep-q.dep);
   // Bütün qatarlar eyni günlərdə gedirsə — bir ümumi qeyd; qarışıqdırsa — hər qatarın nömrəsinin altında öz günləri
@@ -145,10 +147,10 @@ function renderDom(){
     +(nd?`<p class="dnote">${esc(T.dNd)}</p>`:"")+`<section class="info" id="dinfo">${info}</section>`
     +`<p class="dsrc">${esc(f(T.dSrc,{d:dd+"."+mo+"."+y}))} <a href="https://ticket.ady.az/" target="_blank" rel="noopener">ticket.ady.az</a></p>`;
   if(ad){ad.classList.remove("out");const g=box.querySelector(".gridwrap");if(g)g.after(ad)}
-  eqRows(box.querySelector(".dgrid"));fitBoard("#dinfo");
+  domBlink=false;eqRows(box.querySelector(".dgrid"));fitBoard("#dinfo");
 }
 document.addEventListener("click",e=>{const t=e.target.closest("#domapp button");if(!t)return;const d=t.dataset;
-  if(d.ir){const[rt,dr]=d.ir.split("|");dst.route=rt;dst.dir=dr;store.set("dom_route",rt);store.set("dom_dir",dr)}
+  if(d.ir){const[rt,dr]=d.ir.split("|");dst.route=rt;dst.dir=dr;domBlink=true;store.set("dom_route",rt);store.set("dom_dir",dr)}
   else if(d.ist){store.set("dom_my_"+dst.route,d.ist);setTimeout(()=>{try{$("dinfo").scrollIntoView({behavior:"smooth",block:"start"})}catch(err){}},60)}
   else return;renderDom()});
 
@@ -311,7 +313,7 @@ function renderInfo(tb){
     // 23.12.2026: qatar xəttin sonuna qədər getmirsə — sətrin altında ayrıca, iri qırmızı qısa xəbərdarlıq: "Zabrat 2 stansiyasına dək" (⚠ işarəsi yoxdur — sadə dil)
     const early=!arrM&&x.to!==tail?`<div class="warn">${esc(f(T.onlyTo,{s:N(x.to).replace(/ /g,"\u00a0")}))}</div>`:"";
     // 22.12.2026, 4-cü düzəliş: "Növbəti qatar | 18:19 26 dəq sonra" bir sətirdə, "Sonrakılar: | 18:39 → Sumqayıt" ilə eyni iki sütunda (g2 cədvəli)
-    b=`<div class="g2"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd"><span class="arw" aria-hidden="true">→</span> ${left===0?T.now:f(T.in,{d:dur(left)}).replace(/\d+/g,m=>`<b class="num">${m}</b>`)}</span></div>${early}${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
+    b=`<div class="g2 lg"><div class="k nx">${arrM?T.nextArr:T.next}</div><div class="nxv"><span class="t">${x.t}</span><span class="cd"><span class="arw" aria-hidden="true">→</span> ${left===0?T.now:f(T.in,{d:dur(left)}).replace(/\d+/g,m=>`<b class="num">${m}</b>`)}</span></div>${early}${isLast?`<div class="lastw">⚠ ${T.lastTr}</div>`:""}`;
     if(CAN_SPEAK){const on=!!(VO&&VO.no===x.no&&VO.station===st.station),nx=list[nextI+1];
       b+=`<div class="span"><button class="vbtn" type="button" data-voice="${esc(x.no)}" data-vt="${x.t}" data-vn="${nx&&!arrM?nx.t:""}" data-va="${arrM?1:""}" data-vl="${isLast?1:""}" aria-pressed="${on}">${on?"🔊 "+T.vOff:"🔈 "+T.vOn}</button>${on?`<p class="vhint">${T.vHint}</p>`:""}</div>`}
     // 23.12.2026: Sonrakılar-da son məntəqə əvəzinə "→ XX dəq sonra" (yuxarıdakı kimi). Qatar xəttin sonuna qədər getmirsə — qırmızı "Pirşağı-dək" nişanı.
@@ -328,7 +330,7 @@ function renderInfo(tb){
   const rows=list.length?btn+list.map((x,i)=>{if(hide&&i<pastN)return"";
     const c=["tr"];if(live&&i<pastN)c.push("past");if(i===nextI)c.push("next");if(st.open===x.no)c.push("open");
     const stops=x.times.map((t,j)=>t?`<li class="${j===si?"me":""}"><span>${esc(N(S[j]))}</span><span>${t}</span></li>`:"").join("");
-    return`<div class="${c.join(" ")}"><button data-no="${esc(x.no)}" aria-expanded="${st.open===x.no}"><span class="tm">${x.t}</span><span class="info2"><b>${arrM?esc(N(x.from))+" →":"→ "+esc(N(x.to))}</b> · № ${esc(x.no)}<br>${tag(x)}</span><span class="ar">${arrM?T.dep+"<br>"+x.start:T.arr+"<br>"+x.end}</span></button><div class="stops"><ol>${stops}</ol></div></div>`}).join(""):"";
+    return`<div class="${c.join(" ")}"><button data-no="${esc(x.no)}" aria-expanded="${st.open===x.no}"><span class="tm">${x.t}</span><span class="info2"><b>${arrM?esc(N(x.from))+" →":"→ "+esc(N(x.to))}</b> · <span class="no">№ ${esc(x.no)}</span>${tag(x)?"<br>"+tag(x):""}</span><span class="ar">${arrM?T.dep+" "+x.start:T.arr+" "+x.end}</span></button><div class="stops"><ol>${stops}</ol></div></div>`}).join(""):"";
   const dest=N(st.dir==="fromBaku"?far:"Bakı");
   const pr=`<div class="printv"><h1>${esc(arrM?f(T.printArr,{s:N(st.station)}):f(T.printTitle,{s:N(st.station),d:dest}))}</h1>${["work","nonwork"].map(d=>{const l=TA(DATA[st.line+"_"+d+"_"+st.dir],si);
     return`<h2>${d==="work"?T.work:T.non} · ${l.length}</h2><ul>${l.map(x=>`<li>${x.t}${x.to!==tail?`<small>${esc(f(T.till,{s:N(x.to)}))}</small>`:""}</li>`).join("")}</ul>`}).join("")}<p>${T.printFoot}</p></div>`;
@@ -407,9 +409,23 @@ setInterval(()=>{if(!VO)return;const s=secLeft(VO.t);
   else if(s<=-60)voiceOff()},1000);
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.full){st.full=false;st.keepScroll=true;render()}});
+// 02.01.2027 (Fəxrəddin müəllim): Abşeron lövhəsi (class "lg") — "Növbəti qatar" və "Sonrakılar" iri, altdakı siyahı kiçik (əvvəl əksinə idi).
+// Vaxt və qalan müddət bir sətirdə; müddət uzundursa ("1 saat 10 dəq sonra") və yazını 20%-dən çox kiçiltmək lazım gəlsə — ayrıca sətrə, iri keçir (class "wrap").
+// Hər sətir bir xətdə qalır; dar ekranda sığmasa, yalnız həmin qrupun yazısı eyni nisbətdə kiçilir (--a başlıq, --c müddət, --b sonrakılar, --w xəbərdarlıq).
+function fitBig(g){const W=g.clientWidth,wd=e=>e.scrollWidth>e.clientWidth+1?e.scrollWidth:e.getBoundingClientRect().width;
+  const fit=(v,els,min,lim)=>{let k=1;g.style.setProperty(v,"1");while(k>min&&els.some(e=>wd(e)>(lim||W))){k=Math.round((k-.02)*100)/100;g.style.setProperty(v,String(k))}return k};
+  const q=s=>[...g.querySelectorAll(s)],nx=g.querySelector(".nxv"),t=g.querySelector(".nxv .t"),cd=g.querySelector(".nxv .cd");
+  fit("--a",q(".k.nx"),.6);
+  if(nx&&t&&cd){nx.classList.remove("wrap");const left=W-t.getBoundingClientRect().width-14;
+    if(fit("--c",[cd],.8,left)<=.8&&cd.getBoundingClientRect().width>left){nx.classList.add("wrap");fit("--c",[cd],.6)}}
+  const rw=q(".thi").map(r=>()=>[...r.children].filter(c=>!c.classList.contains("lastm")).reduce((s,c)=>s+c.getBoundingClientRect().width,12));
+  let b=1;g.style.setProperty("--b","1");while(b>.6&&rw.some(f=>f()>W)){b=Math.round((b-.02)*100)/100;g.style.setProperty("--b",String(b))}
+  fit("--w",q(".warn"),.55)}
+
 // "Növbəti qatar / Sonrakılar" kartı ekrana sığmasa (dar ekran və ya telefonda iri yazı ayarı), bütün yazılar eyni nisbətdə kiçilir.
 // Hər sətir bir xətdə qalır: əvvəl tam ölçü (--s=1) ilə enini ölçür, sığmırsa --s = mövcud en / lazım olan en.
 function fitBoard(root){const g=document.querySelector((root||"#info")+" .g2");if(!g||!g.clientWidth)return;
+  if(g.classList.contains("lg")){fitBig(g);return}
   g.style.setProperty("--s","1");const need=g.scrollWidth,have=g.clientWidth;
   if(need>have)g.style.setProperty("--s",Math.max(.45,have/need*.97).toFixed(3));
   // 23.12.2026: "XX dəq sonra"dakı rəqəm sətirdə qalan boş yerin hamısını tutana qədər böyüyür (ən çox 2,5 dəfə).
