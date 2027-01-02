@@ -497,3 +497,11 @@ button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weigh
 /* 28.12.2026: Abşeron istiqamət düymələri ən çoxu 2 sətir — sığmasa, yazı nisbətlə kiçilir (app.js fitDirs, --k) */
 #dirs .dbtn .lbl{font-size:calc(var(--k,1)*1em)}
 #dirs .dbtn.brk .stp:first-child{display:block}
+/* 02.01.2027 (Fəxrəddin müəllim): Abşeron istiqamət düymələri — Pirşağı sətri ilə Xırdalan sətrinin arası açıldı (8px → 20px),
+   cütün (gediş | qayıdış) arası olduğu kimi qaldı — göz cütü dərhal bir yerdə görür. Cədvəllə ara da eyni qədərdir (20px) ki, Xırdalan sətri cədvələ yapışmasın */
+#dirs{row-gap:20px;margin-bottom:8px}
+/* 02.01.2027: seçilmiş istiqamətin YAZISI yanıb-sönür — bir tam dövr 1 saniyə. Yaşıl çərçivə sabit qalır ki, yazı solanda da hansının seçildiyi görünsün.
+   Telefonda "animasiyaları azalt" açıqdırsa, yanıb-sönmür */
+#dirs .dbtn[aria-pressed=true] .lbl{animation:dirBlink .5s ease-in-out infinite alternate}
+@keyframes dirBlink{0%{opacity:1}100%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){#dirs .dbtn[aria-pressed=true] .lbl{animation:none}}
