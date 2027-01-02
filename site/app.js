@@ -163,6 +163,9 @@ const svLive=today=>{const V=typeof SURVEY!=="undefined"?SURVEY:null;return!!V&&
 function survey(s,today){
  if(!svLive(today))return;const V=SURVEY;
  const Q=V[L]||V.az,adHtml=s.innerHTML,only=!adHtml,ans=[],AB=L==="ru"?"абвгде":"abcdef";let sending=false;
+ // Sətirli sual (1-ci): q[1] = [["Bakıdan",[cavablar]],["Sumqayıtdan",[cavablar]]] — hər sətirdən ən çoxu 1 cavab, sualda ən azı biri; təkrar toxunanda seçim ləğv olunur.
+ // ans cavabları ardıcıl saxlayır: [Bakıdan, Sumqayıtdan, 2-ci, 3-cü, 4-cü sual]; seçilməyən sətir serverə -1 kimi gedir.
+ const rowsOf=q=>Array.isArray(q[1][0])?q[1]:[["",q[1]]],SL=[];Q.q.forEach((q,n)=>rowsOf(q).forEach(()=>SL.push(n)));const multi=n=>rowsOf(Q.q[n]).length>1;
  const svHtml=`<span class="adlbl">${esc(Q.lbl)}</span><span class="adtxt">${esc(Q.strip)}</span><span class="adgo">›</span>`;
  svFace=dom=>{if(only){s.hidden=dom;s.dataset.sv="1";if(!s.innerHTML)s.innerHTML=svHtml;return}if(dom===!s.dataset.sv)return;if(dom){delete s.dataset.sv;s.innerHTML=adHtml}else{s.dataset.sv="1";s.innerHTML=svHtml}};
  svFace(st.region==="dom");
@@ -173,13 +176,15 @@ function survey(s,today){
  const end=(h,t,btn)=>{b.innerHTML=`<h3 class="svq">${esc(h)}</h3><p class="svn">${esc(t)}</p><button class="svo" type="button" ${btn[0]}>${esc(btn[1])}</button>`};
  const draw=()=>{
   b.innerHTML=`<div class="svh">${esc(Q.lbl)}<small>${esc(Q.sub)}</small></div>`
-   +Q.q.map((q,n)=>`<div class="svq1" role="group" aria-labelledby="svt${n}"><p class="svt" id="svt${n}">${n+1}. ${esc(q[0])}</p><div class="svl${q[1].length===6?" g3":""}">${q[1].map((o,k)=>`<button class="svo" type="button" data-q="${n}" data-k="${k}" aria-pressed="${ans[n]===k}"><i>${AB[k]})</i> ${esc(o)}</button>`).join("")}</div></div>`).join("")
+   +Q.q.map((q,n)=>{const R=rowsOf(q),f=SL.indexOf(n);
+     return`<div class="svq1" role="group" aria-labelledby="svt${n}"><p class="svt" id="svt${n}">${n+1}. ${esc(q[0])}${q[2]?` <small>(${esc(q[2])})</small>`:""}</p>`
+      +R.map(([h,os],r)=>(h?`<p class="svr" id="svr${r}">${AB[r]}) ${esc(h)}</p>`:"")+`<div class="svl${h?" g4":""}"${h?` role="group" aria-labelledby="svr${r}"`:""}>${os.map((o,k)=>`<button class="svo" type="button" data-q="${f+r}" data-k="${k}" aria-pressed="${ans[f+r]===k}">${h?"":`<i>${AB[k]})</i> `}${esc(o)}</button>`).join("")}</div>`).join("")+"</div>"}).join("")
    +`<p class="svmiss" role="alert"></p><button class="svsend" type="button" data-s>${esc(Q.send)}</button><p class="svn">${esc(Q.note)}</p>`;fitSv()};
  // Bütün sorğu bir ekrana sığsın: sığmasa, yazı və düymələr eyni nisbətdə kiçilir (--z, ən azı 0,72); yenə sığmasa — sürüşdürülür
  const fitSv=()=>{const x=p.querySelector(".svbox");if(p.hidden||!b.querySelector(".svsend"))return;let z=1;x.style.setProperty("--z","1");while(z>.72&&(x.scrollHeight>x.clientHeight+1||[...b.querySelectorAll(".svl")].some(l=>l.scrollWidth>l.clientWidth+1))){z=Math.round((z-.02)*100)/100;x.style.setProperty("--z",String(z))}};
  addEventListener("resize",fitSv);
  const send=()=>{if(sending)return;sending=true;b.innerHTML=`<p class="svn" role="status">…</p>`;
-  fetch("/api/sorgu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:V.id,l:L,a:ans})})
+  fetch("/api/sorgu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:V.id,l:L,a:SL.map((_,i)=>ans[i]===undefined?-1:ans[i])})})
    .then(r=>{if(r.ok){done();end(Q.thanks,Q.thanks2,["data-x",Q.close])}
      else if(r.status===503&&/(^|\.)demo\.|^localhost$|^127\./.test(location.hostname))end(Q.thanks,Q.demo,["data-x",Q.close]);
      else throw 0})
@@ -188,9 +193,9 @@ function survey(s,today){
  p.addEventListener("click",e=>{const t=e.target.closest("button");
   if(e.target===p||(t&&"x"in t.dataset)){shut();return}
   if(!t)return;
-  if("s"in t.dataset){const g=[...b.querySelectorAll(".svq1")],m=g.filter((x,n)=>{const no=ans[n]===undefined;x.classList.toggle("miss",no);return no});
+  if("s"in t.dataset){const g=[...b.querySelectorAll(".svq1")],m=g.filter((x,n)=>{const no=!SL.some((q,i)=>q===n&&ans[i]!==undefined);x.classList.toggle("miss",no);return no});
    if(m.length){b.querySelector(".svmiss").textContent=Q.miss;fitSv();m[0].scrollIntoView({block:"nearest"});return}send()}
-  else if(t.dataset.q!==undefined){const n=+t.dataset.q;ans[n]=+t.dataset.k;const g=t.closest(".svq1");g.classList.remove("miss");g.querySelectorAll(".svo").forEach(x=>x.setAttribute("aria-pressed",x===t));
+  else if(t.dataset.q!==undefined){const n=+t.dataset.q,k=+t.dataset.k;ans[n]=multi(SL[n])&&ans[n]===k?undefined:k;t.closest(".svq1").classList.remove("miss");t.closest(".svl").querySelectorAll(".svo").forEach(x=>x.setAttribute("aria-pressed",x===t&&ans[n]===k));
    if(!b.querySelector(".miss"))b.querySelector(".svmiss").textContent=""}});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden)shut()});
 }

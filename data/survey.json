@@ -1,5 +1,5 @@
 {
- "_qeyd": "SORĞU (reklam zolağında). active: false olsa, sorğu görünmür və zolaqda adi reklam gedir. from/to: başlanğıc və son tarix (İL-AY-GÜN). id: yeni sorğu üçün dəyişin — onda əvvəl cavab verənlər də yenidən görəcək. Cavablar functions/api/sorgu.js ilə Cloudflare KV-də (SORGU) saxlanılır: ad, telefon və IP yazılmır. Sualların və cavabların SAYINI dəyişsəniz, ya da sırasını dəyişsəniz, yeni id verin və həmin id-ni functions/api/sorgu.js-də SURV siyahısına əlavə edin (köhnəni silməyin — onun cavabları orada qalır). yer1: 25.12.2026–02.01.2027; yer2: Novxanı əlavə olundu, 3-cü sual və cavabları dəyişdi (Fəxrəddin müəllim, 02.01.2027).",
+ "_qeyd": "SORĞU (reklam zolağında). active: false olsa, sorğu görünmür və zolaqda adi reklam gedir. from/to: başlanğıc və son tarix (İL-AY-GÜN). id: yeni sorğu üçün dəyişin — onda əvvəl cavab verənlər də yenidən görəcək. Cavablar functions/api/sorgu.js ilə Cloudflare KV-də (SORGU) saxlanılır: ad, telefon və IP yazılmır. Sualların və cavabların SAYINI dəyişsəniz, ya da sırasını dəyişsəniz, yeni id verin və həmin id-ni functions/api/sorgu.js-də SURV siyahısına əlavə edin (köhnəni silməyin — onun cavabları orada qalır). yer1: 25.12.2026–02.01.2027; yer2: 1-ci sual iki sətir oldu (Bakıdan / Sumqayıtdan; hər sətirdən ən çoxu 1 cavab, ən azı biri məcburi), 3-cü sual və cavabları dəyişdi, 4-cüdən Bəlkə çıxdı (Fəxrəddin müəllim, 02.01.2027).",
  "active": true,
  "id": "yer2",
  "from": "2026-12-25",
@@ -21,36 +21,33 @@
    [
     "Hansı stansiyadan minirsiniz?",
     [
-     "Bakı",
-     "Keşlə",
-     "Koroğlu",
-     "Sumqayıt",
-     "Novxanı",
-     "Başqa"
-    ]
+     ["Bakıdan", ["Bakı", "Keşlə", "Koroğlu", "digər"]],
+     ["Sumqayıtdan", ["Sumqayıt", "Novxanı", "Görədil", "digər"]]
+    ],
+    "hər sətirdən 1 cavab"
    ],
    [
     "Oturmağa yer tapırsınız?",
     [
-     "Həmişə",
-     "Bəzən",
-     "Çox vaxt yox"
+     "həmişə",
+     "bəzən",
+     "çox vaxt yox"
     ]
    ],
    [
     "Oturmaq haqqı əldə etmək üçün 10 qəpik əlavə ödənişə razı olardınızmı? Ayaqüstü gedəndən əlavə pul alınmır.",
     [
-     "Hə",
-     "Yox",
-     "Bilmirəm"
+     "hə",
+     "yox",
+     "bilmirəm"
     ]
    ],
    [
     "Daimi getdiyiniz qatarda daimi yer bir tərəfə ayda 5 manat, hər iki tərəfə 8 manat olsa, alardınızmı?",
     [
-     "Hə, hər iki tərəfə",
-     "Hə, bir tərəfə",
-     "Yox"
+     "hə, hər iki tərəfə",
+     "hə, bir tərəfə",
+     "yox"
     ]
    ]
   ]
@@ -72,36 +69,33 @@
    [
     "На какой станции вы садитесь?",
     [
-     "Баку",
-     "Кешля",
-     "Кёроглу",
-     "Сумгайыт",
-     "Новханы",
-     "Другая"
-    ]
+     ["Из Баку", ["Баку", "Кешля", "Кёроглу", "другая"]],
+     ["Из Сумгайыта", ["Сумгайыт", "Новханы", "Гёрадиль", "другая"]]
+    ],
+    "по 1 ответу в строке"
    ],
    [
     "Удаётся ли вам сесть?",
     [
-     "Всегда",
-     "Иногда",
-     "Чаще нет"
+     "всегда",
+     "иногда",
+     "чаще нет"
     ]
    ],
    [
     "Согласились бы вы доплатить 10 гяпиков за право на сидячее место? С тех, кто едет стоя, доплата не берётся.",
     [
-     "Да",
-     "Нет",
-     "Не знаю"
+     "да",
+     "нет",
+     "не знаю"
     ]
    ],
    [
     "Если бы постоянное место в вашем обычном поезде стоило 5 манатов в месяц в одну сторону и 8 манатов в обе стороны, вы бы купили?",
     [
-     "Да, в обе стороны",
-     "Да, в одну сторону",
-     "Нет"
+     "да, в обе стороны",
+     "да, в одну сторону",
+     "нет"
     ]
    ]
   ]
@@ -123,36 +117,33 @@
    [
     "Which station do you board at?",
     [
-     "Baku",
-     "Keshla",
-     "Koroghlu",
-     "Sumgait",
-     "Novkhani",
-     "Other"
-    ]
+     ["From Baku", ["Baku", "Keshla", "Koroghlu", "other"]],
+     ["From Sumgait", ["Sumgait", "Novkhani", "Goradil", "other"]]
+    ],
+    "1 answer per row"
    ],
    [
     "Do you find a seat?",
     [
-     "Always",
-     "Sometimes",
-     "Mostly not"
+     "always",
+     "sometimes",
+     "mostly not"
     ]
    ],
    [
     "Would you agree to pay an extra 10 gapik for the right to a seat? Standing passengers pay nothing extra.",
     [
-     "Yes",
-     "No",
-     "Not sure"
+     "yes",
+     "no",
+     "not sure"
     ]
    ],
    [
     "If a permanent seat on your usual train cost 5 manat a month one way, or 8 manat both ways, would you buy it?",
     [
-     "Yes, both ways",
-     "Yes, one way",
-     "No"
+     "yes, both ways",
+     "yes, one way",
+     "no"
     ]
    ]
   ]

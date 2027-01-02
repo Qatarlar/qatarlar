@@ -487,9 +487,11 @@ button.adstrip{animation:adFade4 1.25s ease-in-out infinite alternate;font-weigh
 .svh small{font:600 calc(14px*var(--z))/1.2 Inter,sans-serif;color:var(--mute);margin-left:8px}
 .svq1{margin-top:calc(14px*var(--z))}
 .adbox p.svt{font:700 calc(17px*var(--z))/1.28 Inter,sans-serif;color:var(--ink);margin:0 0 calc(8px*var(--z));white-space:normal}
-/* 02.01.2027 (Fəxrəddin müəllim): cavablar kursivlə; 6 stansiya — 3 yuxarı (a b c), 3 aşağı (d e f) */
+/* 02.01.2027 (Fəxrəddin müəllim): cavablar kursivlə, kiçik hərflə; 1-ci sual iki sətirdir: a) Bakıdan, b) Sumqayıtdan — hərəsində 4 cavab yan-yana (g4) */
 .svl{display:flex;flex-wrap:wrap;gap:calc(8px*var(--z))}
-.svl.g3{display:grid;grid-template-columns:repeat(3,auto)}.svl.g3 .svo{padding-left:calc(5px*var(--z));padding-right:calc(5px*var(--z))}
+.svl.g4{flex-wrap:nowrap;gap:calc(6px*var(--z))}.svl.g4 .svo{padding-left:calc(4px*var(--z));padding-right:calc(4px*var(--z));font-size:calc(15.5px*var(--z))}
+.adbox p.svt small{font:400 .8em Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.adbox p.svr{font:700 calc(15px*var(--z))/1.2 Inter,sans-serif;color:#1d7a3a;margin:calc(7px*var(--z)) 0 calc(5px*var(--z))}
 .svo{all:unset;cursor:pointer;box-sizing:border-box;flex:1 1 auto;min-height:calc(44px*var(--z));padding:2px calc(9px*var(--z));border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:italic 600 calc(16px*var(--z))/1.15 Inter,sans-serif;text-align:center;white-space:nowrap}
 .svo i{font-weight:400;color:var(--mute)}
 .svo[aria-pressed=true]{background:#1d7a3a;border-color:#1d7a3a;color:#fff}.svo[aria-pressed=true] i{color:#fff}
