@@ -74,6 +74,7 @@ export async function onRequestGet({ request, env }) {
 <style>body{font:19px/1.4 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:18px;color:#222;background:#fff}h1{font-size:28px;margin:0 0 4px}h2{font-size:23px;margin:34px 0 0;border-top:2px solid #ddd;padding-top:16px}h3{font-size:20px;margin:20px 0 6px}table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #eee}td.b{width:38%;padding:0 10px}td.b i{display:block;height:16px;border-radius:8px;background:#1d7a3a;min-width:2px}td.n{width:92px;text-align:right;white-space:nowrap}p{margin:4px 0;color:#555}</style></head><body>
 <h1>Cavab verən: ${rows.length} nəfər</h1><p>${LIVE.includes(u.hostname) ? "qatarlar.com" : "DEMO cavabları"}${rows.length ? " · son cavab: " + new Date(rows[rows.length - 1].t).toLocaleString("az-AZ", { timeZone: "Asia/Baku" }) : ""}</p>
 ${rows.length ? block(S, rows, 0) + st.map(([s, l]) => `<h2>${s}: ${l.length} nəfər</h2>` + block(S, l, S.st)).join("") : "<p>Hələ cavab yoxdur.</p>"}
-${old.length ? `<h2>Köhnə sorğu (2 yanvara qədər): ${old.length} nəfər</h2><p>Sualları fərqli idi, yuxarıdakı saya daxil deyil.</p>` + block(SURV[OLD], old, 0) : ""}</body></html>`;
+${old.length ? `<h2>Köhnə sorğu (2 yanvara qədər): ${old.length} nəfər</h2><p>Sualları fərqli idi, yuxarıdakı saya daxil deyil.</p>` + block(SURV[OLD], old, 0) : ""}
+<p style="margin-top:28px"><a href="/api/baxis?k=${encodeURIComponent(k)}">Saytın giriş sayı →</a></p></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" } });
 }
