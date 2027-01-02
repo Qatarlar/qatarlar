@@ -244,6 +244,9 @@ function trainsAt(tb,si){const S=tb.s;
     return{no:r[0],t,m:toMin(t),times,from:S[first],to:S[last],end:times[last],firstI:first,lastI:last,skips:idx.length<last-first+1}
   }).filter(x=>x&&x.lastI>si).sort((a,b)=>a.m-b.m)}
 
+// 02.01.2027 (Fəxrəddin müəllim): seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür, sonra sabit yaşıl qalır — səhifə açılanda və istiqamət basılanda.
+// Başqa səbəbdən yenidən çəkiləndə (dəqiqə dəyişəndə, stansiya seçiləndə) yanıb-sönmür.
+var dirBlink=true;
 function render(){
   document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
   fitRegion();  // aktiv ad yağlı olur, en dəyişir — yenidən ölç
@@ -266,8 +269,8 @@ function render(){
   // Azərbaycan dilində i → İ (JS-in adi toUpperCase-i "PIRŞAĞI" yazardı).
   const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
   $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
-    return`<button class="pill dbtn" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${i===1?`<span class="vn">${esc(UP(x))}</span>`:esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
-  fitDirs($("dirs"));
+    return`<button class="pill dbtn${dirBlink&&st.line===l&&st.dir===v?" blink":""}" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${i===1?`<span class="vn">${esc(UP(x))}</span>`:esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
+  dirBlink=false;fitDirs($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
 
@@ -356,7 +359,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   if(d.region)st.region=d.region;
   else if(d.swap==="region"){const sp=e.target.closest("[data-r]");st.region=sp?sp.dataset.r:(st.region==="abs"?"dom":"abs")}
   else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false}
-  else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null}
+  else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null;dirBlink=true}
   else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va,d.vl)}
   else if(d.sayover){const bd=$("info").querySelector(".board[data-say]");if(bd)say(bd.dataset.say);return}
   else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
