@@ -11,7 +11,7 @@ const T={
   station:"Stansiya",pick:"Stansiyanızın adına cədvəldə toxunun: o, \"mənim stansiyam\" olacaq və məlumatı burada açılacaq.",
   my:"Mənim stansiyam",back:"↑ Cədvələ qayıt",print:"A4 çap et",full:"Tam ekran",close:"Bağla",
   ad:"Reklam",adMore:"Digər elanlar: {n}",printTitle:"{s} stansiyası → {d}",printFoot:"Mənbə: ticket.ady.az · qatarlar.com · Rəsmi ADY cədvəli deyil",
-  sat:"şənbə",sun:"bazar",hol:"bayram",dayW:"gün",wn:"{w} – {r} gün",sw:"Digər cədvələ keç",dDaily:"Hər gün gedir",dOnlyN:"Yalnız istirahət günləri gedir (şənbə, bazar, bayram)",dOnlyW:"Yalnız iş günləri gedir",dNd:"+1 — ertəsi gün (qatar gecəyarısını keçir)",dTmr:"sabah",dPick:"Stansiyanızın adına cədvəldə toxunun: növbəti qatarın vaxtı burada görünəcək.",dSrc:"Mənbə: ADY-nin rəsmi cədvəli, {d}. Bilet:",dNW:"şənbə, bazar, bayram",dW:"iş günləri",dOnlyNW:"Yalnız şənbə, bazar və bayram günləri gedir",dDH:"{d} gün {h} saat",dD:"{d} gün"},
+  sat:"şənbə",sun:"bazar",hol:"bayram",dayW:"gün",wn:"{w} – {r} gün",fromB:"Bakıdan",fromS:"Sumqayıtdan",sw:"Digər cədvələ keç",dDaily:"Hər gün gedir",dOnlyN:"Yalnız istirahət günləri gedir (şənbə, bazar, bayram)",dOnlyW:"Yalnız iş günləri gedir",dNd:"+1 — ertəsi gün (qatar gecəyarısını keçir)",dTmr:"sabah",dPick:"Stansiyanızın adına cədvəldə toxunun: növbəti qatarın vaxtı burada görünəcək.",dSrc:"Mənbə: ADY-nin rəsmi cədvəli, {d}. Bilet:",dNW:"şənbə, bazar, bayram",dW:"iş günləri",dOnlyNW:"Yalnız şənbə, bazar və bayram günləri gedir",dDH:"{d} gün {h} saat",dD:"{d} gün"},
  ru:{vOn:"Голосовое оповещение",vOff:"Выключить оповещение",vHint:"Когда поезд прибудет на станцию, прозвучит оповещение. Не закрывайте сайт.",sIn:"До ближайшего поезда {m}.",sNow:"Поезд отправляется.",sArr:"Внимание! Поезд прибыл на станцию {s}.",sNext:" Не спешите! Следующий поезд через {m}.",next:"Ближайший поезд",nextArr:"Ближайший поезд прибывает",overArr:"Сегодня на станцию {s} поездов больше нет",noteArr:"{s} — конечная станция: сюда прибывает {n} поездов. Нажмите на поезд, чтобы увидеть все остановки.",printArr:"Поезда, прибывающие на станцию {s}",dep:"отпр.",sInArr:"До прибытия поезда на станцию {s} осталось {m}.",sNoMore:"Сегодня со станции {s} поездов больше нет.",sNoMoreArr:"Сегодня на станцию {s} поездов больше нет.",sTmr:" Первый поезд завтра в {t}.",sTmrArr:" Завтра первый поезд прибывает в {t}.",sLast:" Внимание! Это последний поезд сегодня.",lastTr:"Последний поезд сегодня",lastSh:"последний",listen:"Прослушать",in:"через {d}",now:"сейчас",min:"мин",hr:"ч",arr:"прибытие",till:"до ст. {s}",onlyTo:"До станции {s}",onlyToT:"До станции {s}",here:"Отправляется отсюда",exp:"Экспресс",then:"Следующие:",
   work:"Будни",non:"Выходные",workl:"будний день",nonl:"выходной",
   none:"С этой станции в этом направлении поездов нет",terminal:"{s} — конечная в этом направлении. Выберите обратное направление вверху.",
@@ -21,7 +21,7 @@ const T={
   station:"Станция",pick:"Нажмите на название вашей станции в таблице: она станет «моей станцией», и информация откроется здесь.",
   my:"Моя станция",back:"↑ К таблице",print:"Печать A4",full:"Во весь экран",close:"Закрыть",
   ad:"Реклама",adMore:"Другие объявления: {n}",printTitle:"Станция {s} → {d}",printFoot:"Источник: ticket.ady.az · qatarlar.com · Не официальное расписание ADY",
-  sat:"суббота",sun:"воскресенье",hol:"праздник",dayW:"день",wn:"{w} – {r} день",sw:"Другое расписание",dDaily:"Ежедневно",dOnlyN:"Только в выходные и праздники",dOnlyW:"Только по будням",dNd:"+1 — на следующий день (поезд идёт через полночь)",dTmr:"завтра",dPick:"Нажмите на название своей станции в таблице: здесь появится время ближайшего поезда.",dSrc:"Источник: официальное расписание ADY, {d}. Билеты:",dNW:"сб, вс, праздники",dW:"по будням",dOnlyNW:"Только по субботам, воскресеньям и праздникам",dDH:"{d} дн. {h} ч",dD:"{d} дн."},
+  sat:"суббота",sun:"воскресенье",hol:"праздник",dayW:"день",wn:"{w} – {r} день",fromB:"Из Баку",fromS:"Из Сумгайыта",sw:"Другое расписание",dDaily:"Ежедневно",dOnlyN:"Только в выходные и праздники",dOnlyW:"Только по будням",dNd:"+1 — на следующий день (поезд идёт через полночь)",dTmr:"завтра",dPick:"Нажмите на название своей станции в таблице: здесь появится время ближайшего поезда.",dSrc:"Источник: официальное расписание ADY, {d}. Билеты:",dNW:"сб, вс, праздники",dW:"по будням",dOnlyNW:"Только по субботам, воскресеньям и праздникам",dDH:"{d} дн. {h} ч",dD:"{d} дн."},
  en:{vOn:"Voice alert",vOff:"Turn off voice alert",vHint:"You will hear an alert when the train arrives at the station. Keep the site open.",sIn:"The next train is in {m}.",sNow:"The train is departing now.",sArr:"Attention! The train has arrived at {s} station.",sNext:" No need to rush! The next train is in {m}.",next:"Next train",nextArr:"Next train arrives",overArr:"No more trains arrive at {s} today",noteArr:"{s} is the last stop: {n} trains arrive here. Tap a train to see all its stops.",printArr:"Trains arriving at {s}",dep:"departs",sInArr:"The train arrives at {s} in {m}.",sNoMore:"No more trains from {s} today.",sNoMoreArr:"No more trains arrive at {s} today.",sTmr:" The first train tomorrow is at {t}.",sTmrArr:" Tomorrow the first train arrives at {t}.",sLast:" Attention! This is the last train today.",lastTr:"Last train today",lastSh:"last",listen:"Listen",in:"in {d}",now:"now",min:"min",hr:"h",arr:"arrives",till:"to {s}",onlyTo:"Only to {s}",onlyToT:"Only to {s}",here:"Starts here",exp:"Express",then:"Then:",
   work:"Weekday",non:"Weekend",workl:"working day",nonl:"day off",
   none:"No trains from this station in this direction",terminal:"{s} is the last stop in this direction. Choose the opposite direction above.",
@@ -31,7 +31,7 @@ const T={
   station:"Station",pick:"Tap your station's name in the table: it becomes \"my station\" and its details open here.",
   my:"My station",back:"↑ Back to table",print:"Print A4",full:"Full screen",close:"Close",
   ad:"Ad",adMore:"More ads: {n}",printTitle:"{s} station → {d}",printFoot:"Source: ticket.ady.az · qatarlar.com · Not the official ADY timetable",
-  sat:"Saturday",sun:"Sunday",hol:"public holiday",dayW:"day",wn:"{w} – day {r}",sw:"Switch timetable",dDaily:"Runs daily",dOnlyN:"Runs on weekends and public holidays only",dOnlyW:"Runs on working days only",dNd:"+1 — next day (the train runs past midnight)",dTmr:"tomorrow",dPick:"Tap your station's name in the table: the next train's time will appear here.",dSrc:"Source: official ADY timetable, {d}. Tickets:",dNW:"Sat, Sun, holidays",dW:"working days",dOnlyNW:"Runs on Saturdays, Sundays and public holidays only",dDH:"{d} d {h} h",dD:"{d} d"}
+  sat:"Saturday",sun:"Sunday",hol:"public holiday",dayW:"day",wn:"{w} – day {r}",fromB:"From Baku",fromS:"From Sumgait",sw:"Switch timetable",dDaily:"Runs daily",dOnlyN:"Runs on weekends and public holidays only",dOnlyW:"Runs on working days only",dNd:"+1 — next day (the train runs past midnight)",dTmr:"tomorrow",dPick:"Tap your station's name in the table: the next train's time will appear here.",dSrc:"Source: official ADY timetable, {d}. Tickets:",dNW:"Sat, Sun, holidays",dW:"working days",dOnlyNW:"Runs on Saturdays, Sundays and public holidays only",dDH:"{d} d {h} h",dD:"{d} d"}
 }[L];
 const f=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const N=s=>(NAMES[L]&&NAMES[L][s])||s;
@@ -89,17 +89,13 @@ function eqRows(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll
   g.classList.add("meas");const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;const st=[];
   for(let i=0;i+1<bs.length;i+=2){const x=lines(bs[i]),y=lines(bs[i+1]);if(x!==y||Math.max(x,y)>=3)st.push(bs[i],bs[i+1])}
   g.classList.remove("meas");st.forEach(b=>b.classList.add("stack"))}
-// 28.12.2026 (Fəxrəddin müəllim): Abşeron istiqamət düymələri 3 sətir OLMASIN — ən çoxu 2 sətir.
-// Yazı sözlərin arasından təbii bölünür ("Bakı → PİRŞAĞI →" / "Sumqayıt" və ya "Sumqayıt →" / "PİRŞAĞI → Bakı").
-// Hansısa düymə 3 sətrə düşürsə, 4 düymənin bütün yazısı EYNİ nisbətdə kiçilir (PİRŞAĞI, XIRDALAN yenə 1/4 iri qalır).
-// Cütdə biri 1, o biri 2 sətirdirsə, 1 sətirlik düymə də birinci stansiyadan sonra bölünür (class "brk") — cüt simmetrik qalır.
+// 02.01.2027 (Fəxrəddin müəllim): Abşeron düymələrində hər düymə BİR sətirdir ("PİRŞAĞI", "Bakıdan →").
+// Dar ekranda sığmasa, həmin sətirdəki iki düymənin yazısı EYNİ nisbətdə kiçilir (--k) — cüt simmetrik qalır.
 // Ölçü yağlı yazı ilə götürülür (class "meas"), ona görə hansı düymə basılsa da, ölçü dəyişmir.
-function fitDirs(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];
-  bs.forEach(b=>b.classList.remove("brk"));g.style.setProperty("--k","1");g.classList.add("meas");
-  const lines=b=>new Set([...b.querySelectorAll(".stp")].map(s=>s.offsetTop)).size;let k=1;
-  while(k>0.5&&bs.some(b=>lines(b)>2)){k=Math.round((k-0.02)*100)/100;g.style.setProperty("--k",String(k))}
-  g.classList.remove("meas");  // cütün simmetriyası əsl görünüşə görə (basılmış düymə yağlı, qonşusu adi)
-  const n=bs.map(lines);for(let i=0;i+1<bs.length;i+=2)if(n[i]!==n[i+1])bs[n[i]<n[i+1]?i:i+1].classList.add("brk")}
+function fitDirs(g){if(!g||!g.offsetParent)return;const bs=[...g.querySelectorAll(".dbtn")];g.classList.add("meas");
+  for(let i=0;i+1<bs.length;i+=2){const two=[bs[i],bs[i+1]],set=k=>two.forEach(b=>b.style.setProperty("--k",String(k)));let k=1;set(k);
+    while(k>0.5&&two.some(b=>b.querySelector(".lbl").offsetWidth>b.clientWidth-16)){k=Math.round((k-0.02)*100)/100;set(k)}}
+  g.classList.remove("meas")}
 addEventListener("resize",()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitDirs($("dirs"));eqRows(document.querySelector("#domapp .dgrid"))});
 function absT(ts){let add=0,prev=-1;return ts.map(x=>{if(!x)return null;let m=toMin(x)+add;if(m<prev){add+=1440;m+=1440}prev=m;return m})}
@@ -244,9 +240,9 @@ function trainsAt(tb,si){const S=tb.s;
     return{no:r[0],t,m:toMin(t),times,from:S[first],to:S[last],end:times[last],firstI:first,lastI:last,skips:idx.length<last-first+1}
   }).filter(x=>x&&x.lastI>si).sort((a,b)=>a.m-b.m)}
 
-// 02.01.2027 (Fəxrəddin müəllim): seçilmiş istiqamətin yazısı 3 dəfə yanıb-sönür, sonra sabit yaşıl qalır — səhifə açılanda və istiqamət basılanda.
+// 02.01.2027 (Fəxrəddin müəllim): seçilmiş söz 3 dəfə yanıb-sönür, sonra sabit yaşıl qalır — səhifə açılanda ikisi də (qatar və istiqamət), sonra yalnız basılan.
 // Başqa səbəbdən yenidən çəkiləndə (dəqiqə dəyişəndə, stansiya seçiləndə) yanıb-sönmür.
-var dirBlink=true;
+var dirBlink={line:true,dir:true};
 function render(){
   document.querySelectorAll("[data-r]").forEach(s=>s.classList.toggle("on",s.dataset.r===st.region));
   fitRegion();  // aktiv ad yağlı olur, en dəyişir — yenidən ölç
@@ -259,18 +255,17 @@ function render(){
   // 24.12.2026: ölkədaxilidə də reklam zolağı cədvəlin dərhal altındadır — onu renderDom() yerləşdirir
   const ad=$("adstrip");if(ad&&!dom){$("gridwrap").after(ad);ad.classList.add("out")}
   if(dom){renderDom();return}
-  document.querySelectorAll("[data-line]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.line===st.line));
   const tb=DATA[st.line+"_"+dayType()+"_"+st.dir],S=tb.s,far=FAR[st.line];
   // 24.12.2026 (Fəxrəddin müəllimin istəyi): Ölkədaxili bölməsi ilə simmetrik — 2 sətir, hər sətirdə xəttin iki istiqaməti:
-  // "Bakı → Pirşağı → Sumqayıt | Sumqayıt → Pirşağı → Bakı" və "Bakı → Xırdalan → Sumqayıt | Sumqayıt → Xırdalan → Bakı".
-  // Basılan düymə qara, yağlı; qalanlar boz. Yuxarıdakı "BPS | BXS" sətri götürüldü — xətt düymənin adındadır.
-  const via={BPS:["Bakı","Pirşağı","Sumqayıt"],BXS:["Bakı","Xırdalan","Sumqayıt"]};  // Fəxrəddin müəllim: marşrut Sumqayıta qədərdir (ADY 28.12.2026-dən Xırdalan–Sumqayıt qatarlarını bərpa edir)
-  // 28.12.2026 (Fəxrəddin müəllimin istəyi): aradakı stansiya (PİRŞAĞI, XIRDALAN) nəzərə çarpsın — BÖYÜK hərflərlə və 1/4 iri (.vn).
+  // 02.01.2027 (Fəxrəddin müəllimin qərarı): iki sətir, hər düymədə bir söz — yuxarıda qatarın adı (PİRŞAĞI | XIRDALAN),
+  // aşağıda istiqamət (Bakıdan → | Sumqayıtdan →). Əvvəl 4 düymənin hər birində bütün yol yazılırdı ("Bakı → PİRŞAĞI → Sumqayıt").
   // Azərbaycan dilində i → İ (JS-in adi toUpperCase-i "PIRŞAĞI" yazardı).
   const UP=s=>(L==="az"?s.replace(/i/g,"İ"):s).toUpperCase();
-  $("dirs").innerHTML=["BPS","BXS"].map(l=>["fromBaku","toBaku"].map(v=>{const p=v==="fromBaku"?via[l]:[...via[l]].reverse(),lab=p.map(N);
-    return`<button class="pill dbtn${dirBlink&&st.line===l&&st.dir===v?" blink":""}" type="button" data-dir="${v}" data-dl="${l}" aria-pressed="${st.line===l&&st.dir===v}" aria-label="${esc(lab.join(" → "))}"><span class="lbl">${lab.map((x,i)=>`<span class="stp">${i===1?`<span class="vn">${esc(UP(x))}</span>`:esc(x)}${i<lab.length-1?"&nbsp;→":""}</span>`).join(" ")}</span></button>`}).join("")).join("");
-  dirBlink=false;fitDirs($("dirs"));
+  const db=(at,on,bl,cls,t)=>`<button class="pill dbtn ${cls}${on&&bl?" blink":""}" type="button" ${at} aria-pressed="${on}"><span class="lbl">${t}</span></button>`;
+  const ar='<span aria-hidden="true">&nbsp;→</span>';
+  $("dirs").innerHTML=[["BPS","Pirşağı"],["BXS","Xırdalan"]].map(([l,s])=>db(`data-line="${l}"`,st.line===l,dirBlink.line,"ln",esc(UP(N(s))))).join("")
+    +[["fromBaku",T.fromB],["toBaku",T.fromS]].map(([v,s])=>db(`data-dir="${v}"`,st.dir===v,dirBlink.dir,"dr",esc(s)+ar)).join("");
+  dirBlink={};fitDirs($("dirs"));
   renderGrid(tb);renderInfo(tb);fitBoard();
 }
 
@@ -358,8 +353,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
   const d=t.dataset;let scrollTo=null;
   if(d.region)st.region=d.region;
   else if(d.swap==="region"){const sp=e.target.closest("[data-r]");st.region=sp?sp.dataset.r:(st.region==="abs"?"dom":"abs")}
-  else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false}
-  else if(d.dir){if(d.dl&&d.dl!==st.line){st.line=d.dl;st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.past=false}st.dir=d.dir;store.set("dir",st.dir);st.open=null;dirBlink=true}
+  else if(d.swap==="line"||d.line){st.line=d.line||(st.line==="BPS"?"BXS":"BPS");st.station=has(st.line,st.station)?st.station:store.get(myKey(st.line),null);st.open=null;st.past=false;dirBlink={line:true}}
+  else if(d.dir){st.dir=d.dir;store.set("dir",st.dir);st.open=null;dirBlink={dir:true}}
   else if(d.voice){if(VO&&VO.no===d.voice&&VO.station===st.station)voiceOff();else voiceOn(d.voice,d.vt,d.vn,d.va,d.vl)}
   else if(d.sayover){const bd=$("info").querySelector(".board[data-say]");if(bd)say(bd.dataset.say);return}
   else if(d.daytoggle){st.day=st.day?null:(todayType()==="work"?"nonwork":"work");tick()}
